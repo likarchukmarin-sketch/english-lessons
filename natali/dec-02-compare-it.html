@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compare It: Bigger, Cheaper, Better</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F2F6FB; --card:#FFFFFF; --ink:#16263F; --muted:#5E6E85; --line:#DAE4F0;
+  --teal:#2F5D9B; --teal-soft:#E1ECFA; --peach:#FFB547; --peach-soft:#FFF1D6; --rose:#E4572E; --rose-soft:#FCE1D8;
+  --ok:#2F7D4F; --ok-soft:#DDF0E3; --bad:#C0392B; --bad-soft:#FBE0DC; --skin:#F7D9C4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Nunito',system-ui,sans-serif;font-size:17px;line-height:1.55}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;color:var(--ink);line-height:1.15;margin:0}
+.wrap{max-width:940px;margin:0 auto;padding:0 18px}
+button{font-family:inherit}
+
+.hero{background:linear-gradient(135deg,#2F5D9B 0%,#1B3A66 100%);color:#fff;padding:36px 0 30px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:repeating-linear-gradient(90deg,var(--peach) 0 40px,#fff 40px 80px,var(--rose) 80px 120px)}
+.hero .tag{display:inline-block;background:var(--peach);color:var(--ink);font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:4px 12px;border-radius:99px}
+.hero h1{color:#fff;font-size:clamp(32px,6vw,52px);margin:14px 0 8px;font-weight:800}
+.hero p{margin:0;max-width:650px;opacity:.95;font-size:18px}
+.hero .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.chip{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);padding:5px 12px;border-radius:99px;font-size:14px;font-weight:700}
+.hero .sign{position:absolute;right:24px;top:20px;font-size:50px;opacity:.9}
+@media(max-width:600px){.hero .sign{display:none}}
+
+.audiobar{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:20px 0 0}
+.audiobar summary{cursor:pointer;padding:12px 18px;font-weight:800}
+.audiobar .in{padding:4px 18px 16px;display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}
+@media(max-width:640px){.audiobar .in{grid-template-columns:1fr}}
+.audiobar label{display:block;font-weight:800;font-size:14px;margin-bottom:4px}
+.audiobar select{width:100%;padding:8px 10px;border:2px solid var(--line);border-radius:10px;font-family:inherit;font-size:15px;background:#fff}
+.audiobar .row{display:flex;gap:8px;align-items:center;margin-top:6px}
+.audiobar .full{grid-column:1/-1}
+.audiobar .tip{font-size:14px;color:var(--muted)}
+.audiobar input[type=range]{width:100%;accent-color:var(--teal)}
+
+.line{position:sticky;top:0;z-index:50;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 2px 10px rgba(20,52,59,.06);margin-top:20px}
+.line-inner{display:flex;align-items:center;gap:10px;padding:10px 18px;max-width:940px;margin:0 auto}
+.stops{flex:1;display:flex;justify-content:space-between;position:relative;overflow-x:auto;padding:4px 2px;scrollbar-width:none}
+.stops::-webkit-scrollbar{display:none}
+.stops:before{content:"";position:absolute;left:14px;right:14px;top:17px;height:3px;background:var(--line);z-index:0}
+.stops .fill{position:absolute;left:14px;top:17px;height:3px;background:var(--teal);z-index:0;width:0;transition:width .4s}
+.stop{position:relative;z-index:1;background:none;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:62px;color:var(--muted);font-size:11px;font-weight:700}
+.stop i{width:28px;height:28px;border-radius:50%;background:var(--card);border:3px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:12px;color:var(--muted);transition:.25s}
+.stop.on i{border-color:var(--teal);background:var(--teal);color:#fff;transform:scale(1.1)}
+.stop.done i{border-color:var(--teal);color:var(--teal)}
+.stop.on{color:var(--teal)}
+.ua-btn{border:2px solid var(--teal);background:var(--card);color:var(--teal);font-weight:800;border-radius:99px;padding:6px 12px;cursor:pointer;font-size:13px;white-space:nowrap}
+body.ua-on .ua-btn{background:var(--teal);color:#fff}
+
+.ua{display:none;color:#B5502F;font-size:.88em;font-weight:600}
+body.ua-on .ua{display:block;margin-top:2px}
+.always-ua{display:block !important;color:#B5502F;font-weight:700}
+
+.step{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px 24px;margin:26px 0;box-shadow:0 6px 22px rgba(20,52,59,.06)}
+.step-head{display:flex;align-items:center;gap:14px;margin-bottom:6px;flex-wrap:wrap}
+.num{width:42px;height:42px;border-radius:50%;background:var(--peach);color:var(--ink);display:grid;place-items:center;font-family:'Fraunces',serif;font-weight:800;font-size:20px;flex:none}
+.step h2{font-size:clamp(24px,4vw,32px)}
+.time{margin-left:auto;background:var(--peach-soft);color:var(--ink);font-weight:800;font-size:13px;padding:4px 12px;border-radius:99px}
+.goal{color:var(--muted);margin:2px 0 14px}
+.task{background:var(--teal-soft);border-left:5px solid var(--teal);border-radius:10px;padding:10px 14px;margin:20px 0 12px;font-weight:700}
+.task small{display:block;font-weight:600;color:var(--muted)}
+.how{background:var(--peach-soft);border-radius:14px;padding:12px 16px;margin:10px 0;font-weight:700}
+.how ol{margin:6px 0 0 20px;padding:0}
+.how li{margin:3px 0}
+
+.btn{background:var(--teal);color:#fff;border:0;border-radius:99px;padding:10px 20px;font-weight:800;font-size:15px;cursor:pointer;transition:transform .12s,background .2s;text-decoration:none;display:inline-block}
+.btn:hover{background:#234A7D;transform:translateY(-1px)}
+.btn.alt{background:var(--card);color:var(--teal);border:2px solid var(--teal)}
+.btn.peach{background:var(--peach);color:var(--ink)}
+.btn.rose{background:var(--rose)}
+.btn.sm{padding:6px 14px;font-size:14px}
+.btn.on{background:var(--rose);border-color:var(--rose);color:#fff}
+.play{width:36px;height:36px;border-radius:50%;border:0;background:var(--teal);color:#fff;cursor:pointer;font-size:14px;flex:none;display:inline-grid;place-items:center}
+.play:hover{background:#234A7D}
+.play.on{background:var(--rose)}
+
+.qgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.qcard{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-weight:700}
+.qcard b{font-family:'Fraunces',serif;color:var(--rose);margin-right:6px}
+.qcard.y{background:var(--peach-soft);border-color:var(--peach)}
+
+.moods{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.mood{border:2px solid var(--line);background:#fff;border-radius:16px;padding:10px 16px;font-size:16px;font-weight:800;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:92px}
+.mood span{font-size:30px}
+.mood.sel{border-color:var(--teal);background:var(--teal-soft)}
+
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.fcard{position:relative;background:var(--bg);border:2px solid var(--line);border-radius:16px;min-height:150px;padding:14px;cursor:pointer;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;transition:.2s}
+.fcard:hover{border-color:var(--teal)}
+.fcard .emo{font-size:34px;line-height:1}
+.fcard .en{font-family:'Fraunces',serif;font-weight:800;font-size:21px;color:var(--ink);margin-top:6px}
+.fcard .back{display:none;flex-direction:column;gap:4px}
+.fcard.flip{background:var(--peach-soft);border-color:var(--peach)}
+.fcard.flip .front{display:none}
+.fcard.flip .back{display:flex}
+.fcard .back .u{font-weight:800;color:#B5502F;font-size:18px}
+.fcard .back .ex{font-size:14px}
+.fcard .mini{position:absolute;right:8px;top:8px;width:28px;height:28px;font-size:11px}
+
+.bodybox{display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:18px;align-items:start;margin:10px 0}
+@media(max-width:700px){.bodybox{grid-template-columns:1fr}}
+.bodysvg{background:#fff;border:2px solid var(--teal);border-radius:20px;padding:6px;max-width:300px;margin:0 auto;width:100%}
+.bodysvg svg{width:100%;height:auto;display:block}
+.part{cursor:pointer;fill:rgba(244,162,97,0);stroke:none;transition:fill .15s}
+.part:hover{fill:rgba(244,162,97,.35)}
+.part.sel{fill:rgba(244,162,97,.6)}
+.part.good{fill:rgba(47,170,100,.6)}
+.part.bad{fill:rgba(231,76,60,.55)}
+.scene{display:grid;grid-template-columns:200px 1fr;gap:16px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0}
+@media(max-width:640px){.scene{grid-template-columns:1fr}}
+.ph{position:relative;border-radius:12px;overflow:hidden;min-height:150px;background:linear-gradient(135deg,var(--teal-soft),var(--peach-soft));display:grid;place-items:center;font-size:60px}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph label{position:absolute;left:6px;bottom:6px;font-size:12px;font-weight:800;background:rgba(255,255,255,.85);border-radius:99px;padding:2px 10px;cursor:pointer;color:var(--teal)}
+.ph input{display:none}
+.scene h3{font-size:20px;margin-bottom:4px}
+.sline{margin:3px 0;font-weight:600}
+.sline b{color:var(--rose)}
+.wchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.wchip{border:2px solid var(--teal);background:#fff;color:var(--teal);border-radius:99px;padding:4px 12px;font-weight:800;cursor:pointer;font-size:15px}
+.wchip.open{background:var(--teal);color:#fff}
+.wtr{margin-top:6px;font-weight:800;color:#B5502F;min-height:1.4em}
+.bodyinfo{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:16px 18px;min-height:150px}
+.bodyinfo .big{font-family:'Fraunces',serif;font-size:34px;font-weight:800;color:var(--teal)}
+.bodyinfo .sent{font-size:20px;font-weight:800;margin-top:4px}
+.bodymodes{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.bodyfb{font-weight:800;margin-top:8px;min-height:1.4em}
+.bodyfb.ok{color:var(--ok)} .bodyfb.no{color:var(--bad)}
+
+.audiobox{background:var(--bg);border:2px dashed var(--teal);border-radius:16px;padding:16px;margin:12px 0}
+.audiobox .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:6px 0}
+.audiobox audio{width:100%;margin-top:8px}
+.audiobox .note{font-size:14px;color:var(--muted)}
+.own{margin-top:10px;font-size:14px;color:var(--muted);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.own input{display:none}
+
+.video{position:relative;padding-top:56.25%;border-radius:16px;overflow:hidden;background:#000;margin:10px 0}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.credit{font-size:14px;color:var(--muted)}
+.credit a{color:var(--teal);font-weight:800}
+
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.pcard{border:2px solid var(--line);border-radius:16px;padding:14px;background:#fff;display:flex;flex-direction:column;gap:8px}
+.pcard.fav{border-color:var(--peach);background:var(--peach-soft)}
+.pcard .sit{font-weight:700;color:#B5502F}
+.pcard .eng{display:none;font-family:'Fraunces',serif;font-weight:800;font-size:19px;color:var(--ink)}
+.pcard.show .eng{display:block}
+.pcard .row{display:flex;gap:8px;align-items:center}
+.pcard .star{margin-left:auto;background:none;border:0;font-size:24px;cursor:pointer;color:#d8c7a8}
+.pcard.fav .star{color:var(--peach)}
+.favcount{font-weight:800;margin:8px 0}
+.formula{background:var(--ink);color:#fff;border-radius:16px;padding:16px 20px;margin:14px 0;font-weight:700}
+.formula .f{font-family:'Fraunces',serif;font-size:clamp(18px,3.2vw,24px);margin:4px 0}
+.formula em{font-style:normal;color:var(--peach)}
+.contrast{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+@media(max-width:640px){.contrast{grid-template-columns:1fr}}
+.contrast div{border-radius:14px;padding:12px 16px;font-weight:700}
+.contrast .c1{background:var(--teal-soft);border:2px solid var(--teal)}
+.contrast .c2{background:var(--rose-soft);border:2px solid var(--rose)}
+.contrast b{display:block;font-family:'Fraunces',serif;font-size:19px;margin-bottom:4px}
+
+.qblock{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:10px 0;background:#fff}
+.qblock .q{font-weight:800;margin-bottom:8px;display:flex;gap:10px;align-items:center}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{border:2px solid var(--line);background:var(--card);border-radius:12px;padding:8px 14px;font-weight:700;cursor:pointer;font-size:16px;color:var(--ink);text-align:left}
+.opt:hover{border-color:var(--teal)}
+.opt.right{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.opt.locked{cursor:default}
+.score{margin-top:10px;font-weight:800}
+.fb{font-weight:800;margin-top:8px;min-height:1.2em}
+.fb.ok{color:var(--ok)} .fb.no{color:var(--bad)}
+.check{display:flex;gap:10px;align-items:center;padding:8px 12px;border:2px solid var(--line);border-radius:12px;margin:6px 0;cursor:pointer;background:#fff;font-weight:700}
+.check input{width:20px;height:20px;accent-color:var(--teal)}
+.check.right{background:var(--ok-soft);border-color:var(--ok)}
+.check.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.order{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.ochip{border:2px solid var(--line);background:#fff;border-radius:12px;padding:8px 14px;font-weight:700;cursor:pointer;font-size:16px}
+.ochip.used{opacity:.35;pointer-events:none}
+.answerline{min-height:46px;border:2px dashed var(--line);border-radius:12px;padding:8px 10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.answerline .ochip{background:var(--teal-soft);border-color:var(--teal)}
+
+.advcard{background:var(--ink);color:#fff;border-radius:18px;padding:18px 22px;margin:12px 0;min-height:130px}
+.advcard .tag{display:inline-block;background:var(--peach);color:var(--ink);font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:3px 10px;border-radius:99px}
+.advcard .big{font-family:'Fraunces',serif;font-size:26px;color:var(--peach);margin-top:8px}
+.advcard .ua{color:#FCD5BE}
+.advcard .hint{display:none;margin-top:10px;background:rgba(255,255,255,.1);border-radius:10px;padding:10px 14px;font-weight:700}
+.advcard .hint.show{display:block}
+.advcard .play{margin-top:8px}
+.advcard .act{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+
+.sim{border:3px solid var(--teal);border-radius:20px;background:#F8FCFA;padding:14px}
+.simtop{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.simtop .grow{flex:1;min-width:120px;font-weight:800;color:var(--teal)}
+.chat{display:flex;flex-direction:column;gap:10px;max-height:420px;overflow-y:auto;padding:6px 4px}
+.msg{display:flex;gap:8px;align-items:flex-start;max-width:92%}
+.msg .av{font-size:26px;flex:none}
+.bub{border-radius:16px;padding:10px 14px;font-weight:700;line-height:1.4}
+.msg.doc .bub{background:#fff;border:2px solid var(--teal)}
+.msg.me{align-self:flex-end;flex-direction:row-reverse}
+.msg.me .bub{background:var(--teal-soft);border:2px solid var(--teal)}
+.hidetext .msg.doc .bub .tx{filter:blur(6px);user-select:none}
+.msg .play{width:30px;height:30px;font-size:12px}
+.choices{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.choice{display:flex;gap:8px;align-items:center}
+.choice .pick{flex:1;text-align:left;border:2px solid var(--teal);background:#fff;border-radius:14px;padding:10px 14px;font-weight:800;font-size:17px;cursor:pointer;color:var(--ink)}
+.choice .pick:hover{background:var(--teal-soft)}
+.choice .pick.own{border-style:dashed;color:var(--muted)}
+.choice .play{width:30px;height:30px;font-size:12px}
+.simhelp{font-weight:700;color:var(--muted);margin:6px 0}
+.endbox{background:var(--peach-soft);border:2px solid var(--peach);border-radius:14px;padding:12px 16px;margin-top:10px;font-weight:700}
+.endbox ul{margin:6px 0 6px 18px;padding:0}
+.controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.timer{font-family:'Fraunces',serif;font-size:34px;min-width:110px}
+.timer.low{color:var(--rose)}
+
+.ticks label{display:flex;gap:10px;align-items:center;padding:8px 0;font-weight:700;cursor:pointer}
+.ticks input{width:20px;height:20px;accent-color:var(--teal)}
+.card{background:var(--bg);border:2px dashed var(--teal);border-radius:16px;padding:16px 20px;font-size:19px;font-weight:700;line-height:2}
+.blank{display:inline-block;min-width:110px;border-bottom:3px dotted var(--teal);height:1.1em;vertical-align:baseline}
+.recbox{background:var(--bg);border:2px dashed var(--teal);border-radius:16px;padding:14px 16px;margin:12px 0}
+.recbox .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.recbox audio{width:100%;margin-top:8px}
+.recmsg{font-size:14px;color:var(--muted);margin-top:6px}
+
+details.notes{margin-top:22px;border:1px dashed var(--muted);border-radius:12px;background:#F8F3E6}
+details.notes summary{cursor:pointer;padding:10px 16px;font-weight:800;color:var(--muted)}
+details.notes[open] summary{border-bottom:1px dashed var(--muted)}
+details.notes .body{padding:12px 18px 16px;font-size:15.5px}
+details.notes ul{margin:6px 0 6px 18px;padding:0}
+
+.finish{text-align:center;padding:30px 24px}
+.stamp{display:none;margin:20px auto;width:210px;height:210px;border-radius:50%;border:6px double var(--teal);color:var(--teal);place-items:center;text-align:center;transform:rotate(-8deg);font-family:'Fraunces',serif;font-weight:800;font-size:22px;line-height:1.1}
+.stamp.show{display:grid;animation:pop .6s cubic-bezier(.2,1.6,.4,1)}
+.stamp small{display:block;font-family:'Nunito',sans-serif;font-size:13px;letter-spacing:.1em;font-weight:800;margin-top:6px}
+@keyframes pop{0%{transform:scale(.2) rotate(-40deg);opacity:0}100%{transform:scale(1) rotate(-8deg);opacity:1}}
+.confetti{position:fixed;top:-20px;width:10px;height:14px;z-index:999;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.9}}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:10px 0 50px}
+.hidetext .msg.doc .bub.reveal .tx{filter:none}
+.dlg.hidetext .msg .bub .tx{filter:blur(6px);user-select:none}
+.dlg{display:flex;flex-direction:column;gap:10px;margin:8px 0}
+.bub small{font-weight:800;color:var(--muted);font-size:12px}
+.phonebtns{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+.scbar{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.scsit{margin-bottom:8px}
+.phoneout{background:var(--bg);border:2px dashed var(--teal);border-radius:16px;padding:12px 16px;margin:10px 0}
+.sline.blur{filter:blur(6px);user-select:none}
+.choice{flex-wrap:wrap}
+.choice input{min-width:0;width:100%;flex:1 1 180px}
+.scene{grid-template-columns:140px 1fr}
+.ph{font-size:44px}
+@media(max-width:640px){.scene{grid-template-columns:1fr}}
+.phrasebank{margin:10px 0}
+.phrasebank .choice{align-items:center}
+.cmpcard{background:var(--bg);border:2px solid var(--teal);border-radius:18px;padding:18px;margin:12px 0;text-align:center}
+.cmpvs{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;font-family:'Fraunces',serif;font-size:26px;font-weight:700;color:var(--ink)}
+.cmpvs b{font-size:16px;color:var(--rose)}
+.cmpw{margin-top:12px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+
+.pic{position:relative;width:100%;aspect-ratio:16/10;background:linear-gradient(135deg,#DCE8F7,#F7E7C9);border-radius:12px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.pic .emo{font-size:48px;line-height:1}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cmpside{display:flex;flex-direction:column;gap:6px;align-items:center;width:200px;max-width:42%}
+.cmpside span{font-size:22px}
+.chask{background:#FFF4DD;border:2px solid var(--peach);border-radius:14px;padding:10px 14px;font-weight:800;margin:8px 0}
+.chgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0}
+.chcard{position:relative;background:#fff;border:2px solid #D6E1F0;border-radius:18px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.chcard.sel{border-color:var(--teal);box-shadow:0 0 0 4px rgba(47,93,155,.18);background:#F4F8FE}
+.chtag{position:absolute;top:16px;left:16px;z-index:2;background:var(--teal);color:#fff;font-weight:900;border-radius:50%;width:30px;height:30px;display:flex;align-items:center;justify-content:center}
+.chbody h3{margin:2px 0 2px;font-family:'Fraunces',serif;font-size:21px}
+.chprice{font-family:'Fraunces',serif;font-size:26px;font-weight:800;color:var(--rose)}
+.chprice small{font-family:'Nunito',sans-serif;font-size:13px;color:#5a6b85;font-weight:700}
+.chbody ul{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:4px}
+.chbody li{display:grid;grid-template-columns:24px 1fr;grid-template-areas:"i l" "i v";font-size:14px;line-height:1.25}
+.chbody li span{grid-area:i;font-size:17px}
+.chbody li i{grid-area:l;font-style:normal;color:#5a6b85;font-size:12px}
+.chbody li b{grid-area:v}
+.chpick{margin-top:auto;align-self:stretch}
+.chwords{margin:6px 0 10px;line-height:2.1}
+.chex{margin:8px 0}
+.chresbox{background:#EAF5EC;border:2px solid #4CAF73;border-radius:14px;padding:10px 14px;margin:8px 0}
+.chwhy{background:#FFF4DD;border:2px solid var(--peach);border-radius:14px;padding:10px 14px;font-weight:800;font-size:18px;margin:6px 0}
+@media(max-width:760px){.chgrid{grid-template-columns:1fr}.wstrip{grid-template-columns:repeat(2,1fr)}.cmpside{width:42%}}
+
+.scale{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin:12px 0 8px}
+.sc{border:2px solid transparent;border-radius:16px;padding:10px 4px;font:inherit;font-weight:800;font-size:13px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;color:#16263F}
+.sc span{font-size:32px;line-height:1}
+.sc0{background:#BFE8CC}.sc1{background:#D3EEC0}.sc2{background:#E6F3B8}.sc3{background:#FFF1B0}.sc4{background:#FFDDA6}.sc5{background:#FFC4A0}.sc6{background:#FFA99A}
+.sc.sel{border-color:var(--teal);box-shadow:0 0 0 4px rgba(47,93,155,.25);transform:translateY(-3px)}
+.scalefb{background:#fff;border:2px dashed #C9D6EA;border-radius:14px;padding:10px 14px;margin:4px 0 12px;min-height:24px}
+.sayq{color:var(--rose);font-weight:800;margin-left:8px}
+.pat{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0}
+.pc{background:#fff;border:2px solid #D6E1F0;border-radius:16px;padding:12px 14px}
+.pt{font-weight:900;font-size:15px;margin-bottom:6px}.pt .ua{display:block;font-weight:600;font-size:12px}
+.pf{font-family:'Fraunces',serif;font-size:22px;font-weight:800;color:var(--teal);background:var(--bg);border-radius:10px;padding:4px 10px;display:inline-block;margin-bottom:8px}
+.pe{font-size:17px;font-weight:700;padding:2px 0}
+.pe em,.pf em{font-style:normal;color:var(--rose);font-weight:900}
+.pc.long{border-color:var(--peach)}.pc.irr{border-color:#7AB892}
+.pc.than{grid-column:1/-1;background:#FFF4DD;border-color:var(--peach)}
+.pe.big{font-size:21px;padding:4px 0}.pe em.th{background:var(--peach);padding:0 8px;border-radius:8px;color:var(--ink)}
+@media(max-width:760px){.scale{grid-template-columns:repeat(4,1fr)}.pat{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="sign">⚖️</div>
+  <div class="wrap">
+    <span class="tag">Grammar &amp; Speaking · A1+ → A2</span>
+    <h1>Compare It: Bigger, Cheaper, Better</h1>
+    <p>Compare people, places, food and prices. Listen to real voices, learn the pattern, and choose a hotel, a train, a gift and a restaurant.</p>
+    <div class="meta">
+      <span class="chip">50 minutes</span>
+      <span class="chip">-er / more</span>
+      <span class="chip">real voices</span>
+      <span class="chip">comparatives</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <details class="audiobar" id="audiobar">
+    <summary>🔊 Audio settings — choose the best voices on this computer</summary>
+    <div class="in">
+      <div>
+        <label for="voiceA">Voice 1 (woman, Natali)</label>
+        <select id="voiceA"></select>
+        <div class="row"><button class="btn sm alt" id="testA" type="button">Test voice 1</button></div>
+      </div>
+      <div>
+        <label for="voiceB">Voice 2 (man, the other person)</label>
+        <select id="voiceB"></select>
+        <div class="row"><button class="btn sm alt" id="testB" type="button">Test voice 2</button></div>
+      </div>
+      <div class="full">
+        <label for="speed">Speed: <span id="speedVal">0.90</span></label>
+        <input type="range" id="speed" min="0.6" max="1.1" step="0.05" value="0.9">
+      </div>
+      <div class="full tip">
+        Default voices: <b>Google US English</b> (woman) and <b>Google UK English Male</b> (man), in Chrome. If they are not there, the lesson uses <b>Microsoft Mark</b> or the best voice it can find.
+      </div>
+    </div>
+  </details>
+</div>
+
+<nav class="line" aria-label="Lesson progress">
+  <div class="line-inner">
+    <div class="stops" id="stops"><div class="fill" id="fill"></div></div>
+    <button class="ua-btn" id="uaBtn" type="button">UA: off</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- 1 WARM-UP -->
+<section class="step" id="s1" data-label="Warm-up">
+  <div class="step-head"><div class="num">1</div><h2>Warm-up: How Are You?</h2><span class="time">4 min</span></div>
+  <p class="goal">How do you feel today? Click on the scale. Then talk to the teacher.<span class="ua"> Як ти почуваєшся сьогодні? Обери на шкалі</span></p>
+  <div class="scale" id="scale"></div>
+  <div class="scalefb" id="scaleFb">Click a face on the scale.</div>
+  <div class="qgrid">
+    <div class="qcard y"><b>1</b>Do you feel better or worse than yesterday? Why?<span class="ua">Ти почуваєшся краще чи гірше, ніж учора? Чому?</span></div>
+    <div class="qcard y"><b>2</b>How was your week?<span class="ua">Як минув твій тиждень?</span></div>
+    <div class="qcard y"><b>3</b>Which do you like more: tea or coffee? Why?<span class="ua">Що тобі більше подобається: чай чи кава? Чому?</span></div>
+    <div class="qcard y"><b>4</b>Is life in the Netherlands different from life in Ukraine? How?<span class="ua">Життя в Нідерландах відрізняється від життя в Україні? Чим?</span></div>
+    <div class="qcard y"><b>5</b>Do you use a bike, a train or a bus? Which one do you like?<span class="ua">Ти їздиш велосипедом, потягом чи автобусом? Що тобі більше подобається?</span></div>
+  </div>
+</section>
+
+<!-- 2 LISTENING -->
+<section class="step" id="s2" data-label="Listening">
+  <div class="step-head"><div class="num">2</div><h2>Listening: Four People Compare</h2><span class="time">10 min</span></div>
+  <p class="goal">Listen to four short talks. Four people compare things. Do the tasks.</p>
+
+  <div class="task">Before you listen<span class="ua">Перед слуханням</span>
+    <small>People compare their parents, two cities, movies and food. What can they say about Japanese and American food? Guess: which one is healthier? Which one is bigger?</small></div>
+
+  <div class="audiobox">
+    <div><b>🎧 Listen to the real voices</b></div>
+    <audio controls preload="none" style="width:100%;margin:8px 0">
+      <source src="https://www.elllo.org/Audio/SoundGrammar/A2-Audio/A2-09-Comparatives.mp3" type="audio/mpeg">
+    </audio>
+    <div class="video"><iframe src="https://player.vimeo.com/video/578766264" title="ELLLO A2-09 Comparatives" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+    <div class="credit">Audio and video: ELLLO, English Course for Beginners, A2-09 "Comparatives". If they do not play here, <a href="https://www.elllo.org/class/A2/A2-09-Comparatives.html" target="_blank" rel="noopener">open the lesson page</a> (button "Script" shows the text).</div>
+  </div>
+
+  <div class="task">A. Put the talks in order.<span class="ua">Постав розмови в порядок</span></div>
+  <div id="lA"></div>
+  <div class="task">B. True or False?<span class="ua">Правда чи ні?</span></div>
+  <div id="lB"></div>
+  <div class="task">C. Listen again. Choose the word.<span class="ua">Послухай ще раз. Обери слово</span></div>
+  <div id="lC"></div>
+
+  <details class="notes"><summary>Script: open after the tasks</summary><div class="body" id="scriptBox"></div></details>
+
+</section>
+
+<!-- 3 NOTICE THE RULE -->
+<section class="step" id="s3" data-label="The rule">
+  <div class="step-head"><div class="num">3</div><h2>Notice the Pattern</h2><span class="time">6 min</span></div>
+  <p class="goal">You heard: taller, smaller, harder, fresher, healthier, more difficult, better. Look at the six boxes.</p>
+
+  <div class="pat">
+    <div class="pc"><div class="pt">1 · Short word<span class="ua">Коротке слово</span></div><div class="pf">+ <em>er</em></div>
+      <div class="pe">tall → tall<em>er</em></div><div class="pe">cold → cold<em>er</em></div><div class="pe">small → small<em>er</em></div></div>
+    <div class="pc"><div class="pt">2 · Word ends in -e<span class="ua">Слово на -e</span></div><div class="pf">+ <em>r</em></div>
+      <div class="pe">safe → safe<em>r</em></div><div class="pe">nice → nice<em>r</em></div><div class="pe">large → large<em>r</em></div></div>
+    <div class="pc"><div class="pt">3 · big, hot, fat<span class="ua">Одна голосна + одна приголосна</span></div><div class="pf">double the letter + <em>er</em></div>
+      <div class="pe">big → big<em>ger</em></div><div class="pe">hot → hot<em>ter</em></div><div class="pe">fat → fat<em>ter</em></div></div>
+    <div class="pc"><div class="pt">4 · Word ends in -y<span class="ua">Слово на -y</span></div><div class="pf">y → <em>ier</em></div>
+      <div class="pe">happy → happ<em>ier</em></div><div class="pe">healthy → health<em>ier</em></div><div class="pe">easy → eas<em>ier</em></div></div>
+    <div class="pc long"><div class="pt">5 · Long word<span class="ua">Довге слово</span></div><div class="pf"><em>more</em> + word</div>
+      <div class="pe"><em>more</em> expensive</div><div class="pe"><em>more</em> difficult</div><div class="pe"><em>more</em> interesting</div></div>
+    <div class="pc irr"><div class="pt">6 · Special words<span class="ua">Особливі слова: запам'ятай</span></div><div class="pf">no rule!</div>
+      <div class="pe">good → <em>better</em></div><div class="pe">bad → <em>worse</em></div></div>
+    <div class="pc than"><div class="pt">The little word: than<span class="ua">Маленьке слово than</span></div>
+      <div class="pe big">My dad is tall<em>er</em> <em class="th">than</em> my mom.</div>
+      <div class="pe big">This room is <em>more</em> expensive <em class="th">than</em> that room.</div></div>
+  </div>
+
+  <div class="task">What is the comparative?<span class="ua">Яка порівняльна форма?</span></div>
+  <div id="rQuiz"></div>
+
+</section>
+
+<!-- 4 PRACTICE -->
+<section class="step" id="s4" data-label="Practice">
+  <div class="step-head"><div class="num">4</div><h2>Practice: Make Comparisons</h2><span class="time">8 min</span></div>
+  <p class="goal">Choose the right sentence. Then build sentences.</p>
+
+  <div class="task">A. Choose the correct sentence.<span class="ua">Обери правильне речення</span></div>
+  <div id="pQuiz"></div>
+
+  <div class="task">B. Put the words in order.<span class="ua">Склади речення</span></div>
+  <div id="pOrder1"></div>
+  <div id="pOrder2" style="margin-top:10px"></div>
+  <div id="pOrder3" style="margin-top:10px"></div>
+  <div id="pOrder4" style="margin-top:10px"></div>
+
+</section>
+
+<!-- 5 COMPARE CARDS -->
+<section class="step" id="s5" data-label="Compare cards">
+  <div class="step-head"><div class="num">5</div><h2>Speaking: Compare It!</h2><span class="time">8 min</span></div>
+  <p class="goal">Click "Next pair". Say two sentences. Use the words. Then click "Show example".</p>
+
+  <div class="cmpcard" id="cmpCard"></div>
+  <div class="controls">
+    <button class="btn" id="cmpNext" type="button">Next pair ➜</button>
+    <button class="btn alt" id="cmpIdea" type="button">💡 Show example</button>
+    <button class="btn alt" id="cmpPlay" type="button">▶ Listen to example</button>
+  </div>
+  <div class="credit">Say one sentence with <b>-er / more</b>. Then say: <b>I prefer… because…</b></div>
+
+</section>
+
+<!-- 6 CHOOSE THE BEST OPTION -->
+<section class="step" id="s6" data-label="Choose">
+  <div class="step-head"><div class="num">6</div><h2>Speaking: Choose the Best Option</h2><span class="time">11 min</span></div>
+  <p class="goal">Choose a situation. Look at the three cards. Compare them out loud. Then choose one and say why.</p>
+
+  <div class="scbar" id="chBar"></div>
+  <div class="scsit" id="chSit"></div>
+  <div class="chask" id="chAsk"></div>
+  <div class="chgrid" id="chGrid"></div>
+  <div class="chwords" id="chWords"></div>
+
+  <div class="controls">
+    <button class="btn" id="chPrep" type="button">⏱ Prepare: 1 minute</button>
+    <div class="timer" id="chPrepT" style="font-size:26px">1:00</div>
+    <button class="btn alt" id="chWhy" type="button">🗣 Ask me: Why?</button>
+    <button class="btn alt" id="chIdea" type="button">💡 Show example</button>
+    <button class="btn alt" id="chPlay" type="button">▶ Listen to example</button>
+  </div>
+  <div class="chex" id="chEx"></div>
+  <div class="chres" id="chRes"></div>
+
+  <div class="controls">
+    <div class="timer" id="timer">11:00</div>
+    <button class="btn sm peach" id="tStart" type="button">Start</button>
+    <button class="btn sm alt" id="tReset" type="button">Reset</button>
+  </div>
+
+</section>
+
+<!-- 7 WRAP-UP + HW -->
+<section class="step" id="s7" data-label="Wrap-up">
+  <div class="step-head"><div class="num">7</div><h2>Wrap-up &amp; Homework</h2><span class="time">4 min</span></div>
+
+  <div class="task">Last check: fix the mistake<span class="ua">Остання перевірка: виправ помилку</span></div>
+  <div id="eQuiz"></div>
+
+  <div class="task">Self-check<span class="ua">Самоперевірка</span></div>
+  <div class="ticks">
+    <label><input type="checkbox"> I can compare two things (taller than, more expensive than).</label>
+    <label><input type="checkbox"> I know when to use -er and when to use more.</label>
+    <label><input type="checkbox"> I know good → better and bad → worse.</label>
+    <label><input type="checkbox"> I can choose and say why (I choose… because…).</label>
+    <label><input type="checkbox"> I remember the word than.</label>
+  </div>
+
+  <div class="task">Teacher feedback: 3 phrases to improve<span class="ua">Фідбек від викладачки: 3 фрази, які покращуємо</span></div>
+  <div class="card" style="line-height:2.2">
+    1. I said: <span class="blank" style="min-width:160px"></span> → Better: <span class="blank" style="min-width:160px"></span><br>
+    2. I said: <span class="blank" style="min-width:160px"></span> → Better: <span class="blank" style="min-width:160px"></span><br>
+    3. I said: <span class="blank" style="min-width:160px"></span> → Better: <span class="blank" style="min-width:160px"></span>
+  </div>
+
+  <div class="task">Homework 1: Shopping detective 🛒<span class="ua">ДЗ 1: детектив у магазині</span>
+    <small>Next time you are in a shop in the Netherlands, choose two similar things (two kinds of cheese, two shampoos, two jackets). Take a photo of both. Write 3 sentences: <b>A is cheaper than B. B is bigger than A. I choose … because …</b></small></div>
+  <div class="card" style="line-height:2.2">
+    A: <span class="blank" style="min-width:140px"></span> B: <span class="blank" style="min-width:140px"></span><br>
+    1. <span class="blank" style="min-width:280px"></span> than <span class="blank" style="min-width:140px"></span>.<br>
+    2. <span class="blank" style="min-width:280px"></span> than <span class="blank" style="min-width:140px"></span>.<br>
+    3. I choose <span class="blank" style="min-width:140px"></span> because <span class="blank" style="min-width:200px"></span>.
+  </div>
+
+  <div class="task">Homework 2: Voice message (1 minute)<span class="ua">ДЗ 2: голосове повідомлення</span>
+    <small>Compare life in the Netherlands and Ukraine: weather, food, prices, people. Say 5 sentences with -er / more. Use: bigger, smaller, colder, warmer, more expensive, cheaper, more beautiful…</small></div>
+  <div class="recbox">
+    <div class="row">
+      <button class="btn sm" id="recStart" type="button">● Record</button>
+      <button class="btn sm alt" id="recStop" type="button" disabled>■ Stop</button>
+      <a class="btn sm alt" id="recDl" style="display:none" download="my-voice-message.webm">Download</a>
+    </div>
+    <audio id="recPlay" controls style="display:none"></audio>
+    <div class="recmsg" id="recMsg">Listen to yourself. Send the recording to your teacher. If recording does not work in your browser, record a voice message on your phone.</div>
+  </div>
+
+  <div class="task">Homework 3 (optional): My family<span class="ua">ДЗ 3 (за бажанням): моя родина</span>
+    <small>Compare two people in your family (my mother and my sister, my mother and me). Write 5 sentences: age, height, character, hobbies. Example: <i>My mother is older than me, but I am taller than her.</i></small></div>
+
+
+  <div class="finish">
+    <div class="stamp" id="stamp"><div>COMPARE<br>COMPLETE<small>WELL DONE, NATALI</small></div></div>
+    <button class="btn peach" id="finishBtn" type="button">Finish lesson</button>
+  </div>
+</section>
+
+</main>
+<footer>Compare It · A1+ → A2 · 1-to-1 lesson · listening based on ELLLO A2-09 "Comparatives" · photos: Unsplash</footer>
+
+<script>
+/* ---------- HELPERS ---------- */
+function $(id){return document.getElementById(id)}
+function el(tag, cls, html){var e=document.createElement(tag); if(cls)e.className=cls; if(html!==undefined)e.innerHTML=html; return e}
+function shuffle(a){ for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t;} return a; }
+$("uaBtn").onclick=function(){ var on=document.body.classList.toggle("ua-on"); this.textContent = on ? "UA: on" : "UA: off"; };
+
+/* ---------- SPEECH ---------- */
+var VOICES=[], voiceA=null, voiceB=null, stopFlag=false, speedBase=0.9;
+var FEM=/female|samantha|karen|moira|zira|susan|serena|tessa|fiona|victoria|hazel|libby|maisie|sonia|jenny|aria|ava|emma|nova|joanna|kendra|salli|ivy/i;
+var MAL=/\bmale\b|daniel|alex|david|george|mark|oliver|ryan|thomas|guy|james|fred|davis|brian|eric|roger|arthur/i;
+var PREF_A=[/^Google US English$/i,/Google US English/i,/Google UK English Female/i];
+var PREF_B=[/^Google UK English Male$/i,/Google UK English Male/i,/Microsoft Mark/i,/\bMark\b/i];
+function vscore(v,wantFem){
+  var s=0, n=v.name, pref=wantFem?PREF_A:PREF_B;
+  for(var i=0;i<pref.length;i++){ if(pref[i].test(n)){ s+=100-i*10; break; } }
+  if(/natural|online/i.test(n)) s+=20;
+  if(/enhanced|premium/i.test(n)) s+=12;
+  if(/^en-GB/i.test(v.lang)) s+=3; else if(/^en-US/i.test(v.lang)) s+=2;
+  var isF=FEM.test(n) && !/\bmale\b/i.test(n.replace(/female/i,""));
+  var isM=MAL.test(n) && !isF;
+  if(wantFem && isF) s+=10; if(!wantFem && isM) s+=10;
+  if(wantFem && isM) s-=10; if(!wantFem && isF) s-=10;
+  return s;
+}
+function fillSelect(sel, wantFem, current){
+  sel.innerHTML="";
+  var sorted=VOICES.slice().sort(function(a,b){return vscore(b,wantFem)-vscore(a,wantFem)});
+  sorted.forEach(function(v){ var o=document.createElement("option"); o.value=v.voiceURI; o.textContent=v.name+" ("+v.lang+")"; sel.appendChild(o); });
+  if(current && sorted.some(function(v){return v.voiceURI===current})) sel.value=current;
+  else if(sorted[0]) sel.value=sorted[0].voiceURI;
+}
+function byURI(u){ return VOICES.find(function(v){return v.voiceURI===u}) || null; }
+function pickVoices(){
+  var all=(window.speechSynthesis && speechSynthesis.getVoices())||[];
+  VOICES=all.filter(function(v){return /^en/i.test(v.lang)});
+  var curA=$("voiceA").value, curB=$("voiceB").value;
+  fillSelect($("voiceA"),true,curA); fillSelect($("voiceB"),false,curB);
+  if(VOICES.length>1 && $("voiceA").value===$("voiceB").value){
+    var other=Array.prototype.find.call($("voiceB").options,function(o){return o.value!==$("voiceA").value});
+    if(other) $("voiceB").value=other.value;
+  }
+  voiceA=byURI($("voiceA").value); voiceB=byURI($("voiceB").value);
+}
+if(window.speechSynthesis){ pickVoices(); speechSynthesis.onvoiceschanged=pickVoices; }
+$("voiceA").onchange=function(){ voiceA=byURI(this.value); };
+$("voiceB").onchange=function(){ voiceB=byURI(this.value); };
+$("speed").oninput=function(){ speedBase=parseFloat(this.value); $("speedVal").textContent=speedBase.toFixed(2); };
+$("testA").onclick=function(){ stopSpeech(); stopFlag=false; speakOne("Hello, this is Natali.","A",false); };
+$("testB").onclick=function(){ stopSpeech(); stopFlag=false; speakOne("Hello, this is Mark.","B",false); };
+
+function speakOne(text, key, slow, done){
+  if(!window.speechSynthesis){ if(done)done(); return; }
+  var u=new SpeechSynthesisUtterance(text);
+  var v = key==="A" ? voiceA : voiceB;
+  if(v){u.voice=v; u.lang=v.lang;} else {u.lang="en-GB";}
+  u.rate = slow ? speedBase*0.75 : speedBase;
+  u.pitch = (!v || voiceA===voiceB) ? (key==="A"?1.2:0.8) : 1;
+  u.onend=function(){ if(done)done(); };
+  u.onerror=function(){ if(done)done(); };
+  speechSynthesis.speak(u);
+}
+function stopSpeech(){
+  stopFlag=true;
+  if(window.speechSynthesis) speechSynthesis.cancel();
+  document.querySelectorAll(".play.on").forEach(function(b){b.classList.remove("on"); b.textContent="▶";});
+}
+function playBtn(btn, text, key){
+  btn.onclick=function(e){
+    if(e) e.stopPropagation();
+    var wasOn=btn.classList.contains("on");
+    stopSpeech(); if(wasOn) return;
+    stopFlag=false; btn.classList.add("on"); btn.textContent="■";
+    var t = typeof text==="function" ? text() : text;
+    speakOne(t,key,false,function(){ btn.classList.remove("on"); btn.textContent="▶"; });
+  };
+}
+
+/* ---------- QUIZ ---------- */
+function renderQuiz(id, items){
+  var box=$(id), count=0, ok=0, sc=el("div","score","");
+  items.forEach(function(it){
+    var blk=el("div","qblock"); var q=el("div","q"); q.appendChild(document.createTextNode(it.q)); blk.appendChild(q);
+    var opts=el("div","opts"), touched=false, done=false;
+    var order=it.o.map(function(_,i){return i;}); if(!(it.o[0]==="True"&&it.o[1]==="False")) shuffle(order);
+    order.forEach(function(idx){
+      var txt=it.o[idx]; var btn=el("button","opt",txt); btn.type="button";
+      btn.onclick=function(){
+        if(done) return;
+        if(idx===it.a){
+          done=true; btn.classList.add("right");
+          opts.querySelectorAll(".opt").forEach(function(x){x.classList.add("locked")});
+          count++; if(!touched) ok++;
+          if(count===items.length) sc.textContent="First try: "+ok+" / "+items.length+(ok===items.length?"  Perfect!":"  Good work!");
+        } else { touched=true; btn.classList.add("wrong"); }
+      };
+      opts.appendChild(btn);
+    });
+    blk.appendChild(opts); box.appendChild(blk);
+  });
+  box.appendChild(sc);
+}
+function renderMulti(id, list){
+  var box=$(id), rows=[];
+  list.forEach(function(it){
+    var l=el("label","check"); var c=el("input"); c.type="checkbox";
+    l.appendChild(c); l.appendChild(document.createTextNode(it[0])); box.appendChild(l); rows.push({l:l,c:c,a:it[1]});
+  });
+  var b=el("button","btn sm","Check"); b.type="button"; var f=el("div","fb");
+  b.onclick=function(){
+    var ok=0;
+    rows.forEach(function(r){ r.l.classList.remove("right","wrong"); if(r.c.checked===r.a){ r.l.classList.add("right"); ok++; } else r.l.classList.add("wrong"); });
+    f.className="fb "+(ok===rows.length?"ok":"no");
+    f.textContent= ok===rows.length ? "All correct!" : ok+" / "+rows.length+". Try again and fix the red ones.";
+  };
+  box.appendChild(b); box.appendChild(f);
+}
+function renderOrder(id, correct){
+  var box=$(id), picked=[];
+  var line=el("div","answerline"); var pool=el("div","order"); var fb=el("div","fb");
+  var chips=shuffle(correct.slice());
+  function redraw(){
+    line.innerHTML=""; pool.innerHTML="";
+    picked.forEach(function(t){ line.appendChild(el("span","ochip",t)); });
+    if(!picked.length) line.appendChild(el("span","","Click in order…"));
+    chips.forEach(function(t){
+      var c=el("button","ochip"+(picked.indexOf(t)>-1?" used":""),t); c.type="button";
+      c.onclick=function(){ picked.push(t); fb.textContent=""; redraw(); };
+      pool.appendChild(c);
+    });
+  }
+  var chk=el("button","btn sm","Check"); chk.type="button";
+  var rst=el("button","btn sm alt","Reset"); rst.type="button"; rst.style.marginLeft="8px";
+  chk.onclick=function(){
+    if(picked.length<correct.length){ fb.className="fb no"; fb.textContent="Choose all the questions."; return; }
+    var ok=picked.every(function(t,i){return t===correct[i]});
+    fb.className="fb "+(ok?"ok":"no"); fb.textContent= ok ? "Correct!" : "Not yet. Listen again.";
+  };
+  rst.onclick=function(){ picked=[]; fb.textContent=""; redraw(); };
+  box.appendChild(line); box.appendChild(pool); box.appendChild(chk); box.appendChild(rst); box.appendChild(fb);
+  redraw();
+}
+/* ---------- DATA ---------- */
+function strip(t){ return t.replace(/<[^>]+>/g,""); }
+var LA=["Comparing people","Comparing places","Comparing movies","Comparing food"];
+var LB=[
+ {q:"The mother is older than the father.", o:["True","False"], a:0},
+ {q:"The father is taller than the mother.", o:["True","False"], a:0},
+ {q:"The mother is more talkative than the father.", o:["True","False"], a:0},
+ {q:"San Francisco is bigger than Los Angeles.", o:["True","False"], a:1},
+ {q:"San Francisco is more expensive than Los Angeles.", o:["True","False"], a:0},
+ {q:"The speaker thinks Los Angeles is a better place to live.", o:["True","False"], a:1},
+ {q:"The speaker likes the new Star Wars movies more.", o:["True","False"], a:1},
+ {q:"The speaker thinks American food is healthier than Japanese food.", o:["True","False"], a:1}
+];
+var LC=[
+ {q:"My dad is ___ than my mom.", o:["taller","more tall","tallest"], a:0},
+ {q:"San Francisco is ___ than Los Angeles.", o:["smaller","more small","smallest"], a:0},
+ {q:"It is ___ to find housing in San Francisco.", o:["harder","more hard","hardest"], a:0},
+ {q:"The new stories are ___ to follow.", o:["more difficult","difficulter","most difficult"], a:0},
+ {q:"Japanese meals are smaller and ___ than American meals.", o:["fresher","more fresh","freshest"], a:0},
+ {q:"I like Japanese food more than American food because it is ___.", o:["healthier","more healthy","healthyer"], a:0}
+];
+var SCRIPT=[
+ ["1) Comparing People","My mother and father are very different. My mom is older than my dad, but my dad looks older than my mom. My dad is more active because he plays sports. My mom is more talkative. She loves to talk with people. My dad is taller than my mom. My mom is shorter than my dad."],
+ ["2) Comparing Places","Los Angeles and San Francisco are both in California, but they are very different. San Francisco is smaller than Los Angeles. It is also colder. Los Angeles is bigger than San Francisco, but San Francisco is more expensive. It is harder to find housing in San Francisco. I think San Francisco is a better place to live."],
+ ["3) Comparing Movies","I think the old Star Wars movies are better than the new Star Wars movies. In the old movies, the characters were more interesting, and the story was faster. The new stories are more difficult to follow. I felt happier watching the old movies."],
+ ["4) Comparing Food","I like Japanese food more than American food because it is healthier. Japanese meals are smaller and fresher than American meals. American food is more international, though, so I like that about it. Still, I think Japanese food tastes better."]
+];
+var RQ=[
+ {q:"tall →", o:["taller","more tall","tallier"], a:0},
+ {q:"big →", o:["bigger","more big","biger"], a:0},
+ {q:"safe →", o:["safer","more safe","safeer"], a:0},
+ {q:"happy →", o:["happier","more happy","happyer"], a:0},
+ {q:"healthy →", o:["healthier","more healthy","healthyer"], a:0},
+ {q:"expensive →", o:["more expensive","expensiver","expensivier"], a:0},
+ {q:"interesting →", o:["more interesting","interestinger","interestier"], a:0},
+ {q:"good →", o:["better","gooder","more good"], a:0},
+ {q:"bad →", o:["worse","badder","more bad"], a:0}
+];
+var PQ=[
+ {q:"Choose: ", o:["A car is faster than a bicycle.","A car is more fast than a bicycle.","A car is fast than a bicycle."], a:0},
+ {q:"Choose: ", o:["My bag is heavier than your bag.","My bag is more heavy than your bag.","My bag is heavier then your bag."], a:0},
+ {q:"Choose: ", o:["Summer is warmer than winter.","Summer is more warm than winter.","Summer is warmest than winter."], a:0},
+ {q:"Choose: ", o:["Tea is better than coffee for me.","Tea is more good than coffee for me.","Tea is gooder than coffee for me."], a:0},
+ {q:"Choose: ", o:["This room is more expensive than that room.","This room is expensiver than that room.","This room is more expensive that that room."], a:0},
+ {q:"Choose: ", o:["I am happier today than yesterday.","I am more happy today than yesterday.","I am happyer today than yesterday."], a:0}
+];
+var EQ=[
+ {q:"Mistake: “My sister is more tall than me.” Fix it:", o:["My sister is taller than me.","My sister is tallest than me.","My sister is more taller than me."], a:0},
+ {q:"Mistake: “Today is more cold than yesterday.” Fix it:", o:["Today is colder than yesterday.","Today is colder then yesterday.","Today is coldest than yesterday."], a:0},
+ {q:"Mistake: “My new phone is more good than my old phone.” Fix it:", o:["My new phone is better than my old phone.","My new phone is gooder than my old phone.","My new phone is more better than my old phone."], a:0},
+ {q:"Mistake: “This coat is expensiver than that coat.” Fix it:", o:["This coat is more expensive than that coat.","This coat is more expensiver than that coat.","This coat is expensive than that coat."], a:0},
+ {q:"Mistake: “Ukraine is biger than the Netherlands.” Fix it:", o:["Ukraine is bigger than the Netherlands.","Ukraine is more big than the Netherlands.","Ukraine is bigest than the Netherlands."], a:0}
+];
+var PO1=["My","dad","is","taller","than","my","mom."];
+var PO2=["Japanese","food","is","healthier","than","American","food."];
+var PO3=["A","train","ticket","is","more","expensive","than","a","bus","ticket."];
+var PO4=["My","new","phone","is","better","than","my","old","phone."];
+function PH(id,w){ return "https://images.unsplash.com/"+id+"?w="+(w||520)+"&q=70&auto=format&fit=crop"; }
+function picHTML(id,emoji,alt){ return '<div class="pic"><span class="emo">'+emoji+'</span>'+(id?'<img src="'+PH(id)+'" alt="'+alt+'" loading="lazy" onerror="this.remove()">':'')+'</div>'; }
+var CMP=[
+ {a:"a bicycle",b:"a car",pa:["photo-1584278140365-2ab8bff2be82","🚲"],pb:["photo-1572401611152-cf63d874b019","🚗"],w:["fast","cheap","healthy","comfortable"],ex:"A car is faster than a bicycle, but a bicycle is healthier. I prefer a bicycle because it is cheaper."},
+ {a:"tea",b:"coffee",pa:["photo-1491720731493-223f97d92c21","🍵"],pb:["photo-1497515114629-f71d768fd07c","☕"],w:["strong","healthy","tasty","sweet"],ex:"Coffee is stronger than tea, but tea is healthier. I prefer tea because it is nicer for me."},
+ {a:"a train",b:"a bus",pa:["photo-1527295110-5145f6b148d0","🚆"],pb:["photo-1772380043258-c768a6b09691","🚌"],w:["fast","cheap","comfortable","slow"],ex:"A train is faster than a bus. A bus is cheaper, but a train is more comfortable."},
+ {a:"summer",b:"winter",pa:["photo-1537110008491-de25aefaf46a","☀️"],pb:["photo-1477601263568-180e2c6d046e","❄️"],w:["warm","cold","beautiful","long"],ex:"Summer is warmer than winter. Winter is colder and darker. I prefer summer because it is brighter."},
+ {a:"roses",b:"tulips",pa:["photo-1494972308805-463bc619d34e","🌹"],pb:["photo-1554494583-c4e1649bfe71","🌷"],w:["beautiful","expensive","big","cheap"],ex:"Roses are more expensive than tulips. Tulips are cheaper, but roses are more beautiful for me."},
+ {a:"the Netherlands",b:"Ukraine",pa:[null,"🇳🇱"],pb:[null,"🇺🇦"],w:["big","small","cold","expensive"],ex:"Ukraine is bigger than the Netherlands. The Netherlands is smaller, but it is more expensive."}
+];
+
+/* ---------- FEEL SCALE ---------- */
+var FEEL=[["🤩","the best","I feel the best today!","Why? What is good today?"],["😄","great","I feel great.","What happened? Tell me."],["🙂","good","I feel good.","Better than yesterday?"],["😐","OK","I feel OK.","Why only OK?"],["🙁","not so good","I don't feel so good.","What is the problem? Is it better than yesterday?"],["😞","bad","I feel bad.","Why? Is it worse than yesterday?"],["😫","awful","I feel awful.","Oh no. What happened?"]];
+(function(){
+  var box=$("scale"), fb=$("scaleFb");
+  FEEL.forEach(function(m,i){
+    var b=el("button","sc sc"+i,'<span>'+m[0]+'</span>'+m[1]); b.type="button";
+    b.onclick=function(){ box.querySelectorAll(".sc").forEach(function(x){x.classList.remove("sel")}); b.classList.add("sel");
+      fb.innerHTML='<b>'+m[2]+'</b> <span class="sayq">Teacher: '+m[3]+'</span>'; };
+    box.appendChild(b);
+  });
+})();
+
+/* ---------- RENDER ---------- */
+renderOrder("lA",LA); renderQuiz("lB",LB); renderQuiz("lC",LC);
+renderQuiz("rQuiz",RQ); renderQuiz("eQuiz",EQ); renderQuiz("pQuiz",PQ);
+renderOrder("pOrder1",PO1); renderOrder("pOrder2",PO2); renderOrder("pOrder3",PO3); renderOrder("pOrder4",PO4);
+(function(){
+  var box=$("scriptBox");
+  SCRIPT.forEach(function(c,ci){
+    box.appendChild(el("div","task",c[0]));
+    box.appendChild(el("div","sline",c[1]));
+  });
+})();
+var cmp={i:-1,order:shuffle(CMP.map(function(_,i){return i;})),n:0};
+function cmpDraw(showEx){
+  var c=CMP[cmp.order[cmp.i%CMP.length]], box=$("cmpCard");
+  box.innerHTML='<div class="cmpvs"><div class="cmpside">'+picHTML(c.pa[0],c.pa[1],c.a)+'<span>'+c.a+'</span></div><b>VS</b><div class="cmpside">'+picHTML(c.pb[0],c.pb[1],c.b)+'<span>'+c.b+'</span></div></div><div class="cmpw">'+c.w.map(function(w){return '<span class="wchip">'+w+'</span>'}).join(" ")+'</div>'+(showEx?'<div class="sline" style="margin-top:10px">💡 '+c.ex+'</div>':'');
+}
+$("cmpNext").onclick=function(){ cmp.i++; stopSpeech(); cmpDraw(false); };
+$("cmpIdea").onclick=function(){ if(cmp.i<0) cmp.i=0; cmpDraw(true); };
+$("cmpPlay").onclick=function(){ if(cmp.i<0) cmp.i=0; var c=CMP[cmp.order[cmp.i%CMP.length]]; stopSpeech(); stopFlag=false; speakOne(c.ex,"A",false); };
+cmp.i=0; cmpDraw(false);
+
+var CH={
+ hotel:{name:"🏨 Hotel",sit:"Ти їдеш до Brussels на два дні з подругою. Є три готелі. Порівняй їх, обери один і поясни чому.",
+  ask:"Your friend asks: “Natali, which hotel do we book? Why?”",
+  words:["cheaper than","more expensive than","closer to the station","farther from","bigger than","more comfortable than","better than","quieter than"],
+  cards:[
+   {n:"Hotel Central",e:"🏨",p:"photo-1618773928121-c32242e63f39",price:"€85",unit:"per night",f:[["📍","Distance to the station","300 m"],["⭐","Rating","8.4 / 10"],["🛏️","Room","20 m², double"],["🥐","Breakfast","included"]]},
+   {n:"Garden Hotel",e:"🌿",p:"photo-1551882547-ff40c63fe5fa",price:"€120",unit:"per night",f:[["📍","Distance to the station","2 km"],["⭐","Rating","9.1 / 10"],["🛏️","Room","28 m², double"],["🏊","Swimming pool","yes"]]},
+   {n:"City Hostel",e:"🛌",p:"photo-1709805619372-40de3f158e83",price:"€35",unit:"per night",f:[["📍","Distance to the station","1 km"],["⭐","Rating","7.6 / 10"],["🛏️","Room","shared, 6 beds"],["🥐","Breakfast","no"]]}
+  ],
+  ex:"Hotel Central is cheaper than Garden Hotel, and it is closer to the station. Garden Hotel is bigger and more comfortable, but it is more expensive. I choose Hotel Central because it is cheaper and closer."},
+ train:{name:"🚆 Ticket",sit:"Ти їдеш з Amsterdam до Brussels у суботу. Є три способи: швидкий потяг, повільний потяг і автобус. Порівняй і обери.",
+  ask:"Your mother asks: “Natali, how do you come to me on Saturday? Why?”",
+  words:["faster than","slower than","cheaper than","more expensive than","more comfortable than","better than","shorter than","longer than"],
+  cards:[
+   {n:"Fast train",e:"🚆",p:"photo-1527295110-5145f6b148d0",price:"€32",unit:"one way",f:[["⏱️","Time","1 h 10 min"],["🔁","Changes","none"],["💺","Seat","very comfortable"],["📶","Wi-Fi","yes"]]},
+   {n:"Slow train",e:"🚉",p:"photo-1773245995729-68bcabd3e2cb",price:"€18",unit:"one way",f:[["⏱️","Time","2 h 05 min"],["🔁","Changes","1 change"],["💺","Seat","comfortable"],["📶","Wi-Fi","no"]]},
+   {n:"Bus",e:"🚌",p:"photo-1772380043258-c768a6b09691",price:"€9",unit:"one way",f:[["⏱️","Time","2 h 40 min"],["🔁","Changes","none"],["💺","Seat","not very comfortable"],["📶","Wi-Fi","yes"]]}
+  ],
+  ex:"The fast train is faster than the bus, and it is more comfortable. The bus is cheaper than the train, but it is slower. I choose the slow train because it is cheaper than the fast train and more comfortable than the bus."},
+ gift:{name:"🎁 Gift",sit:"Завтра день народження твоєї мами в Бельгії. Є три подарунки. Порівняй їх, обери один і поясни чому.",
+  ask:"Your friend asks: “What do you buy for your mother? Why?”",
+  words:["cheaper than","more expensive than","bigger than","more beautiful than","more useful than","better for her","lasts longer than","nicer than"],
+  cards:[
+   {n:"Flowers",e:"💐",p:"photo-1469317835793-6d02c2392778",price:"€25",unit:"a big bouquet",f:[["🌸","Looks","very beautiful"],["⏳","Lasts","7 days"],["📏","Size","big"],["❤️","Mother likes it","a lot"]]},
+   {n:"Chocolates",e:"🍫",p:"photo-1687795097254-f019f9d7fd17",price:"€18",unit:"a box",f:[["😋","Taste","very good"],["⏳","Lasts","a long time"],["📏","Size","medium"],["❤️","Mother likes it","a lot"]]},
+   {n:"Candle",e:"🕯️",p:"photo-1602036598416-5604b2e2a7ed",price:"€30",unit:"one candle",f:[["🌸","Looks","nice"],["⏳","Lasts","40 hours"],["📏","Size","small"],["❤️","Mother likes it","a little"]]}
+  ],
+  ex:"The chocolates are cheaper than the candle, and they last longer than the flowers. The flowers are more beautiful and bigger than the chocolates. I choose the flowers because they are more beautiful, and my mother likes them a lot."},
+ food:{name:"🍽️ Restaurant",sit:"Ти з подругою хочеш повечеряти. Є три місця. Порівняй їх, обери одне і поясни чому.",
+  ask:"Your friend asks: “Where do we have dinner tonight? Why?”",
+  words:["cheaper than","more expensive than","closer than","quieter than","more romantic than","faster than","better than","more crowded than"],
+  cards:[
+   {n:"Bistro Roma",e:"🍝",p:"photo-1622140739492-f82f386260b5",price:"€30",unit:"per person",f:[["🚶","Walk from here","20 min"],["⭐","Rating","9.0 / 10"],["🔊","Place","quiet and cosy"],["⏱️","Waiting time","long"]]},
+   {n:"Pizza Corner",e:"🍕",p:"photo-1663610561489-3fbc54a0e606",price:"€12",unit:"per person",f:[["🚶","Walk from here","5 min"],["⭐","Rating","8.0 / 10"],["🔊","Place","noisy"],["⏱️","Waiting time","short"]]},
+   {n:"Café Terrace",e:"☕",p:"photo-1759050475187-674550fa911e",price:"€20",unit:"per person",f:[["🚶","Walk from here","10 min"],["⭐","Rating","8.5 / 10"],["🔊","Place","quiet, outside tables"],["🌡️","Today","cold outside"]]}
+  ],
+  ex:"Pizza Corner is cheaper than Bistro Roma, and it is closer. Bistro Roma is quieter and better, but it is more expensive. I choose Café Terrace because it is quieter than Pizza Corner and cheaper than Bistro Roma."}
+};
+var ch={k:null,pick:-1,prep:null,why:0};
+var WHYQ=["Why?","Why did you choose it?","Why not the other one?","Is it cheaper than the other one?","Is it better for us? Why?","Are you sure?"];
+function chBar(){
+  var bar=$("chBar"); bar.innerHTML="";
+  Object.keys(CH).forEach(function(k){
+    var b=el("button","btn alt",CH[k].name); b.type="button"; b.id="ch_"+k;
+    b.onclick=function(){ chSelect(k); }; bar.appendChild(b);
+  });
+}
+function chSelect(k){
+  stopSpeech(); if(ch.prep){ clearInterval(ch.prep); ch.prep=null; }
+  ch.k=k; ch.pick=-1; ch.why=0; var d=CH[k];
+  Object.keys(CH).forEach(function(x){ $("ch_"+x).className="btn"+(x===k?"":" alt"); });
+  $("chSit").innerHTML='<div class="always-ua" style="margin:8px 0">'+d.sit+'</div>';
+  $("chAsk").textContent="💬 "+d.ask;
+  var g=$("chGrid"); g.innerHTML="";
+  d.cards.forEach(function(c,i){
+    var card=el("div","chcard");
+    card.innerHTML='<div class="chtag">'+"ABC".charAt(i)+'</div>'+picHTML(c.p,c.e,c.n)+
+      '<div class="chbody"><h3>'+c.n+'</h3><div class="chprice">'+c.price+' <small>'+c.unit+'</small></div><ul>'+
+      c.f.map(function(f){ return '<li><span>'+f[0]+'</span><i>'+f[1]+'</i><b>'+f[2]+'</b></li>'; }).join("")+'</ul></div>';
+    var btn=el("button","btn sm chpick","I choose this"); btn.type="button"; btn.id="chpick"+i;
+    btn.onclick=function(){ chChoose(i); };
+    card.appendChild(btn); g.appendChild(card);
+  });
+  $("chWords").innerHTML='<b>Useful words:</b> '+d.words.map(function(w){ return '<span class="wchip">'+w+'</span>'; }).join(" ");
+  $("chEx").innerHTML=""; $("chRes").innerHTML="";
+  $("chPrep").textContent="⏱ Prepare: 1 minute"; $("chPrepT").textContent="1:00";
+}
+function chChoose(i){
+  if(!ch.k) return;
+  ch.pick=i; var c=CH[ch.k].cards[i];
+  document.querySelectorAll("#chGrid .chcard").forEach(function(x,j){ x.classList.toggle("sel",j===i); });
+  $("chRes").innerHTML='<div class="chresbox"><b>Your choice: '+c.n+'.</b> Now say: <i>I choose '+c.n+' because …</i> (use -er / more … than)</div>';
+  chWhy();
+}
+function chWhy(){
+  if(!ch.k) return;
+  var q=WHYQ[ch.why%WHYQ.length]; ch.why++;
+  var r=$("chRes"); var box=r.querySelector(".chwhy");
+  if(!box){ box=el("div","chwhy"); r.appendChild(box); }
+  box.textContent="🗣 "+q;
+  stopSpeech(); stopFlag=false; speakOne(q,"B",false);
+}
+$("chWhy").onclick=function(){ if(!ch.k){ chSelect("hotel"); } chWhy(); };
+$("chIdea").onclick=function(){ if(!ch.k) chSelect("hotel"); $("chEx").innerHTML='<div class="sline">💡 '+CH[ch.k].ex+'</div>'; };
+$("chPlay").onclick=function(){ if(!ch.k) chSelect("hotel"); stopSpeech(); stopFlag=false; speakOne(CH[ch.k].ex,"A",false); };
+$("chPrep").onclick=function(){
+  if(!ch.k) chSelect("hotel");
+  if(ch.prep){ clearInterval(ch.prep); ch.prep=null; $("chPrep").textContent="⏱ Prepare: 1 minute"; $("chPrepT").textContent="1:00"; return; }
+  var secs=60; $("chPrep").textContent="■ Stop"; $("chPrepT").textContent="1:00";
+  ch.prep=setInterval(function(){ secs--; $("chPrepT").textContent=Math.floor(secs/60)+":"+("0"+(secs%60)).slice(-2);
+    if(secs<=0){ clearInterval(ch.prep); ch.prep=null; $("chPrepT").textContent="Ready!"; $("chPrep").textContent="⏱ Prepare: 1 minute"; } },1000);
+};
+chBar(); chSelect("hotel");
+
+/* timer */
+(function(){
+  var secs=660, tid=null;
+  function show(){ var m=Math.floor(secs/60), s=secs%60; var t=$("timer"); t.textContent=(m<10?"0":"")+m+":"+(s<10?"0":"")+s; t.className="timer"+(secs<=60?" low":""); }
+  $("tStart").onclick=function(){
+    if(tid){ clearInterval(tid); tid=null; this.textContent="Start"; return; }
+    this.textContent="Pause";
+    tid=setInterval(function(){ secs--; show(); if(secs<=0){ clearInterval(tid); tid=null; $("tStart").textContent="Start"; secs=0; show(); } },1000);
+  };
+  $("tReset").onclick=function(){ clearInterval(tid); tid=null; secs=660; show(); $("tStart").textContent="Start"; };
+  show();
+})();
+
+/* ---------- RECORDER ---------- */
+(function(){
+  var rec=null, chunks=[], stream=null;
+  function msg(t){ $("recMsg").textContent=t; }
+  $("recStart").onclick=function(){
+    if(!navigator.mediaDevices || !window.MediaRecorder){ msg("Recording does not work in this browser. Record a voice message on your phone."); return; }
+    navigator.mediaDevices.getUserMedia({audio:true}).then(function(s){
+      stream=s; chunks=[]; rec=new MediaRecorder(s);
+      rec.ondataavailable=function(e){ if(e.data&&e.data.size) chunks.push(e.data); };
+      rec.onstop=function(){
+        var blob=new Blob(chunks,{type:rec.mimeType||"audio/webm"}), url=URL.createObjectURL(blob);
+        var p=$("recPlay"); p.src=url; p.style.display="block";
+        var d=$("recDl"); d.href=url; d.style.display="inline-block";
+        stream.getTracks().forEach(function(t){t.stop()});
+        msg("Listen to yourself. Then send the recording to your teacher.");
+      };
+      rec.start(); $("recStart").disabled=true; $("recStop").disabled=false; msg("Recording… speak now.");
+    }).catch(function(){ msg("The microphone is not allowed. Record a voice message on your phone."); });
+  };
+  $("recStop").onclick=function(){ if(rec&&rec.state!=="inactive") rec.stop(); $("recStart").disabled=false; $("recStop").disabled=true; };
+})();
+
+/* ---------- PROGRESS NAV ---------- */
+(function(){
+  var steps=[].slice.call(document.querySelectorAll(".step"));
+  var stops=$("stops"), btns=[];
+  steps.forEach(function(s,i){
+    var b=el("button","stop",'<i>'+(i+1)+'</i><span>'+s.dataset.label+'</span>'); b.type="button";
+    b.onclick=function(){ s.scrollIntoView({behavior:"smooth"}); };
+    stops.appendChild(b); btns.push(b);
+  });
+  function update(){
+    var current=0, mid=window.innerHeight*0.35;
+    steps.forEach(function(s,i){ if(s.getBoundingClientRect().top<mid) current=i; });
+    btns.forEach(function(b,i){ b.classList.toggle("on",i===current); b.classList.toggle("done",i<current); });
+    var w=btns.length>1 ? (current/(btns.length-1))*(stops.scrollWidth-28) : 0;
+    $("fill").style.width=w+"px";
+  }
+  window.addEventListener("scroll",update,{passive:true}); window.addEventListener("resize",update); update();
+})();
+
+/* ---------- FINISH ---------- */
+$("finishBtn").onclick=function(){
+  $("stamp").classList.add("show");
+  var colors=["#2F5D9B","#FFB547","#E4572E","#16263F","#fff"];
+  for(var i=0;i<90;i++){
+    var c=document.createElement("div"); c.className="confetti";
+    c.style.left=Math.random()*100+"vw"; c.style.background=colors[i%colors.length];
+    c.style.animationDuration=(2+Math.random()*2.5)+"s"; c.style.animationDelay=(Math.random()*0.8)+"s";
+    c.style.borderRadius=(i%3===0?"50%":"2px");
+    document.body.appendChild(c);
+    (function(n){setTimeout(function(){n.remove()},6000)})(c);
+  }
+  this.textContent="Lesson complete";
+};
+window.addEventListener("beforeunload",function(){ if(window.speechSynthesis) speechSynthesis.cancel(); });
+</script><script type="application/json" id="lesson-meta">{"title": "Compare It: Bigger, Cheaper, Better", "topic": "Порівняння: люди, місця, їжа, ціни; вибір готелю, квитка, подарунка, ресторану", "grammar": "Порівняльний ступінь прикметників: -er / more … than, better, worse", "tags": ["Граматика", "Розмова", "Аудіювання"], "words": [{"en": "taller", "uk": "вищий", "ex": "My dad is taller than my mom."}, {"en": "bigger", "uk": "більший", "ex": "Ukraine is bigger than the Netherlands."}, {"en": "safer", "uk": "безпечніший", "ex": "Cycling is safer here than in the city."}, {"en": "happier", "uk": "щасливіший", "ex": "I am happier today than yesterday."}, {"en": "healthier", "uk": "здоровіший", "ex": "Japanese food is healthier than American food."}, {"en": "cheaper", "uk": "дешевший", "ex": "Hotel Central is cheaper than Garden Hotel."}, {"en": "more expensive", "uk": "дорожчий", "ex": "A train ticket is more expensive than a bus ticket."}, {"en": "more comfortable", "uk": "зручніший", "ex": "The fast train is more comfortable than the bus."}, {"en": "more interesting", "uk": "цікавіший", "ex": "The old movies are more interesting."}, {"en": "better", "uk": "кращий", "ex": "My new phone is better than my old phone."}, {"en": "worse", "uk": "гірший", "ex": "Today the weather is worse than yesterday."}, {"en": "than", "uk": "ніж", "ex": "My dad is taller than my mom."}, {"en": "I choose … because …", "uk": "я обираю … тому що …", "ex": "I choose Hotel Central because it is cheaper and closer."}]}</script>
+</body>
+</html>
