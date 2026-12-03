@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shopping for Clothes & Outfits — Interactive Lesson</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #3D5A80;
+    --primary-light: #EDF3FA;
+    --primary-dark: #293D57;
+    --accent: #2A9D8F;
+    --accent-light: #E5F5F3;
+    --warm: #E07A5F;
+    --warm-light: #FCECE7;
+    --amber-soft: #FEF3E6;
+    --bg-top: #FFFDF9;
+    --bg-bottom: #FFF5EB;
+    --card: #FFFFFF;
+    --text: #24303C;
+    --muted: #5C6B7A;
+    --border: #E8DFD5;
+    --success: #2A9D8F;
+    --success-bg: #E5F5F3;
+    --error: #E07A5F;
+    --error-bg: #FCECE7;
+    --shadow: 0 10px 28px rgba(61, 90, 128, 0.08);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+    color: var(--text);
+    line-height: 1.6;
+    padding-bottom: 64px;
+    min-height: 100vh;
+  }
+  h1, h2, h3, .step-num, .brand-title {
+    font-family: 'Fredoka', sans-serif;
+    letter-spacing: 0.2px;
+  }
+
+  /* Sticky Top Bar */
+  .top-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255, 253, 249, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 20px;
+  }
+  .top-bar-inner {
+    max-width: 920px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .brand-title {
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .brand-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--warm);
+    display: inline-block;
+  }
+  .nav-links {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .nav-links a {
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--primary);
+    background: #F4EFEA;
+    padding: 5px 11px;
+    border-radius: 999px;
+    transition: all 0.2s ease;
+  }
+  .nav-links a:hover {
+    background: var(--primary);
+    color: #fff;
+  }
+
+  header {
+    background: linear-gradient(135deg, #3D5A80 0%, #2C4669 100%);
+    color: white;
+    padding: 32px 20px;
+    text-align: center;
+    box-shadow: 0 10px 28px rgba(61, 90, 128, 0.18);
+    position: relative;
+    overflow: hidden;
+  }
+  header::after {
+    content: "";
+    position: absolute;
+    right: -45px;
+    top: -45px;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: rgba(224, 122, 95, 0.22);
+    pointer-events: none;
+  }
+  header .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.18);
+    color: #FFE8DF;
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+  }
+  header h1 { font-size: clamp(1.65rem, 3.2vw, 2.15rem); margin-bottom: 8px; }
+  header p { opacity: 0.92; font-size: 1rem; max-width: 620px; margin: 0 auto; color: #E3ECF5; }
+
+  .container {
+    max-width: 900px;
+    margin: 26px auto;
+    padding: 0 16px;
+  }
+  .section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 26px;
+    margin-bottom: 26px;
+    box-shadow: var(--shadow);
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    border-bottom: 2px dashed #EFE7DE;
+    padding-bottom: 12px;
+  }
+  .step-num {
+    background: var(--warm);
+    color: white;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.95rem;
+    flex-shrink: 0;
+  }
+  .step-num.navy { background: var(--primary); }
+  .step-num.hw { background: var(--accent); }
+  .section-header h2 { font-size: 1.32rem; color: var(--primary); }
+  .section-sub { color: var(--muted); font-size: 0.94rem; margin-bottom: 16px; }
+
+  /* Photo Grid for Style & Outfit Description */
+  .outfit-photo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 14px;
+    margin: 16px 0;
+  }
+  .outfit-card {
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    background: #FFFDF9;
+    box-shadow: 0 2px 8px rgba(61, 90, 128, 0.05);
+  }
+  .outfit-card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    display: block;
+  }
+  .outfit-card-body {
+    padding: 13px 14px;
+  }
+  .outfit-card-title {
+    font-weight: 700;
+    color: var(--primary);
+    font-size: 0.96rem;
+    margin-bottom: 4px;
+  }
+  .outfit-card-hint {
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  /* Vocab Review Cards */
+  .vocab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .vocab-card {
+    background: #FFFDF9;
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 11px 12px;
+    cursor: pointer;
+    transition: transform 0.15s, background 0.15s, border-color 0.15s;
+    text-align: center;
+  }
+  .vocab-card:hover { transform: translateY(-2px); border-color: var(--accent); }
+  .vocab-card .en { font-weight: 700; color: var(--primary); font-size: 0.98rem; }
+  .vocab-card .ua { font-size: 0.85rem; color: #1E756A; margin-top: 4px; display: none; font-weight: 700; }
+  .vocab-card.revealed .ua { display: block; }
+  .vocab-card.revealed { background: var(--accent-light); border-color: var(--accent); }
+
+  /* Speaking prompts box */
+  .speaking-box {
+    background: var(--amber-soft);
+    border-left: 4px solid var(--warm);
+    border-radius: 14px;
+    padding: 16px 18px;
+    margin-top: 16px;
+  }
+  .speaking-box h3 { color: #9A5316; font-size: 1.05rem; margin-bottom: 8px; }
+  .speaking-box ul { padding-left: 20px; }
+  .speaking-box li { margin-bottom: 6px; }
+
+  /* Useful Phrases */
+  .phrases-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .phrases-table th, .phrases-table td {
+    border: 1px solid var(--border);
+    padding: 11px 13px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .phrases-table th {
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    font-size: 0.92rem;
+  }
+  .tag-s { background: var(--warm-light); color: #B44C30; padding: 2px 8px; border-radius: 6px; font-size: 0.78rem; font-weight: 700; }
+  .tag-c { background: var(--accent-light); color: #1E756A; padding: 2px 8px; border-radius: 6px; font-size: 0.78rem; font-weight: 700; }
+
+  /* Interactive Exercises */
+  .exercise-item {
+    background: #FAF7F2;
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 13px 15px;
+    margin-bottom: 10px;
+  }
+  select, input[type="text"], textarea {
+    padding: 7px 10px;
+    border: 1.5px solid #D3C7B8;
+    border-radius: 10px;
+    font-size: 0.94rem;
+    background: white;
+    color: var(--text);
+    font-family: inherit;
+  }
+  select { margin: 0 4px; font-weight: 600; cursor: pointer; }
+  textarea { width: 100%; margin-top: 8px; resize: vertical; line-height: 1.5; }
+  select:focus, input[type="text"]:focus, textarea:focus { outline: none; border-color: var(--primary); }
+  select.correct, input.correct { border-color: var(--success); background: var(--success-bg); color: #1E756A; }
+  select.incorrect, input.incorrect { border-color: var(--error); background: var(--error-bg); color: #B44C30; }
+
+  .btn {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    font-size: 0.92rem;
+    margin-top: 10px;
+    margin-right: 8px;
+    transition: background 0.15s;
+  }
+  .btn:hover { background: var(--primary-dark); }
+  .btn-secondary { background: #EFE9E1; color: var(--primary); }
+  .btn-secondary:hover { background: #E3DAD0; }
+  .btn-accent { background: var(--accent); }
+  .btn-accent:hover { background: #218276; }
+  .feedback { margin-top: 10px; font-weight: 700; font-size: 0.92rem; }
+
+  /* Dialogue & Transcript Box */
+  .dialogue-split {
+    display: grid;
+    grid-template-columns: 1fr 240px;
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 680px) { .dialogue-split { grid-template-columns: 1fr; } }
+  .dialogue-box {
+    background: #FFFDF9;
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    padding: 16px 18px;
+  }
+  .line { margin-bottom: 10px; }
+  .speaker { font-weight: 700; color: var(--warm); }
+  .speaker.claire { color: var(--accent); }
+  .side-photo {
+    width: 100%;
+    height: 290px;
+    object-fit: cover;
+    border-radius: 16px;
+    border: 1.5px solid var(--border);
+  }
+
+  .transcript-panel {
+    display: none;
+    margin-top: 12px;
+    background: #FFFDF9;
+    border: 1.5px dashed #C7B9A8;
+    border-radius: 14px;
+    padding: 14px 16px;
+    font-size: 0.92rem;
+  }
+
+  /* Roleplay Cards */
+  .roleplay-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  @media (max-width: 640px) { .roleplay-grid { grid-template-columns: 1fr; } }
+  .role-card {
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    padding: 16px 18px;
+  }
+  .role-card.customer { border-color: #BCE3DE; background: var(--accent-light); }
+  .role-card.clerk { border-color: #F2C3B3; background: var(--warm-light); }
+  .role-card h4 { margin-bottom: 8px; font-size: 1.05rem; color: var(--primary-dark); }
+  .role-card ul { padding-left: 18px; font-size: 0.92rem; }
+  .role-card li { margin-bottom: 5px; }
+
+  .shoe-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .shoe-card {
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 12px;
+    text-align: center;
+    background: #FFFDF9;
+  }
+  .shoe-emoji { font-size: 2.2rem; margin-bottom: 8px; display: block; }
+
+  /* Homework Section */
+  .hw-section {
+    border: 2px solid #BCE3DE;
+    background: linear-gradient(180deg, #F3FBF9 0%, #FFFFFF 140px);
+  }
+  .hw-task {
+    background: #FFFDF9;
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    padding: 18px;
+    margin-bottom: 16px;
+  }
+  .hw-task h4 {
+    color: var(--primary);
+    margin-bottom: 8px;
+    font-size: 1.08rem;
+  }
+
+  /* Two Photo Description Cards in Homework */
+  .hw-photo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 16px;
+    margin-top: 12px;
+  }
+  .hw-photo-card {
+    background: #FFFFFF;
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .hw-photo-wrap {
+    position: relative;
+    width: 100%;
+    height: 270px;
+    background: #EFE9E1;
+  }
+  .hw-photo-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+  }
+  .hw-photo-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: rgba(61, 90, 128, 0.92);
+    color: #fff;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 4px 11px;
+    border-radius: 999px;
+  }
+  .hw-photo-body {
+    padding: 14px 16px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  .chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .hint-chip {
+    background: var(--accent-light);
+    color: #1E756A;
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 999px;
+  }
+
+  /* Voice Message Challenge */
+  .voice-box {
+    background: linear-gradient(135deg, #FEF5EC 0%, #FCECE7 100%);
+    border: 1.5px solid #F2C3B3;
+    border-radius: 16px;
+    padding: 18px;
+    margin-bottom: 0;
+  }
+  .voice-box h4 {
+    color: #B44C30;
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+  }
+  .voice-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 12px;
+    margin: 12px 0;
+  }
+  .voice-subcard {
+    background: rgba(255, 255, 255, 0.88);
+    border: 1px solid #F0D2C7;
+    border-radius: 12px;
+    padding: 13px 15px;
+    font-size: 0.92rem;
+  }
+  .voice-subcard strong.card-head {
+    display: block;
+    color: var(--primary);
+    margin-bottom: 5px;
+    font-size: 0.96rem;
+  }
+  .situation-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 12px;
+    margin-top: 10px;
+  }
+  .situation-card {
+    background: #FFFFFF;
+    border: 1.5px solid #E5CFC5;
+    border-radius: 14px;
+    padding: 13px 14px;
+    font-size: 0.9rem;
+  }
+  .sit-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--warm);
+    margin-bottom: 4px;
+  }
+  .clerk-line {
+    background: #FAF6F1;
+    border-left: 3px solid var(--warm);
+    padding: 7px 10px;
+    border-radius: 8px;
+    font-style: italic;
+    margin: 5px 0 6px;
+    color: var(--text);
+  }
+</style>
+<script type="application/json" id="lesson-meta">
+{
+ "title": "Shopping for Clothes",
+ "topic": "Покупки: одяг у магазині",
+ "grammar": "Фрази для магазину: розмір, приміряння, оплата",
+ "tags": [
+  "Розмова",
+  "Лексика"
+ ],
+ "words": [
+  {
+   "en": "try it on",
+   "uk": "приміряти",
+   "ex": "Where can I try it on?"
+  },
+  {
+   "en": "changing room",
+   "uk": "примірочна",
+   "ex": "Where are the changing rooms?"
+  },
+  {
+   "en": "What size are you?",
+   "uk": "Який у вас розмір?",
+   "ex": ""
+  },
+  {
+   "en": "It suits you.",
+   "uk": "Вам це личить.",
+   "ex": ""
+  },
+  {
+   "en": "It doesn’t fit.",
+   "uk": "Це не підходить за розміром.",
+   "ex": "It’s too tight. It doesn’t fit."
+  },
+  {
+   "en": "What colors does it come in?",
+   "uk": "У яких кольорах це є?",
+   "ex": ""
+  },
+  {
+   "en": "It’s on sale.",
+   "uk": "Це зі знижкою.",
+   "ex": ""
+  },
+  {
+   "en": "How much does it cost?",
+   "uk": "Скільки це коштує?",
+   "ex": ""
+  },
+  {
+   "en": "pay by credit card / in cash",
+   "uk": "платити карткою / готівкою",
+   "ex": ""
+  }
+ ]
+}
+</script>
+</head>
+<body>
+
+<nav class="top-bar">
+  <div class="top-bar-inner">
+    <div class="brand-title"><span class="brand-dot"></span> Study Less Teacher</div>
+    <div class="nav-links">
+      <a href="#sec1">1. Warm-Up</a>
+      <a href="#sec2">2. Phrases</a>
+      <a href="#sec3">3. Listening</a>
+      <a href="#sec4">4. Practice</a>
+      <a href="#sec5">5. Roleplay</a>
+      <a href="#sec6">6. Shoes</a>
+      <a href="#sec7">HW</a>
+    </div>
+  </div>
+</nav>
+
+<header>
+  <div class="badge">ELEMENTARY A1–A2 • SPEAKING & PRACTICAL ENGLISH</div>
+  <h1>🛍️ Shopping for Clothes & Describing Outfits</h1>
+  <p>From describing your style to trying things on in a clothes store</p>
+</header>
+
+<div class="container">
+
+  <!-- SECTION 1: REVIEW & WARM-UP -->
+  <div class="section" id="sec1">
+    <div class="section-header">
+      <div class="step-num">1</div>
+      <h2>Warm-Up: Our Outfits & Style Review</h2>
+    </div>
+    <p class="section-sub">Click on each card to check the Ukrainian meaning, then look at the store photos and answer the speaking questions below!</p>
+
+    <div class="vocab-grid" id="vocabCards">
+      <div class="vocab-card" onclick="this.classList.toggle('revealed')"><div class="en">casual</div><div class="ua">повсякденний</div></div>
+      <div class="vocab-card" onclick="this.classList.toggle('revealed')"><div class="en">formal</div><div class="ua">офіційний / діловий</div></div>
+      <div class="vocab-card" onclick="this.classList.toggle('revealed')"><div class="en">comfortable</div><div class="ua">зручний</div></div>
+      <div class="vocab-card" onclick="this.classList.toggle('revealed')"><div class="en">stylish</div><div class="ua">стильний</div></div>
+      <div class="vocab-card" onclick="this.classList.toggle('revealed')"><div class="en">colorful</div><div class="ua">яскравий / кольоровий</div></div>
+      <div class="vocab-card" onclick="this.classList.toggle('revealed')"><div class="en">plain</div><div class="ua">однотонний / простий</div></div>
+      <div class="vocab-card" onclick="this.classList.toggle('revealed')"><div class="en">striped</div><div class="ua">у смужку</div></div>
+      <div class="vocab-card" onclick="this.classList.toggle('revealed')"><div class="en">checked</div><div class="ua">у клітинку</div></div>
+      <div class="vocab-card" onclick="this.classList.toggle('revealed')"><div class="en">tight / loose</div><div class="ua">тісний / вільний</div></div>
+      <div class="vocab-card" onclick="this.classList.toggle('revealed')"><div class="en">put on / take off</div><div class="ua">одягати / знімати</div></div>
+      <div class="vocab-card" onclick="this.classList.toggle('revealed')"><div class="en">get dressed</div><div class="ua">одягатися (загалом)</div></div>
+      <div class="vocab-card" onclick="this.classList.toggle('revealed')"><div class="en">wear to work</div><div class="ua">носити на роботу</div></div>
+    </div>
+
+    <div class="outfit-photo-grid">
+      <div class="outfit-card">
+        <img src="https://images.unsplash.com/photo-1521335629791-ce4aec67dd15?auto=format&fit=crop&w=800&q=80" alt="Clothes rack in a boutique">
+        <div class="outfit-card-body">
+          <div class="outfit-card-title">1. Boutique Rack</div>
+          <div class="outfit-card-hint">What colors and styles do you see? Are these clothes <em>casual</em> or <em>formal</em>?</div>
+        </div>
+      </div>
+      <div class="outfit-card">
+        <img src="https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=800&q=80" alt="Loose beige blazer outfit">
+        <div class="outfit-card-body">
+          <div class="outfit-card-title">2. Smart & Stylish Look</div>
+          <div class="outfit-card-hint">Is this blazer <em>tight</em> or <em>loose</em>? Is it <em>plain</em> or <em>patterned</em>?</div>
+        </div>
+      </div>
+      <div class="outfit-card">
+        <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=800&q=80" alt="Woman with shopping bags">
+        <div class="outfit-card-body">
+          <div class="outfit-card-title">3. Shopping Day!</div>
+          <div class="outfit-card-hint">What is she wearing? Would you <em>put on</em> this outfit for shopping?</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="speaking-box">
+      <h3>🗣️ Let's Talk! (Warm-Up Discussion)</h3>
+      <ul>
+        <li><strong>Describe your outfit today:</strong> What are you wearing? Is it <em>casual</em> or <em>formal</em>? Is it <em>plain, striped,</em> or <em>checked</em>?</li>
+        <li><strong>Work vs. Weekend:</strong> What do you usually <em>wear to work</em>, and what do you <em>put on</em> when you want to feel <em>comfortable</em>?</li>
+        <li><strong>Tight or loose?</strong> Do you prefer <em>tight</em> jeans and sweaters, or <em>loose</em> and oversized clothes?</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- SECTION 2: NEW SHOPPING LANGUAGE -->
+  <div class="section" id="sec2">
+    <div class="section-header">
+      <div class="step-num navy">2</div>
+      <h2>Useful Language: In a Clothes Store</h2>
+    </div>
+    <p class="section-sub">Read the phrases for the <strong>Sales Clerk (S)</strong> and the <strong>Customer (C)</strong>. Notice how we connect our style words with shopping!</p>
+
+    <table class="phrases-table">
+      <thead>
+        <tr>
+          <th style="width: 22%;">Topic</th>
+          <th style="width: 39%;"><span class="tag-s">S</span> Sales Clerk</th>
+          <th style="width: 39%;"><span class="tag-c">C</span> Customer</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. Starting & Style</strong></td>
+          <td>Can I help you? / What are you looking for?</td>
+          <td>Do you have any <em>plain</em> shirts / <em>loose</em> jeans?</td>
+        </tr>
+        <tr>
+          <td><strong>2. Size</strong></td>
+          <td>What size are you?</td>
+          <td>A small / I'm a medium.<br>I usually wear a large.</td>
+        </tr>
+        <tr>
+          <td><strong>3. Trying on</strong></td>
+          <td>The changing (fitting) rooms are over there.</td>
+          <td>Where can I <strong>try it on</strong>? / Where are the changing rooms?</td>
+        </tr>
+        <tr>
+          <td><strong>4. Opinion & Fit</strong></td>
+          <td>It looks really good on you! / It suits you.</td>
+          <td>Thanks! / I don't think I like it.<br>It's <strong>too tight / too loose</strong>. It doesn't fit.</td>
+        </tr>
+        <tr>
+          <td><strong>5. Colors & Patterns</strong></td>
+          <td>It comes in black, blue, and green.</td>
+          <td>What colors does it come in? Do you have a <em>striped</em> one?</td>
+        </tr>
+        <tr>
+          <td><strong>6. Price & Paying</strong></td>
+          <td>It's $30. / It's on sale!<br>Are you paying in cash? / How would you like to pay?</td>
+          <td>How much is it? / How much does it cost?<br>By credit card. / In cash, please.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="exercise-item" style="margin-top: 16px;">
+      <strong>Quick Check — Who says it? Choose S (Sales Clerk) or C (Customer):</strong>
+      <div style="margin-top: 10px; display: grid; gap: 8px;" id="whoSaysBox">
+        <div>1. "Where are the changing rooms?" → <select data-ans="C"><option value="">—</option><option value="S">S (Clerk)</option><option value="C">C (Customer)</option></select></div>
+        <div>2. "It looks really good on you!" → <select data-ans="S"><option value="">—</option><option value="S">S (Clerk)</option><option value="C">C (Customer)</option></select></div>
+        <div>3. "Do you have this sweater in a smaller size? This one is too loose." → <select data-ans="C"><option value="">—</option><option value="S">S (Clerk)</option><option value="C">C (Customer)</option></select></div>
+        <div>4. "Are you paying in cash?" → <select data-ans="S"><option value="">—</option><option value="S">S (Clerk)</option><option value="C">C (Customer)</option></select></div>
+        <div>5. "What colors does this jacket come in?" → <select data-ans="C"><option value="">—</option><option value="S">S (Clerk)</option><option value="C">C (Customer)</option></select></div>
+      </div>
+      <button class="btn" onclick="checkSelects('whoSaysBox', 'whoFeedback')">Check Answers</button>
+      <div class="feedback" id="whoFeedback"></div>
+    </div>
+  </div>
+
+  <!-- SECTION 3: LISTENING & DIALOGUE (WITH FULL TRANSCRIPT) -->
+  <div class="section" id="sec3">
+    <div class="section-header">
+      <div class="step-num">3</div>
+      <h2>Listening & Dialogue: Claire in a Clothes Store 🎧</h2>
+    </div>
+    <p class="section-sub">Listen to the audio with your teacher and choose the 6 missing words from the dialogue. After checking, act out the dialogue together!</p>
+
+    <div class="dialogue-split">
+      <div>
+        <div class="dialogue-box" id="dialogueEx">
+          <div class="line"><span class="speaker">Sales clerk:</span> Can I help you?</div>
+          <div class="line"><span class="speaker claire">Claire:</span> Yes. 
+            <select data-ans="Do"><option value="">(1) ...</option><option value="Do">Do</option><option value="Are">Are</option><option value="Have">Have</option></select> 
+            you 
+            <select data-ans="have"><option value="">(2) ...</option><option value="has">has</option><option value="have">have</option><option value="having">having</option></select> 
+            any shirts?
+          </div>
+          <div class="line"><span class="speaker">Sales clerk:</span> Yes, we do. 
+            <select data-ans="What"><option value="">(3) ...</option><option value="Which">Which</option><option value="What">What</option><option value="How">How</option></select> 
+            size are you?
+          </div>
+          <div class="line"><span class="speaker claire">Claire:</span> A small.</div>
+          <div class="line"><span class="speaker">Sales clerk:</span> Here you are.</div>
+          <div class="line"><span class="speaker claire">Claire:</span> Thanks. 
+            <select data-ans="Where"><option value="">(4) ...</option><option value="When">When</option><option value="Where">Where</option><option value="Who">Who</option></select> 
+            can I try it on?
+          </div>
+          <div class="line"><span class="speaker">Sales clerk:</span> The changing rooms are over there. ... It looks really good on you.</div>
+          <div class="line"><span class="speaker claire">Claire:</span> Hmm... How 
+            <select data-ans="much"><option value="">(5) ...</option><option value="many">many</option><option value="much">much</option><option value="cost">cost</option></select> 
+            is it?
+          </div>
+          <div class="line"><span class="speaker">Sales clerk:</span> It's 30 dollars.</div>
+          <div class="line"><span class="speaker claire">Claire:</span> Fine.</div>
+          <div class="line"><span class="speaker">Sales clerk:</span> Are you 
+            <select data-ans="paying"><option value="">(6) ...</option><option value="pay">pay</option><option value="paying">paying</option><option value="paid">paid</option></select> 
+            in cash?
+          </div>
+          <div class="line"><span class="speaker claire">Claire:</span> No, by credit card.</div>
+        </div>
+
+        <button class="btn" onclick="checkSelects('dialogueEx', 'dialogueFeedback')">Check Dialogue</button>
+        <button class="btn btn-secondary" onclick="toggleTranscript()">📜 Show / Hide Audio Transcript</button>
+        <div class="feedback" id="dialogueFeedback"></div>
+
+        <div class="transcript-panel" id="transcriptBox">
+          <strong>📜 Original Audio Transcript:</strong><br><br>
+          <strong>Sales clerk:</strong> Can I help you?<br>
+          <strong>Claire:</strong> Yes. Do you have any shirts?<br>
+          <strong>Sales clerk:</strong> Yes, we do. What size are you?<br>
+          <strong>Claire:</strong> A small.<br>
+          <strong>Sales clerk:</strong> Here you are.<br>
+          <strong>Claire:</strong> Thanks. Where can I try it on?<br>
+          <strong>Sales clerk:</strong> The changing rooms are over there. ...It looks really good on you.<br>
+          <strong>Claire:</strong> Hmm...How much is it?<br>
+          <strong>Sales clerk:</strong> It's 30 dollars.<br>
+          <strong>Claire:</strong> Fine.<br>
+          <strong>Sales clerk:</strong> Are you paying in cash?<br>
+          <strong>Claire:</strong> No, by credit card.
+        </div>
+      </div>
+
+      <div>
+        <img class="side-photo" src="https://images.pexels.com/photos/5705057/pexels-photo-5705057.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Woman shopping for clothes in store">
+      </div>
+    </div>
+
+    <div class="speaking-box">
+      <h3>💬 Comprehension & Upgrade the Dialogue!</h3>
+      <ul>
+        <li>1. What does Claire want to buy? What size is she?</li>
+        <li>2. How much does the shirt cost, and how does she pay?</li>
+        <li><strong>Upgrade challenge:</strong> Read the dialogue again, but add 3–4 words from our list! (For example: <em>"Do you have any <strong>striped</strong> shirts? ... Hmm, it's <strong>comfortable</strong> and not <strong>too tight</strong>!"</em>)</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- SECTION 4: GRAMMAR & PHRASE PRACTICE -->
+  <div class="section" id="sec4">
+    <div class="section-header">
+      <div class="step-num navy">4</div>
+      <h2>Practice: Shopping & Outfit Phrases</h2>
+    </div>
+    <p class="section-sub">Choose the correct option to complete each mini-dialogue. Pay attention to <em>How much / How many</em>, <em>put on / take off / wear</em>, and store phrases!</p>
+
+    <div id="practiceEx">
+      <div class="exercise-item">1. <strong>A:</strong> What size are you? &nbsp; <strong>B:</strong> 
+        <select data-ans="I'm a large."><option value="">Choose...</option><option value="I'm very large.">I'm very large.</option><option value="I'm a large.">I'm a large.</option><option value="It's a large.">It's a large.</option></select>
+      </div>
+      <div class="exercise-item">2. <strong>A:</strong> 
+        <select data-ans="Where can I try it on?"><option value="">Choose...</option><option value="Where I can try it on?">Where I can try it on?</option><option value="Where can I try it on?">Where can I try it on?</option><option value="Where do I can try it on?">Where do I can try it on?</option></select>
+        &nbsp; <strong>B:</strong> The changing rooms are at the back of the store.
+      </div>
+      <div class="exercise-item">3. <strong>A:</strong> It looks stylish on you! &nbsp; <strong>B:</strong> Actually, it's too tight. 
+        <select data-ans="It doesn't fit."><option value="">Choose...</option><option value="It doesn't fit.">It doesn't fit.</option><option value="It don't fit.">It don't fit.</option><option value="It fits not.">It fits not.</option></select>
+      </div>
+      <div class="exercise-item">4. <strong>A:</strong> 
+        <select data-ans="What colors does it come in?"><option value="">Choose...</option><option value="What does colors come in?">What does colors come in?</option><option value="What colors does it come in?">What colors does it come in?</option><option value="How much colors does it come in?">How much colors does it come in?</option></select>
+        &nbsp; <strong>B:</strong> Blue, black, and green.
+      </div>
+      <div class="exercise-item">5. <strong>A:</strong> 
+        <select data-ans="How much do these jeans cost?"><option value="">Choose...</option><option value="How much do these jeans cost?">How much do these jeans cost?</option><option value="How many do these jeans cost?">How many do these jeans cost?</option><option value="How do these jeans cost?">How do these jeans cost?</option></select>
+        &nbsp; <strong>B:</strong> They're $40.
+      </div>
+      <div class="exercise-item">6. <strong>A:</strong> Are you paying in cash? &nbsp; <strong>B:</strong> No, I'm paying 
+        <select data-ans="by credit card."><option value="">Choose...</option><option value="in credit card.">in credit card.</option><option value="by credit card.">by credit card.</option><option value="with cash.">with cash.</option></select>
+      </div>
+      <div class="exercise-item">7. It's cold outside! Please 
+        <select data-ans="put on"><option value="">Choose...</option><option value="put on">put on</option><option value="take off">take off</option><option value="get dressed">get dressed</option></select>
+        your warm coat before you go out.
+      </div>
+      <div class="exercise-item">8. I work from home, so I usually 
+        <select data-ans="wear"><option value="">Choose...</option><option value="put on">put on</option><option value="wear">wear</option><option value="take off">take off</option></select>
+        casual, comfortable clothes every day.
+      </div>
+    </div>
+
+    <button class="btn" onclick="checkSelects('practiceEx', 'practiceFeedback')">Check All 8</button>
+    <button class="btn btn-secondary" onclick="resetSelects('practiceEx', 'practiceFeedback')">Reset</button>
+    <div class="feedback" id="practiceFeedback"></div>
+  </div>
+
+  <!-- SECTION 5: INTERACTIVE ROLEPLAY -->
+  <div class="section" id="sec5">
+    <div class="section-header">
+      <div class="step-num">5</div>
+      <h2>Speaking Roleplay: At the Fashion Boutique 🎭</h2>
+    </div>
+    <p class="section-sub">Let's roleplay! Click <strong>"Generate New Shopping Mission"</strong> to get a fun scenario, then act it out with your teacher!</p>
+
+    <div style="background: var(--primary-light); border: 1.5px solid #C8D7EA; border-radius: 14px; padding: 16px; margin-bottom: 16px;">
+      <div style="font-weight: 700; color: var(--primary); margin-bottom: 6px;">🎯 Your Shopping Mission:</div>
+      <div id="missionText" style="font-size: 1.05rem; font-weight: 600; color: var(--text);">
+        You are going to a friend's birthday party. You want to buy a <strong>stylish, colorful dress or shirt</strong>. The first one you try on is <strong>too tight</strong>!
+      </div>
+      <button class="btn" onclick="newMission()">🎲 Generate New Shopping Mission</button>
+    </div>
+
+    <div class="roleplay-grid">
+      <div class="role-card clerk">
+        <h4>👔 Teacher / Sales Clerk</h4>
+        <ul>
+          <li>1. Greet the customer (<em>"Hello! Can I help you?"</em>)</li>
+          <li>3. Ask about size & style preference</li>
+          <li>5. Show an item & tell where the changing rooms are</li>
+          <li>7. Give a compliment (<em>"It suits you!"</em>)</li>
+          <li>9. Bring a bigger/smaller size or another pattern (<em>striped / plain</em>)</li>
+          <li>11. Tell the price & ask about payment</li>
+        </ul>
+      </div>
+      <div class="role-card customer">
+        <h4>🛍️ Student / Customer</h4>
+        <ul>
+          <li>2. Say what you are looking for (use style words!)</li>
+          <li>4. Say your size (<em>"I usually wear a..."</em>)</li>
+          <li>6. Ask where you can <strong>try it on</strong></li>
+          <li>8. Say it doesn't fit (<em>"It's too tight / too loose"</em>) & ask for another size/color</li>
+          <li>10. Try the new one, say you like it & ask the price</li>
+          <li>12. Say how you want to pay (<em>cash / credit card</em>)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 6: SHOES & SPEAKING EXTENSION -->
+  <div class="section" id="sec6">
+    <div class="section-header">
+      <div class="step-num navy">6</div>
+      <h2>Bonus Extension: Types of Shoes & Style Talk 👟</h2>
+    </div>
+    <p class="section-sub">Match each picture with the right type of shoes, then discuss the questions!</p>
+
+    <div class="shoe-grid" id="shoeEx">
+      <div class="shoe-card">
+        <span class="shoe-emoji">👢</span>
+        <select data-ans="boots"><option value="">Select...</option><option value="slippers">slippers</option><option value="sandals">sandals</option><option value="sneakers">sneakers</option><option value="boots">boots</option><option value="heels">heels</option></select>
+      </div>
+      <div class="shoe-card">
+        <span class="shoe-emoji">👠</span>
+        <select data-ans="heels"><option value="">Select...</option><option value="slippers">slippers</option><option value="sandals">sandals</option><option value="sneakers">sneakers</option><option value="boots">boots</option><option value="heels">heels</option></select>
+      </div>
+      <div class="shoe-card">
+        <span class="shoe-emoji">👡</span>
+        <select data-ans="sandals"><option value="">Select...</option><option value="slippers">slippers</option><option value="sandals">sandals</option><option value="sneakers">sneakers</option><option value="boots">boots</option><option value="heels">heels</option></select>
+      </div>
+      <div class="shoe-card">
+        <span class="shoe-emoji">🩴</span>
+        <select data-ans="slippers"><option value="">Select...</option><option value="slippers">slippers</option><option value="sandals">sandals</option><option value="sneakers">sneakers</option><option value="boots">boots</option><option value="heels">heels</option></select>
+      </div>
+      <div class="shoe-card">
+        <span class="shoe-emoji">👟</span>
+        <select data-ans="sneakers"><option value="">Select...</option><option value="slippers">slippers</option><option value="sandals">sandals</option><option value="sneakers">sneakers</option><option value="boots">boots</option><option value="heels">heels</option></select>
+      </div>
+    </div>
+    <button class="btn" onclick="checkSelects('shoeEx', 'shoeFeedback')">Check Shoes</button>
+    <div class="feedback" id="shoeFeedback"></div>
+
+    <div class="speaking-box">
+      <h3>🗣️ Final Speaking Questions</h3>
+      <ul>
+        <li>Which type of shoes are the most <strong>comfortable</strong> for you? Which ones are <strong>formal</strong> vs. <strong>casual</strong>?</li>
+        <li>When you come home, do you immediately <strong>take off</strong> your shoes and <strong>put on</strong> <em>slippers</em>?</li>
+        <li>Tell me about your favorite pair of shoes: where did you buy them, what color are they, and what outfit do you wear them with?</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- SECTION 7: HOMEWORK -->
+  <div class="section hw-section" id="sec7">
+    <div class="section-header">
+      <div class="step-num hw">HW</div>
+      <h2>Homework: Practice & Creative Task 🏡</h2>
+    </div>
+    <p class="section-sub">Complete these 3 fun tasks before our next lesson! You can type your answers right here and take a screenshot or send them to your teacher.</p>
+
+    <!-- HW Task 1 -->
+    <div class="hw-task" id="hwOrderEx">
+      <h4>Task 1: Put the Store Dialogue in Order (1–6)</h4>
+      <p style="font-size: 0.9rem; color: var(--muted); margin-bottom: 10px;">Number the lines from <strong>1</strong> (start) to <strong>6</strong> (end) to make a natural conversation in a store:</p>
+      <div style="display: grid; gap: 8px;">
+        <div><select data-ans="2"><option value="">#</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select> <strong>Customer:</strong> Yes. Do you have any loose, comfortable jeans?</div>
+        <div><select data-ans="5"><option value="">#</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select> <strong>Sales clerk:</strong> They're over there. ... Oh, those jeans really suit you!</div>
+        <div><select data-ans="1"><option value="">#</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select> <strong>Sales clerk:</strong> Hello! What are you looking for today?</div>
+        <div><select data-ans="6"><option value="">#</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select> <strong>Customer:</strong> Thanks! How much do they cost? I'd like to pay by credit card.</div>
+        <div><select data-ans="3"><option value="">#</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select> <strong>Sales clerk:</strong> Yes, we do! What size are you?</div>
+        <div><select data-ans="4"><option value="">#</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select> <strong>Customer:</strong> I usually wear a medium. Where can I try them on?</div>
+      </div>
+      <button class="btn btn-accent" onclick="checkSelects('hwOrderEx', 'hwOrderFeedback')">Check Order</button>
+      <div class="feedback" id="hwOrderFeedback"></div>
+    </div>
+
+    <!-- HW Task 2: Two Photos Mini-Description -->
+    <div class="hw-task">
+      <h4>Task 2: Look at the Two Photos & Write a Mini-Description (4–5 sentences each)</h4>
+      <p style="font-size: 0.92rem; color: var(--muted); margin-bottom: 6px;">Look closely at both photos and write a short description of each outfit. Use words from our lesson (<em>casual / formal, comfortable, stylish, colorful / plain, striped / checked, tight / loose</em>) and answer: <em>Where can they wear these outfits?</em></p>
+
+      <div class="hw-photo-grid">
+        <!-- Photo 1 -->
+        <div class="hw-photo-card">
+          <div class="hw-photo-wrap">
+            <span class="hw-photo-badge">Photo 1 • Summer Menswear</span>
+            <img src="https://media.gq-magazine.co.uk/photos/6a70ae8b8db8a3dbffb607dc/master/pass/best-dressed-men-of-summer-lede-art.png" alt="Best dressed men of summer outfit">
+          </div>
+          <div class="hw-photo-body">
+            <div class="chip-row">
+              <span class="hint-chip">items</span>
+              <span class="hint-chip">colors</span>
+              <span class="hint-chip">pattern</span>
+              <span class="hint-chip">tight / loose</span>
+              <span class="hint-chip">style</span>
+            </div>
+            <textarea rows="4" id="hwPhoto1" placeholder="Photo 1: In the first photo, he is wearing..."></textarea>
+          </div>
+        </div>
+
+        <!-- Photo 2 -->
+        <div class="hw-photo-card">
+          <div class="hw-photo-wrap">
+            <span class="hw-photo-badge">Photo 2 • Editorial Look</span>
+            <img src="https://assets.vogue.com/photos/64bad95ec9d9ffba5752dc66/master/w_2560%2Cc_limit/QUAD_holding3.jpg" alt="Vogue editorial fashion look">
+          </div>
+          <div class="hw-photo-body">
+            <div class="chip-row">
+              <span class="hint-chip">items</span>
+              <span class="hint-chip">colors</span>
+              <span class="hint-chip">pattern</span>
+              <span class="hint-chip">tight / loose</span>
+              <span class="hint-chip">style</span>
+            </div>
+            <textarea rows="4" id="hwPhoto2" placeholder="Photo 2: In the second photo, the outfit is..."></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HW Task 3: Voice Message Challenge -->
+    <div class="hw-task voice-box">
+      <h4>Task 3: Voice Message Challenge 🎙️</h4>
+      <p style="font-size: 0.93rem;">Record a <strong>1.5–2 minute voice message</strong> for your teacher in Telegram/Viber (you can draft your ideas below first):</p>
+
+      <div class="voice-grid">
+        <div class="voice-subcard">
+          <strong class="card-head">1️⃣ Your Wish-List Items (2–3 pieces)</strong>
+          Pick 2–3 clothing items from your wish-list (or things you want to buy). Describe each item:
+          <ul style="padding-left: 18px; margin-top: 5px;">
+            <li><strong>Color</strong> (e.g., beige, black, bright blue)</li>
+            <li><strong>Pattern</strong> (<em>plain, striped, checked</em>)</li>
+            <li><strong>Size</strong> (S, M, L — <em>tight</em> or <em>loose</em>)</li>
+            <li><strong>Style</strong> (<em>casual, formal, stylish, comfortable</em>)</li>
+          </ul>
+        </div>
+
+        <div class="voice-subcard">
+          <strong class="card-head">2️⃣ Three Phrases to a Sales Clerk</strong>
+          Imagine you are in the store looking for these items. Say <strong>3 phrases</strong> you would say to the <strong>sales clerk</strong> (for example: asking for your size, asking what colors it comes in, or asking where the changing rooms are).
+        </div>
+      </div>
+
+      <strong style="display: block; color: var(--primary); margin-top: 10px; font-size: 0.96rem;">
+        3️⃣ Shop Situations — What would you say if the sales clerk tells you this?
+      </strong>
+      <p style="font-size: 0.88rem; color: var(--muted); margin-bottom: 6px;">React out loud in your voice message to all 3 situations:</p>
+
+      <div class="situation-grid">
+        <div class="situation-card">
+          <span class="sit-tag">Situation 1 • No Size</span>
+          <div class="clerk-line">"I'm sorry, we don't have your size right now—only XS and XL are left."</div>
+          <div style="font-size: 0.84rem; color: var(--muted);">What do you say? (Ask about another store, ordering online, or trying another size.)</div>
+        </div>
+
+        <div class="situation-card">
+          <span class="sit-tag">Situation 2 • Coming Next Week</span>
+          <div class="clerk-line">"We don't have this exact model today—it will arrive next week."</div>
+          <div style="font-size: 0.84rem; color: var(--muted);">What do you say? (Ask to reserve it, ask to see a similar model, or say you'll come back.)</div>
+        </div>
+
+        <div class="situation-card">
+          <span class="sit-tag">Situation 3 • Last Pair / Next Month</span>
+          <div class="clerk-line">"Oh, we only have the very last pair left, and the next delivery is in a month!"</div>
+          <div style="font-size: 0.84rem; color: var(--muted);">What do you say? (Decide if you want to try/buy the last pair right now or wait.)</div>
+        </div>
+      </div>
+
+      <textarea rows="3" id="hwVoiceNotes" placeholder="Optional scratchpad for your voice message notes..."></textarea>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  function checkSelects(containerId, feedbackId) {
+    const container = document.getElementById(containerId);
+    const selects = container.querySelectorAll('select');
+    let correct = 0;
+    selects.forEach(sel => {
+      sel.classList.remove('correct', 'incorrect');
+      if (sel.value === sel.dataset.ans) {
+        sel.classList.add('correct');
+        correct++;
+      } else {
+        sel.classList.add('incorrect');
+      }
+    });
+    const fb = document.getElementById(feedbackId);
+    if (correct === selects.length) {
+      fb.style.color = '#1E756A';
+      fb.textContent = `🎉 Awesome! All ${correct}/${selects.length} answers are correct!`;
+    } else {
+      fb.style.color = '#B44C30';
+      fb.textContent = `You got ${correct} out of ${selects.length}. Try fixing the highlighted ones!`;
+    }
+  }
+
+  function resetSelects(containerId, feedbackId) {
+    const container = document.getElementById(containerId);
+    container.querySelectorAll('select').forEach(sel => {
+      sel.value = '';
+      sel.classList.remove('correct', 'incorrect');
+    });
+    document.getElementById(feedbackId).textContent = '';
+  }
+
+  function toggleTranscript() {
+    const panel = document.getElementById('transcriptBox');
+    panel.style.display = (panel.style.display === 'block') ? 'none' : 'block';
+  }
+
+  const missions = [
+    "You have a job interview tomorrow! You need a <strong>formal, plain</strong> jacket or shirt. The first one you try on is <strong>too loose</strong>.",
+    "You are going on a summer vacation. You want <strong>colorful, casual</strong> shorts or a dress. Ask what colors it comes in!",
+    "It's cold outside! You want a warm, <strong>comfortable</strong> sweater (<em>striped</em> or <em>checked</em>). Ask if it's on sale.",
+    "You are going to a friend's birthday party. You want a <strong>stylish</strong> outfit, and you want to pay <strong>in cash</strong>.",
+    "You need new <strong>casual</strong> jeans for everyday wear. The first pair doesn't fit — they are <strong>too tight</strong>!"
+  ];
+  let missionIdx = 0;
+  function newMission() {
+    missionIdx = (missionIdx + 1) % missions.length;
+    document.getElementById('missionText').innerHTML = missions[missionIdx];
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weather, Mood & Lifestyle | A2 Speaking Lesson</title>
+<style>
+:root{--ink:#243044;--muted:#64748b;--blue:#5276a8;--sky:#eaf3fb;--cream:#fffaf1;--coral:#f08b72;--line:#dce5ef;--green:#4d8a72}
+*{box-sizing:border-box}body{margin:0;background:#f4f7fb;color:var(--ink);font:16px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:linear-gradient(120deg,#dcecf8,#f9e9df);padding:42px 22px 32px;text-align:center}
+header .eyebrow{letter-spacing:.14em;text-transform:uppercase;font-size:.76rem;font-weight:800;color:#56718f}
+h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;margin:10px 0}
+header p{max-width:680px;margin:12px auto;color:#506078}
+.wrap{max-width:1040px;margin:0 auto;padding:22px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:8px 0 18px}
+.progress{height:8px;background:#e2e8f0;border-radius:20px;overflow:hidden;flex:1;min-width:180px}.progress span{display:block;height:100%;width:0;background:var(--blue);transition:width .25s}
+.pill{font-size:.82rem;color:var(--muted);font-weight:700}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+nav button,.btn{border:0;border-radius:999px;padding:9px 14px;background:#e7edf5;color:#34445b;font-weight:700;cursor:pointer}
+nav button.active,.btn.primary{background:var(--blue);color:white}
+section{display:none;background:white;border:1px solid var(--line);border-radius:22px;padding:clamp(18px,4vw,32px);box-shadow:0 10px 30px #2b46600b;margin-bottom:18px}
+section.active{display:block}
+h2{font-size:1.65rem;margin:0 0 6px}h3{margin:20px 0 8px}
+.sub{color:var(--muted);margin-top:0}.question{background:var(--cream);border-left:4px solid var(--coral);padding:14px 17px;border-radius:12px;margin:14px 0}
+.prompt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.prompt{padding:14px;border:1px solid var(--line);border-radius:15px;background:#fbfdff}
+.word-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.word{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
+.word img{width:100%;height:145px;object-fit:cover;display:block;background:#e7edf5}
+.word .fallback{height:145px;display:grid;place-items:center;background:linear-gradient(135deg,#eaf3fb,#f9e9df);font-size:2.6rem}
+.word .body{padding:12px}.word strong{font-size:1.05rem}.word p{margin:5px 0;color:var(--muted);font-size:.92rem}
+.tag{display:inline-block;background:#edf3fa;color:#4b6687;border-radius:99px;padding:3px 9px;font-size:.76rem;font-weight:700}
+select,input,textarea{font:inherit;border:1px solid #cbd5e1;border-radius:10px;padding:9px;background:white;color:var(--ink);max-width:100%}
+textarea{width:100%;min-height:90px}
+.quiz-item{padding:13px;border:1px solid var(--line);border-radius:13px;margin:10px 0}
+.quiz-item label{display:block;margin:5px 0;cursor:pointer}
+.feedback{font-weight:700;margin:10px 0}.good{color:var(--green)}.bad{color:#b45349}
+.city{border:1px solid var(--line);border-radius:15px;padding:15px;background:#fbfdff}
+.city h3{margin:0 0 5px}.city p{margin:5px 0;color:var(--muted)}
+.scenario{background:#f5f8fc;padding:16px;border-radius:15px;margin:12px 0}
+textarea.notes{min-height:75px}
+footer{color:var(--muted);text-align:center;padding:18px;font-size:.85rem}
+@media print{nav,.topbar,.controls{display:none}section{display:block;page-break-inside:avoid;box-shadow:none}}
+</style>
+<script type="application/json" id="lesson-meta">
+{
+ "title": "Weather, Mood & Lifestyle",
+ "topic": "Погода і настрій",
+ "grammar": "It’s + adjective; weather vocabulary in sentences",
+ "tags": [
+  "Розмова",
+  "Лексика"
+ ],
+ "words": [
+  {
+   "en": "cloudy",
+   "uk": "хмарно",
+   "ex": ""
+  },
+  {
+   "en": "heavy rain",
+   "uk": "сильний дощ",
+   "ex": ""
+  },
+  {
+   "en": "foggy",
+   "uk": "туманно",
+   "ex": ""
+  },
+  {
+   "en": "windy",
+   "uk": "вітряно",
+   "ex": ""
+  },
+  {
+   "en": "heatwave",
+   "uk": "спека (період аномальної спеки)",
+   "ex": ""
+  },
+  {
+   "en": "freezing",
+   "uk": "дуже холодно, мороз",
+   "ex": ""
+  },
+  {
+   "en": "stay indoors",
+   "uk": "залишатися вдома",
+   "ex": ""
+  },
+  {
+   "en": "go for a walk",
+   "uk": "йти на прогулянку",
+   "ex": ""
+  },
+  {
+   "en": "feel cosy",
+   "uk": "відчувати затишок",
+   "ex": ""
+  },
+  {
+   "en": "get soaked",
+   "uk": "промокнути наскрізь",
+   "ex": ""
+  },
+  {
+   "en": "clear skies",
+   "uk": "чисте небо",
+   "ex": ""
+  },
+  {
+   "en": "weather forecast",
+   "uk": "прогноз погоди",
+   "ex": ""
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<header>
+ <div class="eyebrow">A2 · One-to-one speaking lesson · 55–60 min</div>
+ <h1>Weather, Mood<br>& Lifestyle ☀️</h1>
+ <p><strong>Big question:</strong> How does weather influence the way we feel and live?</p>
+</header>
+<div class="wrap">
+ <div class="topbar"><span class="pill" id="stepLabel">Section 1 of 7</span><div class="progress"><span id="progress"></span></div><span class="pill">Speak more. Discover more.</span></div>
+ <nav id="nav">
+  <button class="active" data-go="0">1. Warm-up</button><button data-go="1">2. Vocabulary</button><button data-go="2">3. Weather & you</button><button data-go="3">4. Around the world</button><button data-go="4">5. Weather problems</button><button data-go="5">6. Perfect weekend</button><button data-go="6">7. Wrap-up</button>
+ </nav>
+
+ <section class="active">
+  <h2>1. A little weather chat</h2><p class="sub">Warm-up · 4–5 minutes</p>
+  <div class="question"><strong>Look outside or think about today:</strong> What's the weather like today? How does it make you feel?</div>
+  <div class="prompt-grid">
+   <div class="prompt"><b>Start simply</b><p>It's … today. I feel … because …</p></div>
+   <div class="prompt"><b>Tell me more</b><p>What do you usually do when the weather is like this?</p></div>
+   <div class="prompt"><b>Compare</b><p>Is today's weather better or worse than yesterday's? Why?</p></div>
+   <div class="prompt"><b>Imagine</b><p>If you could change the weather today, what would you choose?</p></div>
+  </div>
+  <h3>Quick follow-up questions</h3>
+  <ul><li>Are you a summer person or a winter person?</li><li>Do you check the weather forecast every day?</li><li>Does bad weather change your plans?</li></ul>
+ </section>
+
+ <section>
+  <h2>2. Weather words in real life</h2><p class="sub">Vocabulary discovery · 8–10 minutes. Look at the picture, say the word, then use it in your own sentence.</p>
+  <div class="word-grid" id="words">
+   <article class="word"><img src="https://images.unsplash.com/photo-1519692933481-e162a57d6721?w=700" alt="Cloudy sky" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><div class="fallback" style="display:none">☁️</div><div class="body"><strong>cloudy</strong><p>There are a lot of clouds in the sky.</p><span class="tag">adjective</span></div></article>
+   <article class="word"><img src="https://images.unsplash.com/photo-1519692933481-e162a57d6721?w=700" alt="Rain falling" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><div class="fallback" style="display:none">🌧️</div><div class="body"><strong>heavy rain</strong><p>A lot of rain falling strongly.</p><span class="tag">noun phrase</span></div></article>
+   <article class="word"><img src="https://images.unsplash.com/photo-1485236715568-ddc5ee6ca227?w=700" alt="Foggy landscape" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><div class="fallback" style="display:none">🌫️</div><div class="body"><strong>foggy</strong><p>There is a lot of fog; it is difficult to see.</p><span class="tag">adjective</span></div></article>
+   <article class="word"><img src="https://images.unsplash.com/photo-1505672678657-cc7037095e60?w=700" alt="Windy weather" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><div class="fallback" style="display:none">💨</div><div class="body"><strong>windy</strong><p>The wind is blowing strongly.</p><span class="tag">adjective</span></div></article>
+   <article class="word"><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=700" alt="Hot sunny beach" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><div class="fallback" style="display:none">🥵</div><div class="body"><strong>heatwave</strong><p>A period of unusually hot weather.</p><span class="tag">noun</span></div></article>
+   <article class="word"><img src="https://images.unsplash.com/photo-1483664852095-d6cc6870702d?w=700" alt="Snowy winter" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><div class="fallback" style="display:none">🥶</div><div class="body"><strong>freezing</strong><p>Extremely cold.</p><span class="tag">adjective</span></div></article>
+   <article class="word"><img src="https://images.unsplash.com/photo-1510798831971-661eb04b3739?w=700" alt="Cosy home" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><div class="fallback" style="display:none">🏡</div><div class="body"><strong>stay indoors</strong><p>Stay inside a building, not go outside.</p><span class="tag">verb phrase</span></div></article>
+   <article class="word"><img src="https://images.unsplash.com/photo- прогулка?w=700" alt="Person walking outdoors" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><div class="fallback">🚶</div><div class="body"><strong>go for a walk</strong><p>Go outside and walk for pleasure.</p><span class="tag">verb phrase</span></div></article>
+   <article class="word"><img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=700" alt="Cosy cafe" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><div class="fallback" style="display:none">☕</div><div class="body"><strong>feel cosy</strong><p>Feel warm, comfortable and relaxed.</p><span class="tag">verb phrase</span></div></article>
+   <article class="word"><img src="https://images.unsplash.com/photo-1515694346937-94d85e41e6f0?w=700" alt="Rainy street" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><div class="fallback" style="display:none">🌧️</div><div class="body"><strong>get soaked</strong><p>Become completely wet in the rain.</p><span class="tag">verb phrase</span></div></article>
+   <article class="word"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=700" alt="Clear blue sky" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><div class="fallback" style="display:none">🌤️</div><div class="body"><strong>clear skies</strong><p>A sky with no clouds.</p><span class="tag">noun phrase</span></div></article>
+   <article class="word"><img src="https://images.unsplash.com/photo-1499346030926-9a72daac6c63?w=700" alt="Weather clouds" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'"><div class="fallback" style="display:none">📱</div><div class="body"><strong>weather forecast</strong><p>A report about what the weather will be like.</p><span class="tag">noun phrase</span></div></article>
+  </div>
+  <h3>Check your understanding</h3>
+  <div class="quiz-item"><p><b>1.</b> You walk in the rain and your clothes become completely wet. You…</p><label><input type="radio" name="q1" value="a"> stay indoors</label><label><input type="radio" name="q1" value="b"> get soaked</label><label><input type="radio" name="q1" value="c"> feel cosy</label></div>
+  <div class="quiz-item"><p><b>2.</b> You can't see the buildings clearly because of fog. It's…</p><label><input type="radio" name="q2" value="a"> foggy</label><label><input type="radio" name="q2" value="b"> freezing</label><label><input type="radio" name="q2" value="c"> windy</label></div>
+  <div class="quiz-item"><p><b>3.</b> It's very hot for many days. There is a…</p><label><input type="radio" name="q3" value="a"> clear sky</label><label><input type="radio" name="q3" value="b"> heatwave</label><label><input type="radio" name="q3" value="c"> forecast</label></div>
+  <button class="btn primary" onclick="checkQuiz()">Check answers</button><p id="quizFeedback" class="feedback" aria-live="polite"></p>
+  <h3>Make it personal</h3><p>Choose three words. Make a true sentence about your life for each one. Ask your teacher the same questions.</p>
+ </section>
+
+ <section>
+  <h2>3. Does weather change your lifestyle?</h2><p class="sub">Speaking · 8–9 minutes</p>
+  <div class="question">Some people feel happier on sunny days. Other people love rainy evenings. What about you?</div>
+  <div class="prompt-grid">
+   <div class="prompt"><b>Sunny days</b><p>What do you usually do when the sun shines?</p></div>
+   <div class="prompt"><b>Rainy days</b><p>Do you prefer to stay indoors or go out? What do you do?</p></div>
+   <div class="prompt"><b>Cold weather</b><p>What makes you feel cosy when it's freezing?</p></div>
+   <div class="prompt"><b>Hot weather</b><p>How does a heatwave change your daily routine?</p></div>
+  </div>
+  <h3>Ask a follow-up</h3>
+  <p>After each answer, ask: <em>Why? How often? Who with? What about your best friend?</em></p>
+  <div class="question"><b>Mini challenge:</b> Describe another person's habits: “My best friend usually…”, “My mum prefers…”, “My brother doesn't like…”</div>
+ </section>
+
+ <section>
+  <h2>4. Around the world</h2><p class="sub">Compare places · 8–10 minutes</p>
+  <div class="prompt-grid">
+   <div class="city"><h3>🇬🇧 London</h3><p>Often cloudy and rainy. People carry umbrellas and enjoy cosy cafés.</p><span class="tag">changeable weather</span></div>
+   <div class="city"><h3>🇪🇸 Barcelona</h3><p>Generally mild winters and hot, sunny summers. Outdoor cafés and beaches are popular.</p><span class="tag">Mediterranean climate</span></div>
+   <div class="city"><h3>🇮🇸 Reykjavik</h3><p>Cool, windy weather and changing conditions. Warm clothes are important.</p><span class="tag">cool & windy</span></div>
+   <div class="city"><h3>🇮🇩 Bali</h3><p>Warm tropical weather all year, with wet and dry seasons.</p><span class="tag">tropical climate</span></div>
+  </div>
+  <h3>Talk it through</h3>
+  <ul><li>Which place is probably warmer than your city?</li><li>Which place is windier or rainier?</li><li>Where would you like to spend a week? Why?</li><li>Which place is more comfortable for an outdoor weekend?</li></ul>
+  <div class="question">Useful language: <b>warmer than · colder than · sunnier than · rainier than · more comfortable than</b></div>
+  <p><b>Stretch question:</b> How do you think people change their routines in these places?</p>
+ </section>
+
+ <section>
+  <h2>5. Weather problems</h2><p class="sub">Decision-making role-play · 8 minutes</p>
+  <div class="scenario"><b>Situation A: The ruined picnic</b><p>You planned a picnic with friends, but now it's raining heavily. What can you do instead?</p><p><em>Try:</em> “Why don't we…?” “We could…” “I'd rather…”</p></div>
+  <div class="scenario"><b>Situation B: Too hot to move</b><p>It's 35°C and your group planned a long walk. Suggest a safer, more comfortable plan.</p><p><em>Try:</em> “I think we should…” “The best option is…”</p></div>
+  <div class="scenario"><b>Situation C: Unexpected snow</b><p>It starts snowing while you are away from home. You don't have warm clothes. What do you do?</p><p><em>Try:</em> “Let's…” “We can…” “Maybe we should…”</p></div>
+  <h3>Role swap</h3><p>Student: explain the problem and suggest a plan. Teacher: disagree politely and offer another idea. Swap roles for the next situation.</p>
+ </section>
+
+ <section>
+  <h2>6. Design your perfect weekend</h2><p class="sub">Main speaking project · 10–12 minutes</p>
+  <div class="question">Plan a perfect Saturday and Sunday. Your plan must match the weather!</div>
+  <div class="prompt-grid">
+   <div class="prompt"><b>1. Where?</b><p>At home, in your city, by the sea, in the mountains…</p></div>
+   <div class="prompt"><b>2. Weather?</b><p>Sunny, cloudy, windy, freezing, clear skies…</p></div>
+   <div class="prompt"><b>3. Activities?</b><p>Go for a walk, stay indoors, visit a café…</p></div>
+   <div class="prompt"><b>4. People & food?</b><p>Who comes with you? What do you eat?</p></div>
+  </div>
+  <h3>Your weekend plan</h3>
+  <label>Saturday</label><textarea placeholder="On Saturday, the weather is… I’m going to…"></textarea>
+  <label>Sunday</label><textarea placeholder="On Sunday, I’d like to… because…"></textarea>
+  <h3>Present your plan</h3><p>Speak for 1–2 minutes. Then answer the teacher's questions:</p>
+  <ul><li>Does your friend enjoy this kind of weather?</li><li>What does your family usually do at the weekend?</li><li>What happens if the weather changes?</li><li>Which day is better and why?</li></ul>
+ </section>
+
+ <section>
+  <h2>7. Wrap-up & homework</h2><p class="sub">Reflection · 5 minutes</p>
+  <div class="question"><b>Finish these sentences:</b><ul><li>Today I learned the phrase…</li><li>I feel happiest when the weather is…</li><li>One place I’d like to visit is… because…</li><li>One new thing I discovered about my habits is…</li></ul></div>
+  <h3>Homework: My Weather Personality 🌦️</h3>
+  <p>Create a mini moodboard (Canva, Pinterest, or a few pictures on one page):</p>
+  <ul><li>3 types of weather you love</li><li>2 types of weather you dislike</li><li>3 activities that match your favourite weather</li><li>2 places where you would feel happy</li></ul>
+  <p>Record a <b>1–2 minute voice message</b> and explain your choices. Extra challenge: describe your best friend’s or a family member’s weather preferences.</p>
+  <h3>Teacher's discreet observation notes</h3>
+  <p class="sub">Use delayed correction. Note recurring errors during speaking; don't interrupt every time.</p>
+  <textarea class="notes" placeholder="Examples to listen for: She like → She likes | He don't → He doesn't | My mum have → My mum has | Does she likes? → Does she like?"></textarea>
+  <div class="question"><b>Correction tip:</b> Reformulate naturally: “Oh, he works from home?” Then invite the student to repeat or add detail.</div>
+ </section>
+
+ <div class="controls" style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">
+  <button class="btn" id="prev">← Previous</button><button class="btn primary" id="next">Next section →</button>
+ </div>
+ <footer>Weather, Mood & Lifestyle · A2 speaking lesson · Teacher-led, student-centred</footer>
+</div>
+<script>
+const sections=[...document.querySelectorAll('section')], nav=[...document.querySelectorAll('nav button')];
+let current=0;
+function show(i){current=Math.max(0,Math.min(sections.length-1,i));sections.forEach((s,n)=>s.classList.toggle('active',n===current));nav.forEach((b,n)=>b.classList.toggle('active',n===current));document.getElementById('stepLabel').textContent=`Section ${current+1} of ${sections.length}`;document.getElementById('progress').style.width=((current+1)/sections.length*100)+'%';document.getElementById('prev').disabled=current===0;document.getElementById('next').textContent=current===sections.length-1?'Back to start ↺':'Next section →';window.scrollTo({top:0,behavior:'smooth'});}
+nav.forEach(b=>b.addEventListener('click',()=>show(Number(b.dataset.go))));
+document.getElementById('prev').addEventListener('click',()=>show(current-1));
+document.getElementById('next').addEventListener('click',()=>show(current===sections.length-1?0:current+1));
+function checkQuiz(){const answers={q1:'b',q2:'a',q3:'b'};let score=0,answered=0;for(const [q,a] of Object.entries(answers)){const selected=document.querySelector(`input[name="${q}"]:checked`);if(selected){answered++;if(selected.value===a)score++;}}const el=document.getElementById('quizFeedback');if(answered<3){el.className='feedback bad';el.textContent=`You answered ${answered}/3. Please answer all three questions before checking.`;return;}el.className='feedback '+(score===3?'good':'bad');el.textContent=`Your score: ${score}/3. `+(score===3?'Excellent!':'Review the vocabulary and try again.');}
+show(0);
+</script>
+</body></html>

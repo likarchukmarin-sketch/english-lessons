@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Talking about Outfits | A1 English Lesson</title>
+<style>
+:root{
+  --green:#526f5b;--green-dark:#354d3d;--sage:#e7eee7;--cream:#f7f4ed;
+  --sand:#e9dfcf;--ink:#29332d;--muted:#68736b;--white:#fff;
+  --line:#dce3dc;--peach:#f4e6dc;--yellow:#f5edcf;--shadow:0 12px 34px rgba(43,61,48,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
+button,input{font:inherit}
+button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:10;background:rgba(247,244,237,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top-inner{max-width:1100px;margin:auto;padding:12px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font-weight:800;letter-spacing:.02em;color:var(--green-dark)}
+.progress-wrap{display:flex;align-items:center;gap:10px;min-width:190px}
+.progress{height:7px;width:140px;background:#e2e6df;border-radius:20px;overflow:hidden}
+.progress span{display:block;height:100%;width:0;background:var(--green);transition:width .3s}
+.progress-label{font-size:12px;color:var(--muted);white-space:nowrap}
+main{max-width:1100px;margin:0 auto;padding:28px 22px 70px}
+.hero{background:linear-gradient(120deg,#e7eee7,#f4eee3);border:1px solid #dce5dc;border-radius:28px;padding:34px;display:grid;grid-template-columns:1.25fr .75fr;gap:24px;align-items:center;box-shadow:var(--shadow)}
+.eyebrow{text-transform:uppercase;letter-spacing:.13em;font-size:11px;font-weight:800;color:var(--green)}
+h1{font-family:Georgia,serif;font-size:clamp(34px,5vw,56px);line-height:1.03;margin:10px 0 14px;color:var(--green-dark);font-weight:500}
+.hero p{max-width:620px;color:#4f5e53;margin:0 0 20px}
+.hero-art{min-height:220px;border-radius:22px;background:#f9f6ef;display:flex;align-items:center;justify-content:center;gap:8px;padding:20px;position:relative;overflow:hidden}
+.hanger{font-size:72px;filter:drop-shadow(0 8px 4px #c8d2c5)}
+.clothes{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.cloth{background:white;border:1px solid #e6e3d9;border-radius:14px;padding:12px;text-align:center;font-size:30px;min-width:76px}
+.cloth small{display:block;font-size:10px;color:var(--muted);font-weight:700}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pill{background:#fff;border:1px solid #dbe4da;border-radius:30px;padding:6px 11px;font-size:12px;color:var(--green-dark);font-weight:700}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.btn{border:0;border-radius:12px;padding:11px 16px;font-weight:750;background:var(--green);color:white;transition:.2s}
+.btn:hover{background:var(--green-dark);transform:translateY(-1px)}
+.btn.secondary{background:white;color:var(--green-dark);border:1px solid var(--line)}
+.btn.light{background:var(--sage);color:var(--green-dark)}
+.section{margin-top:28px;background:white;border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:var(--shadow);scroll-margin-top:90px}
+.section-head{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;margin-bottom:18px}
+.step{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--green);font-weight:800}
+h2{font-family:Georgia,serif;font-size:29px;font-weight:500;color:var(--green-dark);margin:4px 0}
+h3{font-size:16px;color:var(--green-dark);margin:18px 0 8px}
+.sub{color:var(--muted);font-size:14px;margin:4px 0}
+.time{white-space:nowrap;border-radius:30px;background:var(--sage);padding:6px 11px;color:var(--green-dark);font-size:12px;font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{border:1px solid var(--line);border-radius:16px;padding:15px;background:#fff}
+.card.soft{background:#fbfaf6}
+.word{font-size:19px;font-weight:800;color:var(--green-dark)}
+.translation{font-size:13px;color:var(--muted)}
+.example{font-size:13px;margin-top:5px;color:#4e5b52}
+.vocab-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.vocab{padding:13px;border-radius:14px;background:#f8f8f3;border:1px solid #e7e9e0}
+.vocab b{display:block;color:var(--green-dark)}
+.vocab span{font-size:12px;color:var(--muted)}
+.activity{background:#f8f8f3;border-radius:16px;padding:18px;margin-top:14px}
+.prompt{font-weight:750;margin-bottom:8px}
+.question{padding:11px 0;border-bottom:1px solid #e6e9e2}
+.question:last-child{border-bottom:0}
+.options{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.option{border:1px solid #d7dfd5;background:white;color:var(--ink);padding:7px 11px;border-radius:10px;font-size:13px}
+.option.selected{border-color:var(--green);background:var(--sage);font-weight:800}
+.option.correct{border-color:#5b8c68;background:#e7f2e8}
+.option.wrong{border-color:#c87968;background:#f8e9e5}
+.feedback{font-size:13px;margin-top:8px;font-weight:700;min-height:20px}
+.good{color:#3d7950}.bad{color:#a64f42}
+.input-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input[type=text]{border:1px solid #ccd6cc;border-radius:9px;padding:9px 11px;min-width:110px;background:white;color:var(--ink)}
+select{border:1px solid #ccd6cc;border-radius:9px;padding:8px;background:white;color:var(--ink)}
+details{margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:11px 14px;background:white}
+summary{cursor:pointer;font-weight:750;color:var(--green-dark)}
+.answer{font-size:13px;color:#4d5b51;margin-top:9px}
+.outfit-board{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.outfit{border-radius:16px;padding:0;background:#f8f8f3;border:1px solid var(--line);overflow:hidden;min-height:280px;display:flex;flex-direction:column}.outfit img{width:100%;height:320px;object-fit:contain;object-position:center;background:#f1efe9;display:block;cursor:zoom-in}.outfit-copy{padding:13px 15px}.outfit-copy p{font-size:13px;margin:5px 0 0;color:#536056}.outfit-copy strong{color:var(--green-dark)}
+.outfit .emoji{display:none}
+.outfit strong{color:var(--green-dark)}
+.outfit p{font-size:13px;margin:5px 0 0;color:#536056}
+.sentence{background:white;border:1px solid var(--line);padding:12px;border-radius:12px;margin:9px 0}
+.sentence label{display:block;font-size:13px;font-weight:700;margin-bottom:7px}
+.sentence input{width:100%}
+.writing-lines{width:100%;min-height:100px;border:1px solid #d5ded4;border-radius:12px;padding:12px;font:inherit;resize:vertical}
+.checklist{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.check{display:flex;gap:9px;align-items:flex-start;padding:10px;border-radius:12px;background:#f8f8f3;font-size:13px}
+.check input{accent-color:var(--green);margin-top:4px}
+.footer{text-align:center;color:var(--muted);font-size:12px;padding:28px}
+.teacher{background:#f8f2e8;border-color:#eadfce}
+.teacher p,.teacher li{font-size:13px}
+.tag{display:inline-block;padding:4px 8px;background:var(--peach);border-radius:7px;font-size:11px;font-weight:800;color:#795b49}.outfit .tag{margin:0 15px 14px;align-self:flex-start}.outfit-photo{width:100%;height:300px;object-fit:contain;display:block;border-radius:14px;background:#f1efe9;cursor:zoom-in}.photo-card{overflow:hidden;padding:0}.photo-card img{width:100%;height:260px;object-fit:contain;display:block;cursor:zoom-in;background:#f1efe9}.photo-card .photo-caption{padding:13px}.photo-caption b{color:var(--green-dark)}
+@media(max-width:760px){
+ .hero{grid-template-columns:1fr;padding:24px}.hero-art{min-height:160px}
+ .grid,.outfit-board{grid-template-columns:1fr}.outfit img{height:340px}
+ .vocab-grid{grid-template-columns:repeat(2,1fr)}
+ .section{padding:19px}.top-inner{padding:10px 14px}main{padding:18px 14px 50px}
+ .progress-wrap{min-width:0}.progress{width:75px}
+}
+@media print{
+ .topbar,.actions,.btn{display:none!important}body{background:white}.section,.hero{box-shadow:none;break-inside:avoid}
+}
+
+.photo-lightbox{position:fixed;inset:0;z-index:1000;background:rgba(20,27,22,.88);display:none;align-items:center;justify-content:center;padding:24px}
+.photo-lightbox.open{display:flex}
+.photo-lightbox img{max-width:min(94vw,1100px);max-height:88vh;width:auto;height:auto;object-fit:contain;border-radius:10px;box-shadow:0 18px 60px rgba(0,0,0,.35);background:#f1efe9}
+.photo-lightbox button{position:absolute;top:18px;right:22px;border:0;border-radius:50%;width:42px;height:42px;background:#fff;color:#243128;font-size:25px;line-height:1}
+.photo-lightbox .lightbox-hint{position:absolute;bottom:12px;color:#fff;font-size:12px;opacity:.8}
+
+</style>
+<script type="application/json" id="lesson-meta">
+{
+ "title": "Talking about Outfits",
+ "topic": "Одяг і образи",
+ "grammar": "Present Simple і Present Continuous: що я ношу зазвичай і зараз",
+ "tags": [
+  "Розмова",
+  "Лексика",
+  "Граматика"
+ ],
+ "words": [
+  {
+   "en": "casual",
+   "uk": "повсякденний",
+   "ex": ""
+  },
+  {
+   "en": "formal",
+   "uk": "офіційний",
+   "ex": ""
+  },
+  {
+   "en": "comfortable",
+   "uk": "зручний",
+   "ex": ""
+  },
+  {
+   "en": "stylish",
+   "uk": "стильний",
+   "ex": ""
+  },
+  {
+   "en": "colourful",
+   "uk": "яскравий, різнокольоровий",
+   "ex": ""
+  },
+  {
+   "en": "plain",
+   "uk": "однотонний",
+   "ex": ""
+  },
+  {
+   "en": "striped",
+   "uk": "смугастий",
+   "ex": ""
+  },
+  {
+   "en": "checked",
+   "uk": "у клітинку",
+   "ex": ""
+  },
+  {
+   "en": "tight / loose",
+   "uk": "обтислий / вільний",
+   "ex": ""
+  },
+  {
+   "en": "get dressed",
+   "uk": "одягатися",
+   "ex": ""
+  },
+  {
+   "en": "put on / take off",
+   "uk": "одягати / знімати",
+   "ex": ""
+  },
+  {
+   "en": "wear something to work",
+   "uk": "носити щось на роботу",
+   "ex": ""
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<header class="topbar">
+ <div class="top-inner">
+  <div class="brand">ENGLISH STUDIO <span style="font-weight:400;color:#788477">/ A1</span></div>
+  <div class="progress-wrap"><div class="progress"><span id="progressBar"></span></div><div class="progress-label" id="progressLabel">0% completed</div></div>
+ </div>
+</header>
+<main>
+<section class="hero">
+ <div>
+  <div class="eyebrow">A1 · Vocabulary + Grammar + Speaking</div>
+  <h1>Talking about<br>Outfits</h1>
+  <p>Let’s talk about clothes, describe what people are wearing and choose outfits for different situations.</p>
+  <div class="pills"><span class="pill">Present Simple</span><span class="pill">Present Continuous</span><span class="pill">Speaking practice</span></div>
+  <div class="actions"><button class="btn" onclick="document.querySelector('#warmup').scrollIntoView()">Start the lesson ↓</button><button class="btn secondary" onclick="window.print()">Print lesson</button></div>
+ </div>
+ <div class="hero-art" aria-label="Wardrobe flat lay"><img src="https://www.stylespherefze.com/cdn/shop/articles/how-to-build-a-capsule-wardrobe-guide-readers-on-creating-a-versatile-and-timeless-wardrobe-with-essential-pieces-735329_900x.jpg?v=1743281981" alt="Clothes and accessories arranged as a wardrobe flat lay" style="width:100%;height:100%;max-height:260px;object-fit:cover;border-radius:16px"></div>
+</section>
+
+<section class="section" id="warmup" data-section>
+ <div class="section-head"><div><div class="step">01 · Warm-up</div><h2>Quick outfit chat</h2><p class="sub">Answer out loud. Short answers are absolutely fine!</p></div><span class="time">5 min</span></div>
+ <div class="grid">
+  <div class="card soft"><div class="word">What are you wearing today?</div><div class="translation">Що ти сьогодні одягнула?</div><div class="example">I’m wearing jeans and a sweater.</div></div>
+  <div class="card soft"><div class="word">What do you usually wear at home?</div><div class="translation">Що ти зазвичай носиш удома?</div><div class="example">I usually wear comfortable clothes.</div></div>
+  <div class="card soft"><div class="word">Do you prefer dresses or jeans?</div><div class="translation">Ти більше любиш сукні чи джинси?</div><div class="example">I prefer jeans.</div></div>
+  <div class="card soft"><div class="word">What clothes do you never wear?</div><div class="translation">Який одяг ти ніколи не носиш?</div><div class="example">I never wear high heels.</div></div>
+ </div>
+ <div class="actions"><button class="btn light" onclick="markDone(this)">Mark as completed ✓</button></div>
+</section>
+
+<section class="section" id="vocab" data-section>
+ <div class="section-head"><div><div class="step">02 · Vocabulary boost</div><h2>Describe the clothes</h2><p class="sub">Learn a few useful words to describe outfits, not just name the clothes.</p></div><span class="time">7 min</span></div>
+ <div class="vocab-grid">
+  <div class="vocab"><b>casual</b><span>повсякденний</span></div>
+  <div class="vocab"><b>formal</b><span>офіційний</span></div>
+  <div class="vocab"><b>comfortable</b><span>зручний</span></div>
+  <div class="vocab"><b>stylish</b><span>стильний</span></div>
+  <div class="vocab"><b>colourful</b><span>яскравий, різнокольоровий</span></div>
+  <div class="vocab"><b>plain</b><span>однотонний</span></div>
+  <div class="vocab"><b>striped</b><span>смугастий</span></div>
+  <div class="vocab"><b>checked</b><span>у клітинку</span></div>
+  <div class="vocab"><b>tight / loose</b><span>обтислий / вільний</span></div>
+ </div>
+ <h3>Useful phrases</h3>
+ <div class="grid">
+  <div class="card"><b>wear something every day</b><div class="translation">носити щось щодня</div></div>
+  <div class="card"><b>wear something to work</b><div class="translation">носити щось на роботу</div></div>
+  <div class="card"><b>get dressed</b><div class="translation">одягатися</div></div>
+  <div class="card"><b>put on / take off</b><div class="translation">одягати / знімати</div></div>
+ </div>
+ <div class="activity" id="vocabQuick">
+  <div class="prompt">Quick check: choose the best word.</div>
+  <div class="question" data-quiz="v1"><div>1. Jeans and a T-shirt are usually…</div><div class="options"><button class="option" data-answer="casual">casual</button><button class="option" data-answer="formal">formal</button><button class="option" data-answer="checked">checked</button></div><div class="feedback"></div></div>
+  <div class="question" data-quiz="v2"><div>2. A shirt with lines is…</div><div class="options"><button class="option" data-answer="plain">plain</button><button class="option" data-answer="striped">striped</button><button class="option" data-answer="loose">loose</button></div><div class="feedback"></div></div>
+  <div class="question" data-quiz="v3"><div>3. Clothes that feel good to wear are…</div><div class="options"><button class="option" data-answer="comfortable">comfortable</button><button class="option" data-answer="formal">formal</button><button class="option" data-answer="tight">tight</button></div><div class="feedback"></div></div>
+  <button class="btn" onclick="checkQuizGroup('vocabQuick','quickVocabScore')">Check quick answers</button>
+  <div class="feedback" id="quickVocabScore"></div>
+ </div>
+
+ <h3>Clothes & accessories: word detective</h3>
+ <p class="sub">Choose the correct word for each description. Think about the clothes and accessories from our previous lesson.</p>
+ <div class="activity" id="vocabReview">
+  <div class="question" data-quiz="c1"><div>1. You wear it over a T-shirt. It has a hood.</div><div class="options"><button class="option" data-answer="hoodie">hoodie</button><button class="option" data-answer="blazer">blazer</button><button class="option" data-answer="blouse">blouse</button></div><div class="feedback"></div></div>
+  <div class="question" data-quiz="c2"><div>2. You can wear it over a shirt for a smart look. It has a collar and buttons.</div><div class="options"><button class="option" data-answer="blazer">blazer</button><button class="option" data-answer="scarf">scarf</button><button class="option" data-answer="shorts">shorts</button></div><div class="feedback"></div></div>
+  <div class="question" data-quiz="c3"><div>3. Women often wear it with a skirt or trousers. It is usually smarter than a T-shirt.</div><div class="options"><button class="option" data-answer="blouse">blouse</button><button class="option" data-answer="socks">socks</button><button class="option" data-answer="coat">coat</button></div><div class="feedback"></div></div>
+  <div class="question" data-quiz="c4"><div>4. It is a warm knitted item. You wear it over a T-shirt or shirt, and it opens at the front.</div><div class="options"><button class="option" data-answer="cardigan">cardigan</button><button class="option" data-answer="suit">suit</button><button class="option" data-answer="sandals">sandals</button></div><div class="feedback"></div></div>
+  <div class="question" data-quiz="c5"><div>5. This is another word for pants. You wear them on your legs.</div><div class="options"><button class="option" data-answer="trousers">trousers</button><button class="option" data-answer="earrings">earrings</button><button class="option" data-answer="gloves">gloves</button></div><div class="feedback"></div></div>
+  <div class="question" data-quiz="c6"><div>6. You wear them on your feet in warm weather. They are open.</div><div class="options"><button class="option" data-answer="sandals">sandals</button><button class="option" data-answer="boots">boots</button><button class="option" data-answer="sneakers">sneakers</button></div><div class="feedback"></div></div>
+  <div class="question" data-quiz="c7"><div>7. You wear them in cold or rainy weather. They usually cover your ankles.</div><div class="options"><button class="option" data-answer="boots">boots</button><button class="option" data-answer="shorts">shorts</button><button class="option" data-answer="sunglasses">sunglasses</button></div><div class="feedback"></div></div>
+  <div class="question" data-quiz="c8"><div>8. You wear it around your neck when it is cold.</div><div class="options"><button class="option" data-answer="scarf">scarf</button><button class="option" data-answer="watch">watch</button><button class="option" data-answer="ring">ring</button></div><div class="feedback"></div></div>
+  <div class="question" data-quiz="c9"><div>9. You wear them on your eyes when it is sunny.</div><div class="options"><button class="option" data-answer="sunglasses">sunglasses</button><button class="option" data-answer="socks">socks</button><button class="option" data-answer="earrings">earrings</button></div><div class="feedback"></div></div>
+  <div class="question" data-quiz="c10"><div>10. You wear it on your wrist. It tells you the time.</div><div class="options"><button class="option" data-answer="watch">watch</button><button class="option" data-answer="necklace">necklace</button><button class="option" data-answer="handbag">handbag</button></div><div class="feedback"></div></div>
+  <div class="question" data-quiz="c11"><div>11. You wear it around your neck as jewellery.</div><div class="options"><button class="option" data-answer="necklace">necklace</button><button class="option" data-answer="bracelet">bracelet</button><button class="option" data-answer="hat">hat</button></div><div class="feedback"></div></div>
+  <div class="question" data-quiz="c12"><div>12. You carry it. You keep your phone, keys and wallet in it.</div><div class="options"><button class="option" data-answer="handbag">handbag</button><button class="option" data-answer="blazer">blazer</button><button class="option" data-answer="jumper">jumper</button></div><div class="feedback"></div></div>
+  <button class="btn" onclick="checkQuizGroup('vocabReview','vocabScore')">Check vocabulary</button>
+  <div class="feedback" id="vocabScore"></div>
+ </div>
+ <div class="actions"><button class="btn light" onclick="markDone(this)">Mark as completed ✓</button></div>
+</section>
+
+<section class="section" id="describe" data-section>
+ <div class="section-head"><div><div class="step">03 · Speaking</div><h2>Describe the outfit</h2><p class="sub">Look at each outfit. Describe what the person is wearing. Try to use 3–4 sentences.</p></div><span class="time">7 min</span></div>
+ <div class="outfit-board">
+  <div class="outfit">
+   <img src="https://cdn.shopify.com/s/files/1/0604/1151/1030/files/134366219-1-Straight_20_20Jeans_20_20-_20_20Blue_20_20-_20_20Uk8.jpg?v=1771833695" alt="Woman wearing a white T-shirt, blue jeans and sneakers">
+   <div class="outfit-copy"><strong>Look 1</strong><p>What can you see?</p></div>
+  </div>
+  <div class="outfit">
+   <img src="https://rolenna.com/cdn/shop/files/136.png?v=1767368296&width=1024" alt="Woman wearing a black tailored suit">
+   <div class="outfit-copy"><strong>Look 2</strong><p>What can you see?</p></div>
+  </div>
+  <div class="outfit">
+   <img src="https://gogolfun.it/289783-large_default/abito-lungo-con-scollo-a-portafoglio-e-spacco-marrone-cioccolato.jpg" alt="Woman wearing a winter coat, scarf and boots">
+   <div class="outfit-copy"><strong>Look 3</strong><p>What can you see?</p></div>
+  </div>
+ </div>
+ <div class="activity">
+  <div class="prompt">Use these questions to help you:</div>
+  <ul>
+   <li>What is the person wearing?</li><li>What colours can you see?</li><li>Is the outfit casual or formal?</li><li>Is it comfortable? Is it suitable for winter/summer?</li>
+  </ul>
+  <details><summary>Useful sentence starters</summary><div class="answer">The person is wearing… · He/She is wearing… · The outfit is… · I think it is comfortable/stylish. · It is good for…</div></details>
+ </div>
+ <div class="actions"><button class="btn light" onclick="markDone(this)">Mark as completed ✓</button></div>
+</section>
+
+<section class="section" id="grammar" data-section>
+ <div class="section-head"><div><div class="step">04 · Grammar in context</div><h2>Usually or right now?</h2><p class="sub">Compare habits and what is happening today.</p></div><span class="time">8 min</span></div>
+ <div class="grid">
+  <div class="card soft"><span class="tag">PRESENT SIMPLE</span><h3>Usually · every day · often</h3><p><b>I usually wear jeans.</b></p><p>She wears sneakers to work.</p><p class="translation">Звички, те, що відбувається регулярно.</p></div>
+  <div class="card soft"><span class="tag">PRESENT CONTINUOUS</span><h3>Now · today · at the moment</h3><p><b>I’m wearing a dress today.</b></p><p>She is wearing boots now.</p><p class="translation">Те, що відбувається зараз або тимчасово.</p></div>
+ </div>
+ <div class="activity">
+  <div class="prompt">Remember the difference</div>
+  <div class="sentence"><b>Usually:</b> I <u>wear</u> jeans. <span class="translation">— зазвичай</span></div>
+  <div class="sentence"><b>Today:</b> I <u>am wearing</u> a skirt. <span class="translation">— сьогодні</span></div>
+  <div class="sentence"><b>Usually:</b> He <u>doesn’t wear</u> suits. <span class="translation">— звичка</span></div>
+  <div class="sentence"><b>Now:</b> He <u>is wearing</u> a suit. <span class="translation">— зараз</span></div>
+ </div>
+ <h3>Choose the correct form</h3>
+ <div class="activity" id="grammarBasics">
+  <div class="question" data-quiz="g1"><div>1. I usually ___ sneakers.</div><div class="options"><button class="option" data-answer="wear">wear</button><button class="option" data-answer="am wearing">am wearing</button></div><div class="feedback"></div></div>
+  <div class="question" data-quiz="g2"><div>2. Look! She ___ a red coat.</div><div class="options"><button class="option" data-answer="wears">wears</button><button class="option" data-answer="is wearing">is wearing</button></div><div class="feedback"></div></div>
+  <div class="question" data-quiz="g3"><div>3. He ___ formal clothes to work every day.</div><div class="options"><button class="option" data-answer="wears">wears</button><button class="option" data-answer="is wearing">is wearing</button></div><div class="feedback"></div></div>
+  <div class="question" data-quiz="g4"><div>4. Today we ___ jeans and T-shirts.</div><div class="options"><button class="option" data-answer="wear">wear</button><button class="option" data-answer="are wearing">are wearing</button></div><div class="feedback"></div></div>
+  <div class="question" data-quiz="g5"><div>5. My sister never ___ hats.</div><div class="options"><button class="option" data-answer="wears">wears</button><button class="option" data-answer="is wearing">is wearing</button></div><div class="feedback"></div></div>
+  <div class="question" data-quiz="g6"><div>6. Why ___ you ___ a jacket today?</div><div class="options"><button class="option" data-answer="are / wearing">are / wearing</button><button class="option" data-answer="do / wear">do / wear</button></div><div class="feedback"></div></div>
+  <button class="btn" onclick="checkQuizGroup('grammarBasics','grammarScore')">Check answers</button>
+  <div class="feedback" id="grammarScore"></div>
+ </div>
+ <h3>Grammar challenge: What is different today?</h3>
+ <p class="sub">Read each mini-situation. Choose the sentence that matches it, then explain why.</p>
+ <div class="activity" id="grammarChallenge">
+  <div class="question" data-quiz="x1"><div><b>1.</b> Mia wears jeans to work every day. Today is a special day and she has a dress on.</div><div class="options"><button class="option" data-answer="She usually wears jeans, but today she is wearing a dress.">She usually wears jeans, but today she is wearing a dress.</button><button class="option" data-answer="She is usually wearing jeans, but today she wears a dress.">She is usually wearing jeans, but today she wears a dress.</button></div><div class="feedback"></div></div>
+  <div class="question" data-quiz="x2"><div><b>2.</b> Tom has a black hoodie on now. He often wears hoodies.</div><div class="options"><button class="option" data-answer="Tom often wears hoodies. He is wearing a black one now.">Tom often wears hoodies. He is wearing a black one now.</button><button class="option" data-answer="Tom often is wearing hoodies. He wears a black one now.">Tom often is wearing hoodies. He wears a black one now.</button></div><div class="feedback"></div></div>
+  <div class="question" data-quiz="x3"><div><b>3.</b> Your friend never wears skirts. Look! She has a skirt on today.</div><div class="options"><button class="option" data-answer="She never wears skirts, but today she is wearing one.">She never wears skirts, but today she is wearing one.</button><button class="option" data-answer="She never is wearing skirts, but today she wears one.">She never is wearing skirts, but today she wears one.</button></div><div class="feedback"></div></div>
+  <button class="btn" onclick="checkQuizGroup('grammarChallenge','challengeScore')">Check challenge</button>
+  <div class="feedback" id="challengeScore"></div>
+ </div>
+ <div class="activity">
+  <div class="prompt">Now make it personal</div>
+  <p>Say two sentences: one about what you usually wear and one about what you are wearing today. Use <b>but</b> to connect your ideas.</p>
+  <div class="sentence"><label>I usually…, but today I’m…</label><input type="text" placeholder="Your sentence"></div>
+ </div>
+ <details><summary>Grammar reminder: how to build the forms</summary><div class="answer"><b>Present Simple:</b> I/you/we/they + wear; he/she/it + wears. Negative: don’t/doesn’t wear. Questions: Do/Does…wear?<br><br><b>Present Continuous:</b> am/is/are + wearing. Negative: am not/isn’t/aren’t wearing. Questions: Am/Is/Are…wearing?</div></details>
+ <div class="actions"><button class="btn light" onclick="markDone(this)">Mark as completed ✓</button></div>
+</section>
+
+<section class="section" id="wardrobe" data-section>
+ <div class="section-head"><div><div class="step">05 · Personal speaking</div><h2>What's in your wardrobe?</h2><p class="sub">Talk about your real clothes. Compare what you usually wear with what you are wearing today.</p></div><span class="time">10 min</span></div>
+ <div class="grid">
+  <div class="card soft"><b>Habits · Present Simple</b><ol><li>What do you usually wear at home?</li><li>What do you usually wear to work or university?</li><li>Do you often wear dresses or skirts?</li><li>What do you wear when it’s cold?</li></ol></div>
+  <div class="card soft"><b>Today · Present Continuous</b><ol><li>What are you wearing today?</li><li>Are you wearing any accessories?</li><li>Are you wearing comfortable shoes?</li><li>What is someone in your family wearing today?</li></ol></div>
+ </div>
+ <h3>Complete the sentences about yourself</h3>
+ <div class="sentence"><label>1. I usually wear…</label><input type="text" placeholder="Your answer"></div>
+ <div class="sentence"><label>2. I never wear…</label><input type="text" placeholder="Your answer"></div>
+ <div class="sentence"><label>3. Today I’m wearing…</label><input type="text" placeholder="Your answer"></div>
+ <div class="sentence"><label>4. I usually wear…, but today I’m wearing…</label><input type="text" placeholder="Your answer"></div>
+ <div class="actions"><button class="btn light" onclick="markDone(this)">Mark as completed ✓</button></div>
+</section>
+
+<section class="section" id="fashion" data-section>
+ <div class="section-head"><div><div class="step">06 · Main speaking task</div><h2>Be a fashion stylist!</h2><p class="sub">Help Anna choose an outfit for three different situations. Choose clothes and explain your ideas.</p></div><span class="time">10 min</span></div>
+ <div class="card soft">
+  <div class="word">Meet Anna</div>
+  <p>Anna usually wears jeans, T-shirts and sneakers. She likes comfortable clothes. Today she has three plans. Help her choose the right outfit!</p>
+ </div>
+ <div class="outfit-board" style="margin-top:14px">
+  <div class="outfit">
+   <img src="https://jolleyscorner.com/cdn/shop/files/Striped_midi_dress_tank_straps.jpg?v=1747935551" alt="Woman in a summer dress with sunglasses and a bag">
+   <div class="outfit-copy"><strong>1. A birthday party</strong><p>What would you recommend?</p></div>
+  </div>
+  <div class="outfit">
+   <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1000&q=85" alt="Woman in a smart black suit">
+   <div class="outfit-copy"><strong>2. A job interview</strong><p>What would you recommend?</p></div>
+  </div>
+  <div class="outfit">
+   <img src="https://imagedelivery.net/7rExjEZEypWvglDwZ5-zxA/c06ebcf3-2118-4ab5-ea17-900156a22800/public?alt=Winter+Outfits+user+case+-+suitable+for+fashion+blog+posts%2C+seasonal+social+media+content&w=1200" alt="Woman wearing a warm winter coat and scarf">
+   <div class="outfit-copy"><strong>3. A cold-day walk</strong><p>What would you recommend?</p></div>
+  </div>
+ </div>
+ <h3>Build your recommendations</h3>
+ <p class="sub">Use the prompts. Say 2–3 sentences for each situation.</p>
+ <div class="sentence"><label>For a birthday party, Anna can wear…</label><input type="text" placeholder="A dress, shoes, a necklace..."></div>
+ <div class="sentence"><label>For a job interview, she can wear…</label><input type="text" placeholder="A blazer, trousers..."></div>
+ <div class="sentence"><label>For a cold-day walk, she can wear…</label><input type="text" placeholder="A coat, a scarf, boots..."></div>
+ <details><summary>Helpful language</summary><div class="answer">She can wear… · I think … is a good choice. · It is comfortable/stylish/formal. · She shouldn’t wear… (optional challenge) · It’s good for a party / work / cold weather.</div></details>
+ <div class="actions"><button class="btn light" onclick="markDone(this)">Mark as completed ✓</button></div>
+</section>
+
+<section class="section" id="police" data-section>
+ <div class="section-head"><div><div class="step">07 · Accuracy challenge</div><h2>Fashion police: find the mistakes!</h2><p class="sub">Correct the sentences. There is one mistake in each sentence.</p></div><span class="time">If time allows</span></div>
+ <div class="activity">
+  <ol>
+   <li>She usually is wearing jeans.</li>
+   <li>He wear a black hoodie every day.</li>
+   <li>I am wear a blue dress today.</li>
+   <li>They doesn't like formal clothes.</li>
+   <li>Look! She wears a beautiful coat today.</li>
+  </ol>
+  <details><summary>Check your corrections</summary><div class="answer">
+   1. She usually <b>wears</b> jeans.<br>
+   2. He <b>wears</b> a black hoodie every day.<br>
+   3. I <b>am wearing</b> a blue dress today.<br>
+   4. They <b>don’t</b> like formal clothes.<br>
+   5. Look! She <b>is wearing</b> a beautiful coat today.
+  </div></details>
+ </div>
+ <div class="activity">
+  <div class="prompt">Your turn: make two sentences with mistakes.</div>
+  <p class="sub">Write two sentences and ask your teacher to correct them.</p>
+  <textarea class="writing-lines" placeholder="1. ...&#10;2. ..."></textarea>
+ </div>
+ <div class="actions"><button class="btn light" onclick="markDone(this)">Mark as completed ✓</button></div>
+</section>
+
+<section class="section" id="wrap" data-section>
+ <div class="section-head"><div><div class="step">08 · Wrap-up</div><h2>Exit ticket</h2><p class="sub">Before you finish, say three sentences.</p></div><span class="time">3 min</span></div>
+ <div class="checklist">
+  <label class="check"><input type="checkbox"> I can name different clothes and accessories.</label>
+  <label class="check"><input type="checkbox"> I can describe an outfit.</label>
+  <label class="check"><input type="checkbox"> I can talk about what I usually wear.</label>
+  <label class="check"><input type="checkbox"> I can say what I’m wearing today.</label>
+ </div>
+ <h3>My three sentences</h3>
+ <textarea class="writing-lines" placeholder="1. I usually...&#10;2. Today I'm...&#10;3. My favourite outfit is..."></textarea>
+ <div class="actions"><button class="btn" onclick="markDone(this)">Finish lesson ✓</button></div>
+</section>
+
+<section class="section" id="homework" data-section>
+ <div class="section-head"><div><div class="step">Homework</div><h2>My favourite outfit</h2><p class="sub">Write 6–8 sentences about your clothes and style.</p></div><span class="time">At home</span></div>
+ <div class="card soft">
+  <ol>
+   <li>What clothes do you usually wear?</li>
+   <li>What is your favourite outfit?</li>
+   <li>What are you wearing today?</li>
+   <li>What clothes do you never wear?</li>
+   <li>What do you wear in winter or summer?</li>
+  </ol>
+ </div>
+ <h3>Checklist</h3>
+ <div class="checklist">
+  <label class="check"><input type="checkbox"> I used Present Simple.</label>
+  <label class="check"><input type="checkbox"> I used Present Continuous.</label>
+  <label class="check"><input type="checkbox"> I used at least 5 clothing words.</label>
+  <label class="check"><input type="checkbox"> I checked am/is/are and -s endings.</label>
+ </div>
+ <div class="activity">
+  <div class="prompt">Optional creative task: Fashion stylist</div>
+  <p>Choose one situation — a birthday party, a day at work or a cold-day walk. Describe an outfit for it in 2–3 sentences.</p>
+ </div>
+</section>
+
+<section class="section teacher" id="teacher">
+ <div class="section-head"><div><div class="step">Teacher corner · hidden from the student flow</div><h2>Lesson notes</h2><p class="sub">Suggested pacing, correction focus and flexibility.</p></div><span class="tag">Teacher only</span></div>
+ <details>
+  <summary>Suggested lesson flow and teaching notes</summary>
+  <ul>
+   <li><b>Warm-up (5 min):</b> elicit short answers; reformulate gently if the student mixes the tenses.</li>
+   <li><b>Vocabulary boost (7 min):</b> clarify meaning with examples; prioritise casual/formal, comfortable, colourful, plain, striped, checked. Tight/loose can be optional.</li>
+   <li><b>Describe the outfit (7 min):</b> model one description first. Accept simple sentences; prompt with colour, item, opinion.</li>
+   <li><b>Grammar (8 min):</b> focus on the contrast between routine and today/now. Do not over-explain; ask what time clue helps them choose.</li>
+   <li><b>Personal speaking (10 min):</b> encourage complete sentences. Use follow-up questions only if the student is comfortable.</li>
+   <li><b>Fashion stylist (10 min):</b> main communicative task. Give a small word bank if needed. The aim is to choose and justify, not to produce perfect long answers.</li>
+   <li><b>Wrap-up (3 min):</b> ask for one Present Simple and one Present Continuous sentence, plus one new adjective.</li>
+  </ul>
+  <p><b>If time is short:</b> skip the Fashion Police correction challenge or use it as a quick oral correction. It is deliberately optional.</p>
+  <p><b>Correction priorities:</b> wear vs am/is/are wearing; he/she + -s; do/does/don’t/doesn’t; am/is/are + verb-ing.</p>
+ </details>
+ <details>
+  <summary>Answer key: quick check + grammar</summary>
+  <div class="answer"><b>Vocabulary:</b> 1 casual · 2 striped · 3 comfortable.<br><b>Grammar:</b> 1 wear · 2 is wearing · 3 wears · 4 are wearing · 5 wears · 6 are / wearing.</div>
+ </details>
+</section>
+
+<div class="photo-lightbox" id="photoLightbox" role="dialog" aria-modal="true" aria-label="Enlarged outfit photo">
+ <button type="button" id="closeLightbox" aria-label="Close enlarged photo">×</button>
+ <img id="lightboxImage" src="" alt="">
+ <div class="lightbox-hint">Click outside the photo or press Esc to close</div>
+</div>
+
+<div class="footer">Talking about Outfits · A1 English lesson · Keep it simple, useful and communicative.</div>
+</main>
+<script>
+document.querySelectorAll('img').forEach(img=>{
+ img.addEventListener('error',()=>{img.style.display='none'; const fallback=document.createElement('div'); fallback.className='photo-caption'; fallback.textContent='Image unavailable — describe the outfit from the task prompts.'; img.parentNode.insertBefore(fallback,img.nextSibling);});
+});
+
+const photoLightbox=document.getElementById('photoLightbox');
+const lightboxImage=document.getElementById('lightboxImage');
+function closePhotoLightbox(){
+ photoLightbox.classList.remove('open');
+ lightboxImage.src='';
+}
+document.querySelectorAll('.outfit img,.photo-card img,.outfit-photo').forEach(img=>{
+ img.addEventListener('click',()=>{
+  if(!img.src || img.style.display==='none') return;
+  lightboxImage.src=img.src;
+  lightboxImage.alt=img.alt || 'Enlarged outfit photo';
+  photoLightbox.classList.add('open');
+ });
+});
+document.getElementById('closeLightbox').addEventListener('click',closePhotoLightbox);
+photoLightbox.addEventListener('click',e=>{
+ if(e.target===photoLightbox) closePhotoLightbox();
+});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape') closePhotoLightbox();
+});
+
+const answers={
+ v1:"casual",v2:"striped",v3:"comfortable",
+ c1:"hoodie",c2:"blazer",c3:"blouse",c4:"cardigan",c5:"trousers",c6:"sandals",
+ c7:"boots",c8:"scarf",c9:"sunglasses",c10:"watch",c11:"necklace",c12:"handbag",
+ g1:"wear",g2:"is wearing",g3:"wears",g4:"are wearing",g5:"wears",g6:"are / wearing",
+ x1:"She usually wears jeans, but today she is wearing a dress.",
+ x2:"Tom often wears hoodies. He is wearing a black one now.",
+ x3:"She never wears skirts, but today she is wearing one."
+};
+document.querySelectorAll('.question[data-quiz] .option').forEach(btn=>{
+ btn.addEventListener('click',()=>{
+  const q=btn.closest('.question');
+  q.querySelectorAll('.option').forEach(b=>b.classList.remove('selected','correct','wrong'));
+  btn.classList.add('selected');
+  q.dataset.choice=btn.dataset.answer;
+  const fb=q.querySelector('.feedback');
+  fb.textContent='Answer selected. Check when you are ready.';
+  fb.className='feedback';
+ });
+});
+function checkSection(id){
+ const section=document.getElementById(id);
+ let score=0,total=0;
+ section.querySelectorAll('.question[data-quiz]').forEach(q=>{
+  const key=q.dataset.quiz; if(!answers[key])return;
+  total++; const chosen=q.dataset.choice; const correct=chosen===answers[key];
+  if(correct)score++;
+  q.querySelectorAll('.option').forEach(b=>{
+   if(b.dataset.answer===answers[key])b.classList.add('correct');
+   else if(b.dataset.answer===chosen)b.classList.add('wrong');
+  });
+  const fb=q.querySelector('.feedback');
+  fb.textContent=correct?'Correct! ✓':'Not quite. Correct answer: '+answers[key]+'.';
+  fb.className='feedback '+(correct?'good':'bad');
+ });
+ const out=document.getElementById('grammarScore');
+ out.textContent='Your score: '+score+' / '+total+'. Review the answers together.';
+ out.className='feedback '+(score===total?'good':'');
+}
+function checkQuizGroup(groupId, outputId){
+ const group=document.getElementById(groupId);
+ let score=0,total=0;
+ group.querySelectorAll('.question[data-quiz]').forEach(q=>{
+  const key=q.dataset.quiz; total++;
+  const chosen=q.dataset.choice; const correct=chosen===answers[key];
+  if(correct)score++;
+  q.querySelectorAll('.option').forEach(b=>{
+   if(b.dataset.answer===answers[key])b.classList.add('correct');
+   else if(b.dataset.answer===chosen)b.classList.add('wrong');
+  });
+  const fb=q.querySelector('.feedback');
+  fb.textContent=correct?'Correct! ✓':'Not quite. Correct answer: '+answers[key]+'.';
+  fb.className='feedback '+(correct?'good':'bad');
+ });
+ const out=document.getElementById(outputId);
+ out.textContent='Your score: '+score+' / '+total+'.';
+ out.className='feedback '+(score===total?'good':'');
+}
+function markDone(btn){
+ const section=btn.closest('[data-section]');
+ section.classList.add('completed');
+ btn.textContent='Completed ✓';
+ btn.disabled=true;
+ btn.style.opacity='.7';
+ updateProgress();
+}
+function updateProgress(){
+ const sections=[...document.querySelectorAll('[data-section]')];
+ const done=sections.filter(s=>s.classList.contains('completed')).length;
+ const pct=Math.round(done/sections.length*100);
+ document.getElementById('progressBar').style.width=pct+'%';
+ document.getElementById('progressLabel').textContent=pct+'% completed';
+}
+</script>
+</body>
+</html>
