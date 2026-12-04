@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shopping: The Best Choice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F2F6FB; --card:#FFFFFF; --ink:#16263F; --muted:#5E6E85; --line:#DAE4F0;
+  --teal:#2F5D9B; --teal-soft:#E1ECFA; --peach:#FFB547; --peach-soft:#FFF1D6; --rose:#E4572E; --rose-soft:#FCE1D8;
+  --ok:#2F7D4F; --ok-soft:#DDF0E3; --bad:#C0392B; --bad-soft:#FBE0DC; --skin:#F7D9C4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Nunito',system-ui,sans-serif;font-size:17px;line-height:1.55}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;color:var(--ink);line-height:1.15;margin:0}
+.wrap{max-width:940px;margin:0 auto;padding:0 18px}
+button{font-family:inherit}
+
+.hero{background:linear-gradient(135deg,#2F5D9B 0%,#1B3A66 100%);color:#fff;padding:36px 0 30px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:repeating-linear-gradient(90deg,var(--peach) 0 40px,#fff 40px 80px,var(--rose) 80px 120px)}
+.hero .tag{display:inline-block;background:var(--peach);color:var(--ink);font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:4px 12px;border-radius:99px}
+.hero h1{color:#fff;font-size:clamp(32px,6vw,52px);margin:14px 0 8px;font-weight:800}
+.hero p{margin:0;max-width:650px;opacity:.95;font-size:18px}
+.hero .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.chip{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);padding:5px 12px;border-radius:99px;font-size:14px;font-weight:700}
+.hero .sign{position:absolute;right:24px;top:20px;font-size:50px;opacity:.9}
+@media(max-width:600px){.hero .sign{display:none}}
+
+.audiobar{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:20px 0 0}
+.audiobar summary{cursor:pointer;padding:12px 18px;font-weight:800}
+.audiobar .in{padding:4px 18px 16px;display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}
+@media(max-width:640px){.audiobar .in{grid-template-columns:1fr}}
+.audiobar label{display:block;font-weight:800;font-size:14px;margin-bottom:4px}
+.audiobar select{width:100%;padding:8px 10px;border:2px solid var(--line);border-radius:10px;font-family:inherit;font-size:15px;background:#fff}
+.audiobar .row{display:flex;gap:8px;align-items:center;margin-top:6px}
+.audiobar .full{grid-column:1/-1}
+.audiobar .tip{font-size:14px;color:var(--muted)}
+.audiobar input[type=range]{width:100%;accent-color:var(--teal)}
+
+.line{position:sticky;top:0;z-index:50;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 2px 10px rgba(20,52,59,.06);margin-top:20px}
+.line-inner{display:flex;align-items:center;gap:10px;padding:10px 18px;max-width:940px;margin:0 auto}
+.stops{flex:1;display:flex;justify-content:space-between;position:relative;overflow-x:auto;padding:4px 2px;scrollbar-width:none}
+.stops::-webkit-scrollbar{display:none}
+.stops:before{content:"";position:absolute;left:14px;right:14px;top:17px;height:3px;background:var(--line);z-index:0}
+.stops .fill{position:absolute;left:14px;top:17px;height:3px;background:var(--teal);z-index:0;width:0;transition:width .4s}
+.stop{position:relative;z-index:1;background:none;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:62px;color:var(--muted);font-size:11px;font-weight:700}
+.stop i{width:28px;height:28px;border-radius:50%;background:var(--card);border:3px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:12px;color:var(--muted);transition:.25s}
+.stop.on i{border-color:var(--teal);background:var(--teal);color:#fff;transform:scale(1.1)}
+.stop.done i{border-color:var(--teal);color:var(--teal)}
+.stop.on{color:var(--teal)}
+.ua-btn{border:2px solid var(--teal);background:var(--card);color:var(--teal);font-weight:800;border-radius:99px;padding:6px 12px;cursor:pointer;font-size:13px;white-space:nowrap}
+body.ua-on .ua-btn{background:var(--teal);color:#fff}
+
+.ua{display:none;color:#B5502F;font-size:.88em;font-weight:600}
+body.ua-on .ua{display:block;margin-top:2px}
+.always-ua{display:block !important;color:#B5502F;font-weight:700}
+
+.step{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px 24px;margin:26px 0;box-shadow:0 6px 22px rgba(20,52,59,.06)}
+.step-head{display:flex;align-items:center;gap:14px;margin-bottom:6px;flex-wrap:wrap}
+.num{width:42px;height:42px;border-radius:50%;background:var(--peach);color:var(--ink);display:grid;place-items:center;font-family:'Fraunces',serif;font-weight:800;font-size:20px;flex:none}
+.step h2{font-size:clamp(24px,4vw,32px)}
+.time{margin-left:auto;background:var(--peach-soft);color:var(--ink);font-weight:800;font-size:13px;padding:4px 12px;border-radius:99px}
+.goal{color:var(--muted);margin:2px 0 14px}
+.task{background:var(--teal-soft);border-left:5px solid var(--teal);border-radius:10px;padding:10px 14px;margin:20px 0 12px;font-weight:700}
+.task small{display:block;font-weight:600;color:var(--muted)}
+.how{background:var(--peach-soft);border-radius:14px;padding:12px 16px;margin:10px 0;font-weight:700}
+.how ol{margin:6px 0 0 20px;padding:0}
+.how li{margin:3px 0}
+
+.btn{background:var(--teal);color:#fff;border:0;border-radius:99px;padding:10px 20px;font-weight:800;font-size:15px;cursor:pointer;transition:transform .12s,background .2s;text-decoration:none;display:inline-block}
+.btn:hover{background:#234A7D;transform:translateY(-1px)}
+.btn.alt{background:var(--card);color:var(--teal);border:2px solid var(--teal)}
+.btn.peach{background:var(--peach);color:var(--ink)}
+.btn.rose{background:var(--rose)}
+.btn.sm{padding:6px 14px;font-size:14px}
+.btn.on{background:var(--rose);border-color:var(--rose);color:#fff}
+.play{width:36px;height:36px;border-radius:50%;border:0;background:var(--teal);color:#fff;cursor:pointer;font-size:14px;flex:none;display:inline-grid;place-items:center}
+.play:hover{background:#234A7D}
+.play.on{background:var(--rose)}
+
+.qgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.qcard{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-weight:700}
+.qcard b{font-family:'Fraunces',serif;color:var(--rose);margin-right:6px}
+.qcard.y{background:var(--peach-soft);border-color:var(--peach)}
+
+.moods{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.mood{border:2px solid var(--line);background:#fff;border-radius:16px;padding:10px 16px;font-size:16px;font-weight:800;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:92px}
+.mood span{font-size:30px}
+.mood.sel{border-color:var(--teal);background:var(--teal-soft)}
+
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.fcard{position:relative;background:var(--bg);border:2px solid var(--line);border-radius:16px;min-height:150px;padding:14px;cursor:pointer;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;transition:.2s}
+.fcard:hover{border-color:var(--teal)}
+.fcard .emo{font-size:34px;line-height:1}
+.fcard .en{font-family:'Fraunces',serif;font-weight:800;font-size:21px;color:var(--ink);margin-top:6px}
+.fcard .back{display:none;flex-direction:column;gap:4px}
+.fcard.flip{background:var(--peach-soft);border-color:var(--peach)}
+.fcard.flip .front{display:none}
+.fcard.flip .back{display:flex}
+.fcard .back .u{font-weight:800;color:#B5502F;font-size:18px}
+.fcard .back .ex{font-size:14px}
+.fcard .mini{position:absolute;right:8px;top:8px;width:28px;height:28px;font-size:11px}
+
+.bodybox{display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:18px;align-items:start;margin:10px 0}
+@media(max-width:700px){.bodybox{grid-template-columns:1fr}}
+.bodysvg{background:#fff;border:2px solid var(--teal);border-radius:20px;padding:6px;max-width:300px;margin:0 auto;width:100%}
+.bodysvg svg{width:100%;height:auto;display:block}
+.part{cursor:pointer;fill:rgba(244,162,97,0);stroke:none;transition:fill .15s}
+.part:hover{fill:rgba(244,162,97,.35)}
+.part.sel{fill:rgba(244,162,97,.6)}
+.part.good{fill:rgba(47,170,100,.6)}
+.part.bad{fill:rgba(231,76,60,.55)}
+.scene{display:grid;grid-template-columns:200px 1fr;gap:16px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0}
+@media(max-width:640px){.scene{grid-template-columns:1fr}}
+.ph{position:relative;border-radius:12px;overflow:hidden;min-height:150px;background:linear-gradient(135deg,var(--teal-soft),var(--peach-soft));display:grid;place-items:center;font-size:60px}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph label{position:absolute;left:6px;bottom:6px;font-size:12px;font-weight:800;background:rgba(255,255,255,.85);border-radius:99px;padding:2px 10px;cursor:pointer;color:var(--teal)}
+.ph input{display:none}
+.scene h3{font-size:20px;margin-bottom:4px}
+.sline{margin:3px 0;font-weight:600}
+.sline b{color:var(--rose)}
+.wchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.wchip{border:2px solid var(--teal);background:#fff;color:var(--teal);border-radius:99px;padding:4px 12px;font-weight:800;cursor:pointer;font-size:15px}
+.wchip.open{background:var(--teal);color:#fff}
+.wtr{margin-top:6px;font-weight:800;color:#B5502F;min-height:1.4em}
+.bodyinfo{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:16px 18px;min-height:150px}
+.bodyinfo .big{font-family:'Fraunces',serif;font-size:34px;font-weight:800;color:var(--teal)}
+.bodyinfo .sent{font-size:20px;font-weight:800;margin-top:4px}
+.bodymodes{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.bodyfb{font-weight:800;margin-top:8px;min-height:1.4em}
+.bodyfb.ok{color:var(--ok)} .bodyfb.no{color:var(--bad)}
+
+.audiobox{background:var(--bg);border:2px dashed var(--teal);border-radius:16px;padding:16px;margin:12px 0}
+.audiobox .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:6px 0}
+.audiobox audio{width:100%;margin-top:8px}
+.audiobox .note{font-size:14px;color:var(--muted)}
+.own{margin-top:10px;font-size:14px;color:var(--muted);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.own input{display:none}
+
+.video{position:relative;padding-top:56.25%;border-radius:16px;overflow:hidden;background:#000;margin:10px 0}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.credit{font-size:14px;color:var(--muted)}
+.credit a{color:var(--teal);font-weight:800}
+
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.pcard{border:2px solid var(--line);border-radius:16px;padding:14px;background:#fff;display:flex;flex-direction:column;gap:8px}
+.pcard.fav{border-color:var(--peach);background:var(--peach-soft)}
+.pcard .sit{font-weight:700;color:#B5502F}
+.pcard .eng{display:none;font-family:'Fraunces',serif;font-weight:800;font-size:19px;color:var(--ink)}
+.pcard.show .eng{display:block}
+.pcard .row{display:flex;gap:8px;align-items:center}
+.pcard .star{margin-left:auto;background:none;border:0;font-size:24px;cursor:pointer;color:#d8c7a8}
+.pcard.fav .star{color:var(--peach)}
+.favcount{font-weight:800;margin:8px 0}
+.formula{background:var(--ink);color:#fff;border-radius:16px;padding:16px 20px;margin:14px 0;font-weight:700}
+.formula .f{font-family:'Fraunces',serif;font-size:clamp(18px,3.2vw,24px);margin:4px 0}
+.formula em{font-style:normal;color:var(--peach)}
+.contrast{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+@media(max-width:640px){.contrast{grid-template-columns:1fr}}
+.contrast div{border-radius:14px;padding:12px 16px;font-weight:700}
+.contrast .c1{background:var(--teal-soft);border:2px solid var(--teal)}
+.contrast .c2{background:var(--rose-soft);border:2px solid var(--rose)}
+.contrast b{display:block;font-family:'Fraunces',serif;font-size:19px;margin-bottom:4px}
+
+.qblock{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:10px 0;background:#fff}
+.qblock .q{font-weight:800;margin-bottom:8px;display:flex;gap:10px;align-items:center}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{border:2px solid var(--line);background:var(--card);border-radius:12px;padding:8px 14px;font-weight:700;cursor:pointer;font-size:16px;color:var(--ink);text-align:left}
+.opt:hover{border-color:var(--teal)}
+.opt.right{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.opt.locked{cursor:default}
+.score{margin-top:10px;font-weight:800}
+.fb{font-weight:800;margin-top:8px;min-height:1.2em}
+.fb.ok{color:var(--ok)} .fb.no{color:var(--bad)}
+.check{display:flex;gap:10px;align-items:center;padding:8px 12px;border:2px solid var(--line);border-radius:12px;margin:6px 0;cursor:pointer;background:#fff;font-weight:700}
+.check input{width:20px;height:20px;accent-color:var(--teal)}
+.check.right{background:var(--ok-soft);border-color:var(--ok)}
+.check.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.order{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.ochip{border:2px solid var(--line);background:#fff;border-radius:12px;padding:8px 14px;font-weight:700;cursor:pointer;font-size:16px}
+.ochip.used{opacity:.35;pointer-events:none}
+.answerline{min-height:46px;border:2px dashed var(--line);border-radius:12px;padding:8px 10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.answerline .ochip{background:var(--teal-soft);border-color:var(--teal)}
+
+.advcard{background:var(--ink);color:#fff;border-radius:18px;padding:18px 22px;margin:12px 0;min-height:130px}
+.advcard .tag{display:inline-block;background:var(--peach);color:var(--ink);font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:3px 10px;border-radius:99px}
+.advcard .big{font-family:'Fraunces',serif;font-size:26px;color:var(--peach);margin-top:8px}
+.advcard .ua{color:#FCD5BE}
+.advcard .hint{display:none;margin-top:10px;background:rgba(255,255,255,.1);border-radius:10px;padding:10px 14px;font-weight:700}
+.advcard .hint.show{display:block}
+.advcard .play{margin-top:8px}
+.advcard .act{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+
+.sim{border:3px solid var(--teal);border-radius:20px;background:#F8FCFA;padding:14px}
+.simtop{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.simtop .grow{flex:1;min-width:120px;font-weight:800;color:var(--teal)}
+.chat{display:flex;flex-direction:column;gap:10px;max-height:420px;overflow-y:auto;padding:6px 4px}
+.msg{display:flex;gap:8px;align-items:flex-start;max-width:92%}
+.msg .av{font-size:26px;flex:none}
+.bub{border-radius:16px;padding:10px 14px;font-weight:700;line-height:1.4}
+.msg.doc .bub{background:#fff;border:2px solid var(--teal)}
+.msg.me{align-self:flex-end;flex-direction:row-reverse}
+.msg.me .bub{background:var(--teal-soft);border:2px solid var(--teal)}
+.hidetext .msg.doc .bub .tx{filter:blur(6px);user-select:none}
+.msg .play{width:30px;height:30px;font-size:12px}
+.choices{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.choice{display:flex;gap:8px;align-items:center}
+.choice .pick{flex:1;text-align:left;border:2px solid var(--teal);background:#fff;border-radius:14px;padding:10px 14px;font-weight:800;font-size:17px;cursor:pointer;color:var(--ink)}
+.choice .pick:hover{background:var(--teal-soft)}
+.choice .pick.own{border-style:dashed;color:var(--muted)}
+.choice .play{width:30px;height:30px;font-size:12px}
+.simhelp{font-weight:700;color:var(--muted);margin:6px 0}
+.endbox{background:var(--peach-soft);border:2px solid var(--peach);border-radius:14px;padding:12px 16px;margin-top:10px;font-weight:700}
+.endbox ul{margin:6px 0 6px 18px;padding:0}
+.controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.timer{font-family:'Fraunces',serif;font-size:34px;min-width:110px}
+.timer.low{color:var(--rose)}
+
+.ticks label{display:flex;gap:10px;align-items:center;padding:8px 0;font-weight:700;cursor:pointer}
+.ticks input{width:20px;height:20px;accent-color:var(--teal)}
+.card{background:var(--bg);border:2px dashed var(--teal);border-radius:16px;padding:16px 20px;font-size:19px;font-weight:700;line-height:2}
+.blank{display:inline-block;min-width:110px;border-bottom:3px dotted var(--teal);height:1.1em;vertical-align:baseline}
+.recbox{background:var(--bg);border:2px dashed var(--teal);border-radius:16px;padding:14px 16px;margin:12px 0}
+.recbox .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.recbox audio{width:100%;margin-top:8px}
+.recmsg{font-size:14px;color:var(--muted);margin-top:6px}
+
+
+.finish{text-align:center;padding:30px 24px}
+.stamp{display:none;margin:20px auto;width:210px;height:210px;border-radius:50%;border:6px double var(--teal);color:var(--teal);place-items:center;text-align:center;transform:rotate(-8deg);font-family:'Fraunces',serif;font-weight:800;font-size:22px;line-height:1.1}
+.stamp.show{display:grid;animation:pop .6s cubic-bezier(.2,1.6,.4,1)}
+.stamp small{display:block;font-family:'Nunito',sans-serif;font-size:13px;letter-spacing:.1em;font-weight:800;margin-top:6px}
+@keyframes pop{0%{transform:scale(.2) rotate(-40deg);opacity:0}100%{transform:scale(1) rotate(-8deg);opacity:1}}
+.confetti{position:fixed;top:-20px;width:10px;height:14px;z-index:999;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.9}}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:10px 0 50px}
+.hidetext .msg.doc .bub.reveal .tx{filter:none}
+.dlg.hidetext .msg .bub .tx{filter:blur(6px);user-select:none}
+.dlg{display:flex;flex-direction:column;gap:10px;margin:8px 0}
+.bub small{font-weight:800;color:var(--muted);font-size:12px}
+.phonebtns{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+.scbar{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.scsit{margin-bottom:8px}
+.phoneout{background:var(--bg);border:2px dashed var(--teal);border-radius:16px;padding:12px 16px;margin:10px 0}
+.sline.blur{filter:blur(6px);user-select:none}
+.choice{flex-wrap:wrap}
+.choice input{min-width:0;width:100%;flex:1 1 180px}
+.scene{grid-template-columns:140px 1fr}
+.ph{font-size:44px}
+@media(max-width:640px){.scene{grid-template-columns:1fr}}
+.phrasebank{margin:10px 0}
+.phrasebank .choice{align-items:center}
+.cmpcard{background:var(--bg);border:2px solid var(--teal);border-radius:18px;padding:18px;margin:12px 0;text-align:center}
+.cmpvs{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;font-family:'Fraunces',serif;font-size:26px;font-weight:700;color:var(--ink)}
+.cmpvs b{font-size:16px;color:var(--rose)}
+.cmpw{margin-top:12px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+
+.pic{position:relative;width:100%;aspect-ratio:16/10;background:linear-gradient(135deg,#DCE8F7,#F7E7C9);border-radius:12px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.pic .emo{font-size:48px;line-height:1}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cmpside{display:flex;flex-direction:column;gap:6px;align-items:center;width:200px;max-width:42%}
+.cmpside span{font-size:22px}
+.chask{background:#FFF4DD;border:2px solid var(--peach);border-radius:14px;padding:10px 14px;font-weight:800;margin:8px 0}
+.chgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0}
+.chcard{position:relative;background:#fff;border:2px solid #D6E1F0;border-radius:18px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.chcard.sel{border-color:var(--teal);box-shadow:0 0 0 4px rgba(47,93,155,.18);background:#F4F8FE}
+.chtag{position:absolute;top:16px;left:16px;z-index:2;background:var(--teal);color:#fff;font-weight:900;border-radius:50%;width:30px;height:30px;display:flex;align-items:center;justify-content:center}
+.chbody h3{margin:2px 0 2px;font-family:'Fraunces',serif;font-size:21px}
+.chprice{font-family:'Fraunces',serif;font-size:26px;font-weight:800;color:var(--rose)}
+.chprice small{font-family:'Nunito',sans-serif;font-size:13px;color:#5a6b85;font-weight:700}
+.chbody ul{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:4px}
+.chbody li{display:grid;grid-template-columns:24px 1fr;grid-template-areas:"i l" "i v";font-size:14px;line-height:1.25}
+.chbody li span{grid-area:i;font-size:17px}
+.chbody li i{grid-area:l;font-style:normal;color:#5a6b85;font-size:12px}
+.chbody li b{grid-area:v}
+.chpick{margin-top:auto;align-self:stretch}
+.chwords{margin:6px 0 10px;line-height:2.1}
+.chex{margin:8px 0}
+.chresbox{background:#EAF5EC;border:2px solid #4CAF73;border-radius:14px;padding:10px 14px;margin:8px 0}
+.chwhy{background:#FFF4DD;border:2px solid var(--peach);border-radius:14px;padding:10px 14px;font-weight:800;font-size:18px;margin:6px 0}
+@media(max-width:760px){.chgrid{grid-template-columns:1fr}.wstrip{grid-template-columns:repeat(2,1fr)}.cmpside{width:42%}}
+
+.scale{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin:12px 0 8px}
+.sc{border:2px solid transparent;border-radius:16px;padding:10px 4px;font:inherit;font-weight:800;font-size:13px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;color:#16263F}
+.sc span{font-size:32px;line-height:1}
+.sc0{background:#BFE8CC}.sc1{background:#D3EEC0}.sc2{background:#E6F3B8}.sc3{background:#FFF1B0}.sc4{background:#FFDDA6}.sc5{background:#FFC4A0}.sc6{background:#FFA99A}
+.sc.sel{border-color:var(--teal);box-shadow:0 0 0 4px rgba(47,93,155,.25);transform:translateY(-3px)}
+.scalefb{background:#fff;border:2px dashed #C9D6EA;border-radius:14px;padding:10px 14px;margin:4px 0 12px;min-height:24px}
+.sayq{color:var(--rose);font-weight:800;margin-left:8px}
+.pat{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0}
+.pc{background:#fff;border:2px solid #D6E1F0;border-radius:16px;padding:12px 14px}
+.pt{font-weight:900;font-size:15px;margin-bottom:6px}.pt .ua{display:block;font-weight:600;font-size:12px}
+.pf{font-family:'Fraunces',serif;font-size:22px;font-weight:800;color:var(--teal);background:var(--bg);border-radius:10px;padding:4px 10px;display:inline-block;margin-bottom:8px}
+.pe{font-size:17px;font-weight:700;padding:2px 0}
+.pe em,.pf em{font-style:normal;color:var(--rose);font-weight:900}
+.pc.long{border-color:var(--peach)}.pc.irr{border-color:#7AB892}
+.pc.than{grid-column:1/-1;background:#FFF4DD;border-color:var(--peach)}
+.pe.big{font-size:21px;padding:4px 0}.pe em.th{background:var(--peach);padding:0 8px;border-radius:8px;color:var(--ink)}
+@media(max-width:760px){.scale{grid-template-columns:repeat(4,1fr)}.pat{grid-template-columns:1fr}}
+
+.vgt{font-family:'Fraunces',serif;font-size:20px;margin:16px 0 6px;color:var(--ink)}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+.vw{position:relative;display:grid;grid-template-columns:1fr 36px;grid-template-areas:"t p" "u p";align-items:center;gap:0 8px;background:#fff;border:2px solid #D6E1F0;border-radius:14px;padding:8px 10px}
+.vw .vtxt{grid-area:t;background:none;border:0;text-align:left;font:800 16px 'Nunito',sans-serif;color:var(--ink);cursor:pointer;padding:0}
+.vw .vua{grid-area:u;display:none;font-size:13px;color:#5a6b85;font-weight:700}
+.vw.open{border-color:var(--teal);background:#F4F8FE}
+.vw.open .vua{display:block}
+.vw .play{grid-area:p}
+.lbg{margin:14px 0;padding:12px;border:2px solid #D6E1F0;border-radius:18px;background:var(--bg)}
+.lbrow{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:8px 0}
+.pcard{display:flex;flex-direction:column;gap:4px;align-items:flex-start;text-align:left;background:#fff;border:2px solid #D6E1F0;border-radius:16px;padding:12px;font-family:inherit;color:var(--ink);cursor:pointer}
+.pcard.shopcard{cursor:default}
+.pcard:hover{border-color:var(--teal)}
+.pcard.right{border-color:#4CAF73;background:#EAF5EC}
+.pcard.wrong{border-color:#D9534F;background:#FDECEA}
+.pcard.sel{border-color:var(--teal);box-shadow:0 0 0 4px rgba(47,93,155,.18)}
+.pcard.hint{border-color:var(--peach);background:#FFF4DD}
+.pcard .pemo{font-size:42px;line-height:1}
+.pcard h4{margin:2px 0;font-family:'Fraunces',serif;font-size:18px}
+.plist{list-style:none;margin:2px 0 0;padding:0;font-size:14px;line-height:1.5}
+.pcard .btn{margin-top:auto;align-self:stretch}
+.lbq{font-weight:800;margin:4px 0}
+.lbqn{background:var(--teal);color:#fff;border-radius:99px;padding:2px 10px;margin-right:6px;font-size:13px}
+.ok{color:#2E8B57;font-weight:900}
+.no{color:#C0392B;font-weight:900}
+.shopgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.slrow{display:flex;align-items:center;gap:8px;width:100%;margin:4px 0;background:#fff;border:2px solid #D6E1F0;border-radius:12px;padding:8px 12px;font:800 16px 'Nunito',sans-serif;color:var(--ink);cursor:pointer;text-align:left}
+.slrow em{margin-left:auto;font-style:normal;color:var(--rose);font-size:14px}
+.slrow.cur{border-color:var(--teal);background:#F4F8FE}
+.slrow.done{background:#EAF5EC;border-color:#4CAF73}
+.basket{background:#fff;border:2px dashed var(--teal);border-radius:14px;padding:10px 14px;min-height:60px}
+.basket .empty{color:#5a6b85;font-weight:700}
+.brow{display:flex;justify-content:space-between;padding:4px 0;font-weight:700}
+.brow.total{border-top:2px solid var(--teal);margin-top:4px;font-size:18px}
+.shelf{margin:14px 0}
+.shintro,.shq,.shans{margin:8px 0;font-weight:700}
+.shans{background:#FFF4DD;border:2px solid var(--peach);border-radius:14px;padding:10px 14px}
+.shq{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.who{font-weight:900;color:var(--teal)}
+.receipt{background:#fff;border:2px solid #333;border-radius:6px;max-width:420px;margin:14px 0;padding:14px 18px;font-family:'Courier New',monospace}
+.receipt .rh{text-align:center;font-weight:900;margin-bottom:6px}
+.receipt .rl{display:flex;justify-content:space-between}
+.receipt .rt{border-top:2px dashed #333;margin-top:6px;padding-top:6px;font-size:18px}
+.receipt .cashier,.receipt .youans{font-family:'Nunito',sans-serif;margin-top:10px;font-weight:700}
+@media(max-width:760px){.lbrow{grid-template-columns:1fr}.shopgrid{grid-template-columns:1fr}}
+
+.paper{background:#FFFDF2;border:2px solid #E5D9A8;border-radius:14px;padding:16px 20px;background-image:repeating-linear-gradient(transparent,transparent 33px,#EADFB4 34px)}
+.ptitle{font-family:'Fraunces',serif;font-weight:900;letter-spacing:2px;text-align:center;font-size:20px;margin-bottom:6px;color:var(--ink)}
+.pcols{display:grid;grid-template-columns:1fr 1fr;gap:4px 28px}
+.psh{font-weight:900;color:var(--rose);margin:10px 0 2px}
+.pline{padding:2px 0}
+.ptop{display:flex;align-items:center;gap:8px;min-height:34px}
+.pchk{font-size:22px;cursor:pointer;line-height:1;color:var(--teal)}
+.ptxt{flex:1;background:none;border:0;text-align:left;font:800 17px 'Nunito',sans-serif;color:var(--ink);cursor:pointer;padding:0}
+.pline .play{width:30px;height:30px;font-size:12px}
+.pdet{display:none;padding:2px 0 8px 30px;font-size:15px;line-height:1.35}
+.pdet .pua{display:block;color:#5a6b85;font-weight:700;margin-bottom:2px}
+.pline.open .pdet{display:block}
+.pline.open .ptxt{color:var(--teal)}
+.chat{display:flex;flex-direction:column;gap:10px;margin:10px 0}
+.msg{max-width:560px;background:#fff;border:2px solid #D6E1F0;border-radius:18px 18px 18px 4px;padding:8px 14px}
+.msg .from{font-size:12px;font-weight:900;color:var(--rose);text-transform:uppercase}
+.msg p{margin:2px 0;font-size:17px;line-height:1.45}
+.sup{color:var(--teal);background:#E3EEFB;border-radius:6px;padding:0 4px}
+.bridge{background:#FFF4DD;border:2px solid var(--peach);border-radius:14px;padding:10px 14px;margin:12px 0;font-weight:700}
+.shpanel{background:#fff;border:2px solid #D6E1F0;border-radius:18px;padding:6px 16px}
+.shrow{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #E5ECF6}
+.shrow:last-child{border-bottom:0}
+.shn{flex:none;width:30px;height:30px;border-radius:50%;background:var(--teal);color:#fff;font-weight:900;display:grid;place-items:center}
+.shc{flex:1;min-width:0}
+.shl{font-size:13px;font-weight:900;color:#5a6b85;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.shq{display:flex;flex-wrap:wrap;gap:6px}
+.shans{margin:2px 0 8px}
+.shrow .lbrow{margin:4px 0 0}
+@media(max-width:760px){.pcols{grid-template-columns:1fr}}
+
+.chat{background:#F3F6FB;border-radius:18px;padding:12px;max-width:620px}
+.chathead{font-weight:900;color:var(--ink);border-bottom:1px solid #D6E1F0;padding-bottom:6px}
+.pline small{font-weight:600;color:#5a6b85;font-size:13px}
+.ptxt{line-height:1.25}
+.pdet .pvu{display:block;color:#5a6b85;font-size:13px;margin-bottom:2px}
+.hide{display:none}
+.shnote{flex-basis:100%;font-size:13px;color:#5a6b85;font-weight:700;margin-top:2px}
+.wchip.main{border-width:3px}
+
+/* ---- shop theme ---- */
+:root{--bg:#F5F8F1;--teal:#1F7A4D;--teal-soft:#DDF3E6;--line:#DCE8DC;--peach-soft:#FFF1D6}
+.hero{background:linear-gradient(135deg,#1F7A4D 0%,#14543A 100%);padding-top:0}
+.hero:before{content:"";display:block;height:14px;background:repeating-linear-gradient(90deg,#fff 0 36px,#E4572E 36px 72px)}
+.storebar{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.25);margin-bottom:6px}
+.storebar .logo{font-family:'Fraunces',serif;font-weight:900;font-size:22px;white-space:nowrap}
+.storebar .search{flex:1;background:#fff;color:#5E6E85;border-radius:99px;padding:8px 16px;font-size:14px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.storebar .cart{background:var(--peach);color:var(--ink);border-radius:99px;padding:8px 14px;font-weight:900;white-space:nowrap}
+.step{position:relative}
+.step-head:before{content:"AISLE";background:var(--teal);color:#fff;font-weight:900;font-size:11px;letter-spacing:.12em;padding:3px 9px;border-radius:6px;order:-2;align-self:center}
+.step-head .num{border-radius:10px;background:#fff;border:3px solid var(--teal);color:var(--teal)}
+.time{position:relative;background:var(--peach);padding:4px 12px 4px 20px;clip-path:polygon(10px 0,100% 0,100% 100%,10px 100%,0 50%)}
+.tiles .qcard{position:relative;background:#fff;border:2px solid var(--line);border-radius:16px;padding:16px 16px 14px;box-shadow:0 3px 0 var(--line)}
+.tiles .qcard .temo{display:block;font-size:34px;margin-bottom:4px}
+.tiles .qcard.y{background:#fff;border-color:var(--line)}
+.tiles .qcard b{position:absolute;top:10px;right:12px;background:var(--peach);color:var(--ink);border-radius:8px;padding:0 8px;margin:0;font-size:14px}
+footer{background:#14543A;color:#fff}
+.mission{background:#fff;border:2px dashed var(--teal);border-radius:14px;padding:12px 16px;margin:12px 0}
+.mission .mh{font-weight:900;margin-bottom:4px;color:var(--teal)}
+.ptypes{list-style:none;margin:0 0 4px 30px;padding:0;font-size:14px;line-height:1.5}
+.ptypes .pen{font-weight:700;color:var(--ink)}
+.ptypes .pun{display:none;color:#5a6b85}
+.pline.open .ptypes .pun{display:inline}
+.pw{font-weight:800}
+.pdet{margin-top:0}
+@media(max-width:600px){.storebar .search{display:none}.storebar{justify-content:space-between}}
+.pcols{display:block;column-count:2;column-gap:28px}
+.pline{break-inside:avoid}
+.psh{break-after:avoid}
+@media(max-width:760px){.pcols{column-count:1}}
+
+.pq{display:block;margin-top:4px;color:var(--teal);font-weight:800;font-size:14px}
+.modes{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 8px}
+.addq,.writeq{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.addq input,.writeq input{flex:1;min-width:180px;font:700 15px 'Nunito',sans-serif;padding:8px 12px;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.fillin{display:inline-block;font:700 16px 'Nunito',sans-serif;padding:2px 8px;border:0;border-bottom:3px dotted var(--teal);background:transparent;color:var(--ink);max-width:100%}
+.writeq input{font-size:17px}
+.wqfb{margin-top:6px;font-weight:800}
+.mission.win{border-style:solid;background:#EAF7EE;animation:pop2 .6s cubic-bezier(.2,1.6,.4,1);text-align:center}
+.mission.win .sline{text-align:left;max-width:520px;margin:2px auto}
+.trophy{font-size:56px;animation:bob 1.2s ease-in-out infinite}
+.winh{font-family:'Fraunces',serif;font-weight:800;font-size:22px;color:var(--teal);margin-bottom:8px}
+@keyframes pop2{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-8px) rotate(6deg)}}
+.fallemo{position:fixed;top:-40px;z-index:999;pointer-events:none;animation:fall linear forwards}
+
+.plist .tl{font-size:13px;color:var(--ink)}
+.dots{letter-spacing:2px;color:var(--rose);font-size:12px}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="storebar wrap">
+    <span class="logo">🛒 Fresh Market</span>
+    <span class="search">🔍 <i>Search: the cheapest milk, the freshest cheese…</i></span>
+    <span class="cart">🛒 <b id="cartCount">0</b></span>
+  </div>
+  <div class="wrap">
+    <span class="tag">Vocabulary &amp; Speaking · A1+ → A2</span>
+    <h1>Shopping: The Best Choice</h1>
+    <p>Learn everyday shopping words and the superlatives: the cheapest, the freshest, the best. Read labels, ask the shop assistant, and fill your basket.</p>
+    <div class="meta">
+      <span class="chip">50 minutes</span>
+      <span class="chip">the -est / the most</span>
+      <span class="chip">shopping words</span>
+      <span class="chip">mini-shop</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <details class="audiobar" id="audiobar">
+    <summary>🔊 Audio settings — choose the best voices on this computer</summary>
+    <div class="in">
+      <div>
+        <label for="voiceA">Voice 1 (woman, Natali)</label>
+        <select id="voiceA"></select>
+        <div class="row"><button class="btn sm alt" id="testA" type="button">Test voice 1</button></div>
+      </div>
+      <div>
+        <label for="voiceB">Voice 2 (man, the other person)</label>
+        <select id="voiceB"></select>
+        <div class="row"><button class="btn sm alt" id="testB" type="button">Test voice 2</button></div>
+      </div>
+      <div class="full">
+        <label for="speed">Speed: <span id="speedVal">0.90</span></label>
+        <input type="range" id="speed" min="0.6" max="1.1" step="0.05" value="0.9">
+      </div>
+      <div class="full tip">
+        Default voices: <b>Google US English</b> (woman) and <b>Google UK English Male</b> (man), in Chrome. If they are not there, the lesson uses <b>Microsoft Mark</b> or the best voice it can find.
+      </div>
+    </div>
+  </details>
+</div>
+
+<nav class="line" aria-label="Lesson progress">
+  <div class="line-inner">
+    <div class="stops" id="stops"><div class="fill" id="fill"></div></div>
+    <button class="ua-btn" id="uaBtn" type="button">UA: off</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- 1 WARM-UP -->
+<section class="step" id="s1" data-label="Warm-up">
+  <div class="step-head"><div class="num">1</div><h2>Warm-up: At the Shop and Online</h2><span class="time">4 min</span></div>
+  <p class="goal">Talk to the teacher about shopping. Then check the comparatives from the last lesson.</p>
+  <div class="qgrid tiles">
+    <div class="qcard y"><span class="temo">🏪</span><b>1</b>Where do you usually buy food?<span class="ua">Де ти зазвичай купуєш їжу?</span></div>
+    <div class="qcard y"><span class="temo">💻</span><b>2</b>Do you buy things online? What do you buy?<span class="ua">Ти купуєш щось онлайн? Що саме?</span></div>
+    <div class="qcard y"><span class="temo">💶</span><b>3</b>What is the most expensive thing you buy every week?<span class="ua">Що найдорожче ти купуєш щотижня?</span></div>
+    <div class="qcard y"><span class="temo">🏷️</span><b>4</b>What is the cheapest shop near your home? Is it a good shop?<span class="ua">Який магазин біля дому найдешевший? Він хороший?</span></div>
+  </div>
+  <div class="task">Remember: comparatives<span class="ua">Пригадай: порівняльні форми</span></div>
+  <div id="rcQuiz"></div>
+</section>
+
+<!-- 2 WORDS -->
+<section class="step" id="s2" data-label="Words">
+  <div class="step-head"><div class="num">2</div><h2>My Shopping List: Words for This Lesson</h2><span class="time">8 min</span></div>
+  <p class="goal">Every word here is used later in the lesson. Under each product you see its types: you will meet them on the shelves. Click a line for the translation and an example. Click ▶ to listen.</p>
+  <div id="vocBox" class="paper"></div>
+  <div class="task">Choose the word<span class="ua">Обери слово</span></div>
+  <div id="vQuiz"></div>
+</section>
+
+<section class="step" id="s3" data-label="Read">
+  <div class="step-head"><div class="num">3</div><h2>Read: Messages About Shopping</h2><span class="time">6 min</span></div>
+  <p class="goal">Natali is at the shop. Her phone: a family and friends chat. Read the messages. What must she buy?</p>
+  <div class="chat"><div class="chathead">💬 Family &amp; friends</div>
+    <div class="msg"><div class="from">Mum</div><p>Natali, are you at the shop? 🛒 Please buy <b class="sup">the cheapest</b> milk. And get <b class="sup">the freshest</b> cottage cheese, I need it for cheesecake!</p></div>
+    <div class="msg"><div class="from">Anna</div><p>Can you buy a gift for Mark? Not <b class="sup">the most expensive</b> one, please. About 20 euros. 😊</p></div>
+    <div class="msg"><div class="from">Colleague</div><p>We need washing powder. The big box is <b class="sup">the best</b> offer. It is <b class="sup">the biggest</b> and <b class="sup">the cheapest</b> per kilo.</p></div>
+    <div class="msg"><div class="from">Mum</div><p>And bread! The bread from the bakery is <b class="sup">the best</b> in town. Buy two!</p></div>
+  </div>
+  <div class="task">What does Natali do?<span class="ua">Що робить Наталі?</span></div>
+  <div id="rdQuiz"></div>
+  <div class="bridge">👀 Look at the blue words: <b>the cheapest, the freshest, the most expensive, the best, the biggest</b>. This is our new grammar.<span class="ua always-ua">Подивись на сині слова: це новий ступінь порівняння. Далі дивимось, як він утворюється.</span></div>
+</section>
+
+<!-- 3 PATTERN -->
+<section class="step" id="s4" data-label="The rule">
+  <div class="step-head"><div class="num">4</div><h2>The Pattern: The Cheapest, The Best</h2><span class="time">5 min</span></div>
+  <p class="goal">Cheaper = 2 things. The cheapest = 3 or more things. Look at the six boxes.</p>
+  <div class="pat">
+    <div class="pc"><div class="pt">1 · Short word<span class="ua">Коротке слово</span></div><div class="pf">the + <em>est</em></div>
+      <div class="pe">cheap → the cheap<em>est</em></div><div class="pe">fresh → the fresh<em>est</em></div><div class="pe">sweet → the sweet<em>est</em></div></div>
+    <div class="pc"><div class="pt">2 · Word ends in -e<span class="ua">Слово на -e</span></div><div class="pf">the + <em>st</em></div>
+      <div class="pe">nice → the nice<em>st</em></div><div class="pe">large → the large<em>st</em></div><div class="pe">ripe → the ripe<em>st</em></div></div>
+    <div class="pc"><div class="pt">3 · big, hot, fat<span class="ua">Одна голосна + одна приголосна</span></div><div class="pf">double the letter + <em>est</em></div>
+      <div class="pe">big → the big<em>gest</em></div><div class="pe">hot → the hot<em>test</em></div><div class="pe">red → the red<em>dest</em></div></div>
+    <div class="pc"><div class="pt">4 · Word ends in -y<span class="ua">Слово на -y</span></div><div class="pf">y → <em>iest</em></div>
+      <div class="pe">healthy → the health<em>iest</em></div><div class="pe">easy → the eas<em>iest</em></div><div class="pe">tasty → the tast<em>iest</em></div></div>
+    <div class="pc long"><div class="pt">5 · Long word<span class="ua">Довге слово</span></div><div class="pf">the <em>most</em> + word</div>
+      <div class="pe">the <em>most</em> expensive</div><div class="pe">the <em>most</em> popular</div><div class="pe">the <em>most</em> delicious</div></div>
+    <div class="pc irr"><div class="pt">6 · Special words<span class="ua">Особливі слова: запам'ятай</span></div><div class="pf">no rule!</div>
+      <div class="pe">good → the <em>best</em></div><div class="pe">bad → the <em>worst</em></div></div>
+    <div class="pc than"><div class="pt">Compare: two things or many things?<span class="ua">Порівняй: два предмети чи багато?</span></div>
+      <div class="pe big">2 things: cheap<em>er</em> <em class="th">than</em> → This milk is cheaper <em class="th">than</em> that milk.</div>
+      <div class="pe big">3 or more: <em class="th">the</em> cheap<em>est</em> → This is <em class="th">the</em> cheapest milk <em class="th">in</em> the shop.</div>
+      <div class="pe">Always say <b>the</b>: the cheapest, the best, the most expensive. Then: <b>in the shop · of all · of the three</b>.</div></div>
+  </div>
+  <div class="task">What is the superlative?<span class="ua">Яка найвища форма?</span></div>
+  <div id="rQuiz"></div>
+</section>
+
+<!-- 4 PRACTICE -->
+<section class="step" id="s5" data-label="Practice">
+  <div class="step-head"><div class="num">5</div><h2>Practice: Choose the Right Form</h2><span class="time">5 min</span></div>
+  <p class="goal">Choose the correct sentence. Then compare: cheaper or the cheapest?</p>
+  <div class="task">A. Choose the correct sentence.<span class="ua">Обери правильне речення</span></div>
+  <div id="pQuiz"></div>
+  <div class="task">B. cheaper or the cheapest?<span class="ua">Порівняльна чи найвища форма?</span></div>
+  <div id="cQuiz"></div>
+  <div class="task">C. Put the words in order.<span class="ua">Склади речення</span></div>
+  <div id="pOrder1"></div>
+</section>
+
+<!-- 5 LABELS -->
+<section class="step" id="s6" data-label="Labels">
+  <div class="step-head"><div class="num">6</div><h2>Read the Labels</h2><span class="time">6 min</span></div>
+  <p class="goal">Look at the three products on each shelf. There are two questions on each shelf: price, weight, best before or stars. Click the right one. Then say the sentence out loud.</p>
+  <div id="lbBox"></div>
+  <div class="score" id="lbScore"></div>
+</section>
+
+<!-- 6 MINI-SHOP -->
+<section class="step" id="s7" data-label="Mini-shop">
+  <div class="step-head"><div class="num">7</div><h2>Speaking: The Mini-Shop</h2><span class="time">13 min</span></div>
+  <p class="goal">The teacher is the shop assistant. Natali has a shopping list with a task for each product. Click a line, follow the four steps. Choose the right product and add it to the basket.</p>
+
+  <div class="shopgrid">
+    <div>
+      <div class="task">My shopping list<span class="ua">Мій список покупок</span></div>
+      <div id="shopList"></div>
+    </div>
+    <div>
+      <div class="task">My basket 🧺<span class="ua">Мій кошик</span></div>
+      <div id="shopBasket" class="basket"></div>
+      <div class="controls"><button class="btn peach" id="shopPay" type="button">Check my basket</button></div>
+    </div>
+  </div>
+
+  <div id="shopShelf" class="shelf"></div>
+  <div id="shopRec"></div>
+
+  <div class="controls">
+    <div class="timer" id="timer">13:00</div>
+    <button class="btn sm peach" id="tStart" type="button">Start</button>
+    <button class="btn sm alt" id="tReset" type="button">Reset</button>
+  </div>
+
+</section>
+
+<!-- 7 WRAP-UP -->
+<section class="step" id="s8" data-label="Wrap-up">
+  <div class="step-head"><div class="num">8</div><h2>Wrap-up &amp; Homework</h2><span class="time">3 min</span></div>
+
+  <div class="task">Last check: fix the mistake<span class="ua">Остання перевірка: виправ помилку</span></div>
+  <div id="eQuiz"></div>
+
+  <div class="task">Self-check<span class="ua">Самоперевірка</span></div>
+  <div class="ticks">
+    <label><input type="checkbox"> I know the difference between cheaper and the cheapest.</label>
+    <label><input type="checkbox"> I can say: the biggest, the freshest, the best, the most expensive.</label>
+    <label><input type="checkbox"> I know 8 new shopping words (and an example for each).</label>
+    <label><input type="checkbox"> I can ask: Which one is the cheapest?</label>
+    <label><input type="checkbox"> I can say what I want: I take the … , please. It is the cheapest.</label>
+  </div>
+
+  <div class="task">Teacher feedback: 3 phrases to improve<span class="ua">Фідбек від викладачки: 3 фрази, які покращуємо</span></div>
+  <div class="card" style="line-height:2.2">
+    1. I said: <span class="blank" style="min-width:160px"></span> → Better: <span class="blank" style="min-width:160px"></span><br>
+    2. I said: <span class="blank" style="min-width:160px"></span> → Better: <span class="blank" style="min-width:160px"></span><br>
+    3. I said: <span class="blank" style="min-width:160px"></span> → Better: <span class="blank" style="min-width:160px"></span>
+  </div>
+
+  <div class="task">Homework 1: Three types<span class="ua">ДЗ 1: три типи одного продукту</span>
+    <small>Open an online supermarket or go to a real supermarket. Choose ONE product and find 3 types of it. Take a screenshot or a photo. Write 3 sentences and send them to your teacher with the picture.</small></div>
+  <div class="card" style="line-height:2.4">
+    Product: <input class="fillin" style="min-width:180px" type="text"><br>
+    1. The cheapest is <input class="fillin" style="min-width:200px" type="text"><br>
+    2. The most expensive is <input class="fillin" style="min-width:200px" type="text"><br>
+    3. I choose the <input class="fillin" style="min-width:150px" type="text"> because <input class="fillin" style="min-width:200px" type="text">
+  </div>
+
+  <div class="task">Homework 2: My Top 5<span class="ua">ДЗ 2: мій топ-5</span>
+    <small>Finish the sentences about your life (not about shopping). Then send them to your teacher. You can also record them as a voice message.</small></div>
+  <div class="card" style="line-height:2.4">
+    1. The best day of my week is <input class="fillin" style="min-width:220px" type="text"><br>
+    2. The most beautiful place I know is <input class="fillin" style="min-width:220px" type="text"><br>
+    3. The most delicious food is <input class="fillin" style="min-width:220px" type="text"><br>
+    4. The most difficult thing at work is <input class="fillin" style="min-width:220px" type="text"><br>
+    5. The best thing about my mum's town is <input class="fillin" style="min-width:220px" type="text">
+  </div>
+  <div class="recbox">
+    <div class="row">
+      <button class="btn sm" id="recStart" type="button">● Record</button>
+      <button class="btn sm alt" id="recStop" type="button" disabled>■ Stop</button>
+      <a class="btn sm alt" id="recDl" style="display:none" download="my-top-5.webm">Download</a>
+    </div>
+    <audio id="recPlay" controls style="display:none"></audio>
+    <div class="recmsg" id="recMsg">Optional: read your 5 sentences aloud. Send the recording to your teacher. If recording does not work in your browser, record a voice message on your phone.</div>
+  </div>
+
+
+  <div class="finish">
+    <div class="stamp" id="stamp"><div>SHOP<br>COMPLETE<small>WELL DONE, NATALI</small></div></div>
+    <button class="btn peach" id="finishBtn" type="button">Finish lesson</button>
+  </div>
+</section>
+
+</main>
+<footer>Shopping: The Best Choice · A1+ → A2 · 1-to-1 lesson</footer>
+
+<script>
+/* ---------- HELPERS ---------- */
+function $(id){return document.getElementById(id)}
+function el(tag, cls, html){var e=document.createElement(tag); if(cls)e.className=cls; if(html!==undefined)e.innerHTML=html; return e}
+function shuffle(a){ for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t;} return a; }
+$("uaBtn").onclick=function(){ var on=document.body.classList.toggle("ua-on"); this.textContent = on ? "UA: on" : "UA: off"; };
+
+/* ---------- SPEECH ---------- */
+var VOICES=[], voiceA=null, voiceB=null, stopFlag=false, speedBase=0.9;
+var FEM=/female|samantha|karen|moira|zira|susan|serena|tessa|fiona|victoria|hazel|libby|maisie|sonia|jenny|aria|ava|emma|nova|joanna|kendra|salli|ivy/i;
+var MAL=/\bmale\b|daniel|alex|david|george|mark|oliver|ryan|thomas|guy|james|fred|davis|brian|eric|roger|arthur/i;
+var PREF_A=[/^Google US English$/i,/Google US English/i,/Google UK English Female/i];
+var PREF_B=[/^Google UK English Male$/i,/Google UK English Male/i,/Microsoft Mark/i,/\bMark\b/i];
+function vscore(v,wantFem){
+  var s=0, n=v.name, pref=wantFem?PREF_A:PREF_B;
+  for(var i=0;i<pref.length;i++){ if(pref[i].test(n)){ s+=100-i*10; break; } }
+  if(/natural|online/i.test(n)) s+=20;
+  if(/enhanced|premium/i.test(n)) s+=12;
+  if(/^en-GB/i.test(v.lang)) s+=3; else if(/^en-US/i.test(v.lang)) s+=2;
+  var isF=FEM.test(n) && !/\bmale\b/i.test(n.replace(/female/i,""));
+  var isM=MAL.test(n) && !isF;
+  if(wantFem && isF) s+=10; if(!wantFem && isM) s+=10;
+  if(wantFem && isM) s-=10; if(!wantFem && isF) s-=10;
+  return s;
+}
+function fillSelect(sel, wantFem, current){
+  sel.innerHTML="";
+  var sorted=VOICES.slice().sort(function(a,b){return vscore(b,wantFem)-vscore(a,wantFem)});
+  sorted.forEach(function(v){ var o=document.createElement("option"); o.value=v.voiceURI; o.textContent=v.name+" ("+v.lang+")"; sel.appendChild(o); });
+  if(current && sorted.some(function(v){return v.voiceURI===current})) sel.value=current;
+  else if(sorted[0]) sel.value=sorted[0].voiceURI;
+}
+function byURI(u){ return VOICES.find(function(v){return v.voiceURI===u}) || null; }
+function pickVoices(){
+  var all=(window.speechSynthesis && speechSynthesis.getVoices())||[];
+  VOICES=all.filter(function(v){return /^en/i.test(v.lang)});
+  var curA=$("voiceA").value, curB=$("voiceB").value;
+  fillSelect($("voiceA"),true,curA); fillSelect($("voiceB"),false,curB);
+  if(VOICES.length>1 && $("voiceA").value===$("voiceB").value){
+    var other=Array.prototype.find.call($("voiceB").options,function(o){return o.value!==$("voiceA").value});
+    if(other) $("voiceB").value=other.value;
+  }
+  voiceA=byURI($("voiceA").value); voiceB=byURI($("voiceB").value);
+}
+if(window.speechSynthesis){ pickVoices(); speechSynthesis.onvoiceschanged=pickVoices; }
+$("voiceA").onchange=function(){ voiceA=byURI(this.value); };
+$("voiceB").onchange=function(){ voiceB=byURI(this.value); };
+$("speed").oninput=function(){ speedBase=parseFloat(this.value); $("speedVal").textContent=speedBase.toFixed(2); };
+$("testA").onclick=function(){ stopSpeech(); stopFlag=false; speakOne("Hello, this is Natali.","A",false); };
+$("testB").onclick=function(){ stopSpeech(); stopFlag=false; speakOne("Hello, this is Mark.","B",false); };
+
+function speakOne(text, key, slow, done){
+  if(!window.speechSynthesis){ if(done)done(); return; }
+  var u=new SpeechSynthesisUtterance(text);
+  var v = key==="A" ? voiceA : voiceB;
+  if(v){u.voice=v; u.lang=v.lang;} else {u.lang="en-GB";}
+  u.rate = slow ? speedBase*0.75 : speedBase;
+  u.pitch = (!v || voiceA===voiceB) ? (key==="A"?1.2:0.8) : 1;
+  u.onend=function(){ if(done)done(); };
+  u.onerror=function(){ if(done)done(); };
+  speechSynthesis.speak(u);
+}
+function stopSpeech(){
+  stopFlag=true;
+  if(window.speechSynthesis) speechSynthesis.cancel();
+  document.querySelectorAll(".play.on").forEach(function(b){b.classList.remove("on"); b.textContent="▶";});
+}
+function playBtn(btn, text, key){
+  btn.onclick=function(e){
+    if(e) e.stopPropagation();
+    var wasOn=btn.classList.contains("on");
+    stopSpeech(); if(wasOn) return;
+    stopFlag=false; btn.classList.add("on"); btn.textContent="■";
+    var t = typeof text==="function" ? text() : text;
+    speakOne(t,key,false,function(){ btn.classList.remove("on"); btn.textContent="▶"; });
+  };
+}
+
+/* ---------- QUIZ ---------- */
+function renderQuiz(id, items){
+  var box=$(id), count=0, ok=0, sc=el("div","score","");
+  items.forEach(function(it){
+    var blk=el("div","qblock"); var q=el("div","q"); q.appendChild(document.createTextNode(it.q)); blk.appendChild(q);
+    var opts=el("div","opts"), touched=false, done=false;
+    var order=it.o.map(function(_,i){return i;}); if(!(it.o[0]==="True"&&it.o[1]==="False")) shuffle(order);
+    order.forEach(function(idx){
+      var txt=it.o[idx]; var btn=el("button","opt",txt); btn.type="button";
+      btn.onclick=function(){
+        if(done) return;
+        if(idx===it.a){
+          done=true; btn.classList.add("right");
+          opts.querySelectorAll(".opt").forEach(function(x){x.classList.add("locked")});
+          count++; if(!touched) ok++;
+          if(count===items.length) sc.textContent="First try: "+ok+" / "+items.length+(ok===items.length?"  Perfect!":"  Good work!");
+        } else { touched=true; btn.classList.add("wrong"); }
+      };
+      opts.appendChild(btn);
+    });
+    blk.appendChild(opts); box.appendChild(blk);
+  });
+  box.appendChild(sc);
+}
+function renderMulti(id, list){
+  var box=$(id), rows=[];
+  list.forEach(function(it){
+    var l=el("label","check"); var c=el("input"); c.type="checkbox";
+    l.appendChild(c); l.appendChild(document.createTextNode(it[0])); box.appendChild(l); rows.push({l:l,c:c,a:it[1]});
+  });
+  var b=el("button","btn sm","Check"); b.type="button"; var f=el("div","fb");
+  b.onclick=function(){
+    var ok=0;
+    rows.forEach(function(r){ r.l.classList.remove("right","wrong"); if(r.c.checked===r.a){ r.l.classList.add("right"); ok++; } else r.l.classList.add("wrong"); });
+    f.className="fb "+(ok===rows.length?"ok":"no");
+    f.textContent= ok===rows.length ? "All correct!" : ok+" / "+rows.length+". Try again and fix the red ones.";
+  };
+  box.appendChild(b); box.appendChild(f);
+}
+function renderOrder(id, correct){
+  var box=$(id), picked=[];
+  var line=el("div","answerline"); var pool=el("div","order"); var fb=el("div","fb");
+  var chips=shuffle(correct.map(function(t,i){return {t:t,i:i};}));
+  function redraw(){
+    line.innerHTML=""; pool.innerHTML="";
+    picked.forEach(function(c){ line.appendChild(el("span","ochip",c.t)); });
+    if(!picked.length) line.appendChild(el("span","","Click in order…"));
+    chips.forEach(function(c){
+      var b=el("button","ochip"+(picked.indexOf(c)>-1?" used":""),c.t); b.type="button";
+      b.onclick=function(){ if(picked.indexOf(c)>-1) return; picked.push(c); fb.textContent=""; redraw(); };
+      pool.appendChild(b);
+    });
+  }
+  var chk=el("button","btn sm","Check"); chk.type="button";
+  var rst=el("button","btn sm alt","Reset"); rst.type="button"; rst.style.marginLeft="8px";
+  chk.onclick=function(){
+    if(picked.length<correct.length){ fb.className="fb no"; fb.textContent="Use all the words."; return; }
+    var ok=picked.every(function(c,i){return c.t===correct[i]});
+    fb.className="fb "+(ok?"ok":"no"); fb.textContent= ok ? "Correct!" : "Not yet. Try again.";
+  };
+  rst.onclick=function(){ picked=[]; fb.textContent=""; redraw(); };
+  box.appendChild(line); box.appendChild(pool); box.appendChild(chk); box.appendChild(rst); box.appendChild(fb);
+  redraw();
+}
+/* ---------- DATA ---------- */
+var RCQ=[
+ {q:"A bus is ___ than a taxi.", o:["cheaper","more cheap","cheapper"], a:0},
+ {q:"A flat in Amsterdam is ___ than a flat in a small town.", o:["more expensive","expensiver","more expensiver"], a:0},
+ {q:"A suitcase is ___ than a bag.", o:["heavier","more heavy","heavyer"], a:0},
+ {q:"This bread is ___ than that bread. (good)", o:["better","gooder","more good"], a:0}
+];
+var P={
+ "milk":{e:"🥛",ps:[{n:"Whole Milk",p:1.29,s:"1 litre",sv:1,bb:12,r:4.1},{n:"Organic Milk",p:1.89,s:"1 litre",sv:1,bb:18,r:4.5},{n:"Skimmed Milk",p:0.95,s:"1 litre",sv:1,bb:9,r:3.6}]},
+ "bread":{e:"🍞",ps:[{n:"White Bread",p:1.10,s:"800 g",sv:800,bb:8,r:3.8},{n:"Seed Bread",p:2.49,s:"600 g",sv:600,bb:10,r:4.7},{n:"Brown Bread",p:1.65,s:"1000 g",sv:1000,bb:9,r:4.0}]},
+ "chicken":{e:"🍗",ps:[{n:"Chicken Breast",p:6.50,s:"500 g",sv:500,bb:7,r:4.2},{n:"Chicken Legs",p:3.80,s:"1000 g",sv:1000,bb:6,r:3.9},{n:"Organic Chicken",p:9.90,s:"600 g",sv:600,bb:9,r:4.6}]},
+ "sour cream":{e:"🥣",ps:[{n:"Sour Cream 10%",p:0.99,s:"200 g",sv:200,bb:14,r:4.2},{n:"Low-fat Sour Cream",p:1.09,s:"200 g",sv:200,bb:10,r:3.7},{n:"Sour Cream 20%",p:2.29,s:"400 g",sv:400,bb:20,r:4.6}]},
+ "washing powder":{e:"🧺",ps:[{n:"Colour Powder",p:7.99,s:"2 kg",sv:2,bb:0,r:4.3},{n:"Sensitive Powder",p:9.49,s:"1.5 kg",sv:1.5,bb:0,r:4.6},{n:"White Powder",p:12.99,s:"4 kg",sv:4,bb:0,r:4.0}]},
+ "cottage cheese":{e:"🧀",ps:[{n:"Natural Cottage Cheese",p:1.75,s:"400 g",sv:400,bb:11,r:4.0},{n:"Herb Cottage Cheese",p:2.10,s:"500 g",sv:500,bb:16,r:4.4},{n:"Low-fat Cottage Cheese",p:1.49,s:"250 g",sv:250,bb:8,r:3.7}]},
+ "apples":{e:"🍎",ps:[{n:"Red Apples",p:2.49,s:"1 kg",sv:1,bb:0,r:4.0},{n:"Green Apples",p:1.99,s:"750 g",sv:0.75,bb:0,r:3.8},{n:"Sweet Apples",p:3.49,s:"2 kg",sv:2,bb:0,r:4.2}]},
+ "flour":{e:"🌾",ps:[{n:"White Flour",p:1.29,s:"1 kg",sv:1,bb:0,r:4.0},{n:"Wholemeal Flour",p:1.19,s:"500 g",sv:0.5,bb:0,r:4.5},{n:"Rye Flour",p:2.99,s:"2 kg",sv:2,bb:0,r:4.1}]},
+ "vegetable oil":{e:"🫒",ps:[{n:"Sunflower Oil",p:2.39,s:"1 litre",sv:1,bb:0,r:4.1},{n:"Olive Oil",p:5.49,s:"500 ml",sv:0.5,bb:0,r:4.7},{n:"Rapeseed Oil",p:2.99,s:"2 litres",sv:2,bb:0,r:3.5}]},
+ "minced meat":{e:"🥩",ps:[{n:"Beef Mince",p:5.20,s:"500 g",sv:500,bb:6,r:4.3},{n:"Pork Mince",p:3.60,s:"500 g",sv:500,bb:8,r:3.9},{n:"Mixed Mince",p:6.40,s:"1000 g",sv:1000,bb:7,r:4.1}]},
+ "bin bags":{e:"🗑️",ps:[{n:"Small Bin Bags",p:1.49,s:"20 litres",sv:20,bb:0,r:3.9},{n:"Medium Bin Bags",p:2.19,s:"35 litres",sv:35,bb:0,r:4.2},{n:"Large Bin Bags",p:3.29,s:"60 litres",sv:60,bb:0,r:4.0}]}
+};
+var VQQ={"milk":"What milk do you usually buy?","bread":"What bread do you eat at home?","chicken":"How often do you cook chicken?","cottage cheese":"What do you make with cottage cheese?","sour cream":"Do you put sour cream in your soup?","flour":"What do you make with flour?","vegetable oil":"What oil do you use for cooking?","minced meat":"What do you cook with minced meat?","apples":"Which apples do you like: red, green or sweet?","washing powder":"What washing powder do you use?","bin bags":"How often do you buy bin bags?",
+ "a type":"How many types of cheese do you buy?","a shelf":"What is on the top shelf in your fridge?","a basket":"Do you take a basket when you buy only a few things?","a shop assistant":"Do you ask the shop assistant for help?","sweet":"Do you like sweet food?","salty":"What is the saltiest food you eat?","juicy":"What is the juiciest fruit?","healthy":"What is the healthiest food for you?","tasty":"What is the tastiest thing in your fridge?","creamy":"Do you like creamy soup?","thick":"Do you like thick or thin soup?","soft":"Do you like soft bread?","dark":"Do you like dark chocolate?","fresh":"What food must be fresh for you?","best before":"Do you look at the best before date?"};
+function isAre(n){ return /s$/i.test(n)?"are":"is"; }
+/* vocabulary: every product line shows its TYPES with translations; the same names are on the shelves */
+var TYP={
+ "milk":["цільне (жирне)","органічне","знежирене"],
+ "bread":["білий хліб","хліб із насінням","чорний (темний) хліб"],
+ "chicken":["куряча грудка","курячі ніжки","органічна курка"],
+ "sour cream":["сметана 10%","знежирена сметана","сметана 20%"],
+ "washing powder":["для кольорового","для чутливої шкіри","для білого"],
+ "cottage cheese":["звичайний сир","сир із зеленню","знежирений сир"],
+ "apples":["червоні яблука","зелені яблука","солодкі яблука"],
+ "flour":["біле борошно","цільнозернове борошно","житнє борошно"],
+ "vegetable oil":["соняшникова олія","оливкова олія","ріпакова олія"],
+ "minced meat":["яловичий фарш","свинячий фарш","фарш-мікс"],
+ "bin bags":["маленькі пакети","середні пакети","великі пакети"]
+};
+var VOC=[
+ {t:"🥘 Food", w:[
+  {k:"milk",ua:"молоко",ex:"We need milk for breakfast."},
+  {k:"bread",ua:"хліб",ex:"I buy fresh bread every day."},
+  {k:"chicken",ua:"курка",ex:"We have chicken for dinner."},
+  {k:"cottage cheese",ua:"сир (кисломолочний)",ex:"I always buy fresh cottage cheese for cheesecake."},
+  {k:"sour cream",ua:"сметана",ex:"We put sour cream in the soup."},
+  {k:"flour",ua:"борошно",ex:"I need flour for pancakes."},
+  {k:"vegetable oil",ua:"олія",ex:"Do we have vegetable oil at home?"},
+  {k:"minced meat",ua:"фарш",ex:"I need minced meat for dinner."},
+  {k:"apples",ua:"яблука",ex:"I eat an apple every day."}]},
+ {t:"🧴 For the home", w:[
+  {k:"washing powder",ua:"пральний порошок",ex:"We need washing powder."},
+  {k:"bin bags",ua:"пакети для сміття",ex:"Please buy bin bags."}]},
+ {t:"🏪 In the shop", w:[
+  {w:"a type",ua:"вид, сорт",ex:"We have three types of milk."},
+  {w:"a shelf",ua:"полиця",ex:"The milk is on the top shelf."},
+  {w:"a basket",ua:"кошик",ex:"Put the milk in the basket."},
+  {w:"a shop assistant",ua:"продавець-консультант",ex:"Ask the shop assistant."}]},
+ {t:"😋 Taste and look", w:[
+  {w:"sweet",ua:"солодкий",ex:"These apples are very sweet."},
+  {w:"salty",ua:"солоний",ex:"This cheese is too salty."},
+  {w:"juicy",ua:"соковитий",ex:"I like juicy apples."},
+  {w:"healthy",ua:"корисний",ex:"Brown bread is healthy."},
+  {w:"tasty",ua:"смачний",ex:"The soup is very tasty."},
+  {w:"creamy",ua:"вершковий",ex:"I like creamy milk in my coffee."},
+  {w:"thick",ua:"густий",ex:"I like thick sour cream."},
+  {w:"soft",ua:"м'який",ex:"The bread is soft."},
+  {w:"dark",ua:"темний",ex:"Dark bread is healthier."}]},
+ {t:"🔍 On the label", w:[
+  {w:"fresh",ua:"свіжий",ex:"The bread is fresh today."},
+  {w:"best before",ua:"краще вжити до (дата)",ex:"Look at the best before date."}]}
+];
+var VQ=[
+ {q:"You put your shopping in this.", o:["a basket","a shelf","a shop assistant"], a:0},
+ {q:"Products stand on this in a shop.", o:["a shelf","a basket","a shop assistant"], a:0},
+ {q:"This person helps you in the shop.", o:["a shop assistant","a basket","a shelf"], a:0},
+ {q:"This milk has very little fat.", o:["skimmed milk","whole milk","organic milk"], a:0},
+ {q:"You make pancakes with ___.", o:["flour","minced meat","bin bags"], a:0},
+ {q:"You use it to wash clothes.", o:["washing powder","flour","vegetable oil"], a:0},
+ {q:"This food is good for your health.", o:["healthy","salty","sweet"], a:0},
+ {q:"You need ___ for a cheesecake.", o:["cottage cheese","minced meat","bin bags"], a:0}
+];
+var RDQ=[
+ {q:"Which milk must Natali buy?", o:["the cheapest","the freshest","the most expensive"], a:0},
+ {q:"What is the cottage cheese for?", o:["cheesecake","soup","pancakes"], a:0},
+ {q:"How much is the gift for Mark?", o:["about 20 euros","the most expensive","the cheapest"], a:0},
+ {q:"Which washing powder is the best offer?", o:["the big box","the small box","the organic one"], a:0},
+ {q:"How many breads must Natali buy?", o:["two","one","three"], a:0}
+];
+var RQ=[
+ {q:"cheap →", o:["the cheapest","the most cheap","the cheapiest"], a:0},
+ {q:"nice →", o:["the nicest","the nicer","the most nice"], a:0},
+ {q:"big →", o:["the biggest","the bigest","the most big"], a:0},
+ {q:"healthy →", o:["the healthiest","the healthyest","the most healthy"], a:0},
+ {q:"expensive →", o:["the most expensive","the expensivest","the expensiviest"], a:0},
+ {q:"good →", o:["the best","the goodest","the most good"], a:0},
+ {q:"bad →", o:["the worst","the baddest","the most bad"], a:0},
+ {q:"fresh →", o:["the freshest","the most fresh","the fresher"], a:0},
+ {q:"popular →", o:["the most popular","the popularest","the popularer"], a:0}
+];
+var PQ=[
+ {q:"Choose: ", o:["This is the cheapest milk in the shop.","This is the more cheap milk in the shop.","This is the cheapest milk of the shop."], a:0},
+ {q:"Choose: ", o:["Which cottage cheese is the freshest?","Which cottage cheese is the most fresh?","Which cottage cheese is freshest than?"], a:0},
+ {q:"Choose: ", o:["This is the best bread in the shop.","This is the goodest bread in the shop.","This is the most good bread in the shop."], a:0},
+ {q:"Choose: ", o:["The chicken is the most expensive thing on my list.","The chicken is the expensivest thing on my list.","The chicken is most expensive thing on my list."], a:0},
+ {q:"Choose: ", o:["It is the biggest bag of washing powder.","It is the bigest bag of washing powder.","It is the most big bag of washing powder."], a:0},
+];
+var CQ=[
+ {q:"This milk is ___ than that milk. (2 things)", o:["cheaper","the cheapest","more cheap"], a:0},
+ {q:"This is ___ milk in the shop. (many things)", o:["the cheapest","cheaper","more cheap"], a:0},
+ {q:"The chicken is ___ than the fish. (2 things)", o:["more expensive","the most expensive","expensiver"], a:0},
+ {q:"Which cottage cheese is ___? (3 types)", o:["the freshest","fresher","more fresh"], a:0},
+ {q:"My bag is ___ than your bag. (2 things)", o:["heavier","the heaviest","more heavy"], a:0}
+];
+var EQ=[
+ {q:"Mistake: “This is the more cheap milk in the shop.” Fix it:", o:["This is the cheapest milk in the shop.","This is the most cheap milk in the shop.","This is the cheaper milk in the shop."], a:0},
+ {q:"Mistake: “This is the goodest bread in the shop.” Fix it:", o:["This is the best bread in the shop.","This is the most good bread in the shop.","This is the better bread in the shop."], a:0},
+ {q:"Mistake: “Which cottage cheese is the most fresh?” Fix it:", o:["Which cottage cheese is the freshest?","Which cottage cheese is the most freshest?","Which cottage cheese is the fresher?"], a:0},
+ {q:"Mistake: “The chicken is the expensivest thing on my list.” Fix it:", o:["The chicken is the most expensive thing on my list.","The chicken is the most expensivest thing on my list.","The chicken is the expensive thing on my list."], a:0},
+ {q:"Mistake: “This washing powder is the bigger than that one.” Fix it:", o:["This washing powder is bigger than that one.","This washing powder is the bigger that that one.","This washing powder is biggest than that one."], a:0}
+];
+var PO1=["This","is","the","cheapest","milk","in","the","shop."];
+var PO2=["Which","cottage","cheese","is","the","freshest?"];
+
+var LBS=[["milk",["cheapest","freshest"]],["bread",["cheapest","heaviest"]],["chicken",["most expensive","heaviest"]],["sour cream",["freshest","cheapest"]],["washing powder",["heaviest","best"]]];
+var LBG=LBS.map(function(x){ return {title:x[0].charAt(0).toUpperCase()+x[0].slice(1), e:P[x[0]].e, items:P[x[0]].ps, qs:x[1]}; });
+var CRIT={
+ "cheapest":{f:"p",dir:-1,say:"cheapest"},"heaviest":{f:"sv",dir:1,say:"heaviest"},"most expensive":{f:"p",dir:1,say:"most expensive"},
+ "freshest":{f:"bb",dir:1,say:"freshest"},"biggest":{f:"sv",dir:1,say:"biggest"},"best":{f:"r",dir:1,say:"best"},
+ "sweetest":{f:"sweet",dir:1,say:"sweetest"},"saltiest":{f:"salty",dir:1,say:"saltiest"},"juiciest":{f:"juicy",dir:1,say:"juiciest"},"healthiest":{f:"healthy",dir:1,say:"healthiest"},"tastiest":{f:"tasty",dir:1,say:"tastiest"},
+ "creamiest":{f:"creamy",dir:1,say:"creamiest"},"thickest":{f:"thick",dir:1,say:"thickest"},"softest":{f:"soft",dir:1,say:"softest"},"darkest":{f:"dark",dir:1,say:"darkest"},"reddest":{f:"red",dir:1,say:"reddest"},"greenest":{f:"green",dir:1,say:"greenest"}
+};
+var ATTRLAB={sweet:"🍬 sweet",salty:"🧂 salty",juicy:"💧 juicy",healthy:"💚 healthy",tasty:"😋 tasty",creamy:"🥛 creamy",thick:"🥣 thick",soft:"☁️ soft",dark:"🌑 dark",red:"🔴 red",green:"🟢 green"};
+var ATTR={
+ "apples":[{sweet:3,juicy:4,red:5,green:0},{sweet:1,juicy:3,red:0,green:5},{sweet:5,juicy:3,red:2,green:1}],
+ "cottage cheese":[{salty:1,healthy:4},{salty:3,healthy:3},{salty:2,healthy:5}],
+ "bread":[{soft:5,dark:1,healthy:2},{soft:2,dark:4,healthy:5},{soft:3,dark:5,healthy:4}],
+ "sour cream":[{thick:3,healthy:3},{thick:2,healthy:5},{thick:5,healthy:1}],
+ "minced meat":[{healthy:4,tasty:4},{healthy:2,tasty:3},{healthy:3,tasty:5}],
+ "vegetable oil":[{healthy:3,tasty:3},{healthy:5,tasty:5},{healthy:4,tasty:2}],
+ "milk":[{creamy:5,healthy:3},{creamy:4,healthy:4},{creamy:1,healthy:5}],
+ "chicken":[{juicy:2,healthy:5},{juicy:5,healthy:2},{juicy:4,healthy:4}]
+};
+Object.keys(ATTR).forEach(function(k){ ATTR[k].forEach(function(o,i){ var x=P[k].ps[i]; Object.keys(o).forEach(function(f){ x[f]=o[f]; }); }); });
+function dots(v){ return new Array(v+1).join("●")+new Array(6-v).join("○"); }
+function winner(items,crit){
+  var c=CRIT[crit], bi=0;
+  items.forEach(function(x,i){ if((x[c.f]-items[bi][c.f])*c.dir>0) bi=i; });
+  return bi;
+}
+function money(p){ return "€"+p.toFixed(2); }
+function priceSay(p){ var e=Math.floor(p+1e-9), c=Math.round((p-e)*100); return e+" euro"+(c?" "+c:""); }
+function starsHTML(r){ return "⭐ "+r.toFixed(1); }
+function cardHTML(x,e,taste){
+  var tl="";
+  if(taste) Object.keys(ATTRLAB).forEach(function(f){ if(x[f]!==undefined) tl+='<li class="tl">'+ATTRLAB[f]+' <span class="dots">'+dots(x[f])+'</span></li>'; });
+  return '<div class="pemo">'+e+'</div><h4>'+x.n+'</h4><div class="chprice">'+money(x.p)+'</div><ul class="plist">'+
+   '<li>📏 <b>'+x.s+'</b></li>'+(x.bb?'<li>📅 best before <b>'+x.bb+' Dec</b></li>':'<li>📅 no date</li>')+'<li>'+starsHTML(x.r)+'</li>'+tl+'</ul>';
+}
+function canAsk(it,crit){ var f=CRIT[crit].f; return f==="bb"?!!it.ps[0].bb:it.ps[0][f]!==undefined; }
+
+/* ---------- step 2: vocabulary (shopping list) ---------- */
+(function(){
+  var box=$("vocBox");
+  box.appendChild(el("div","ptitle","🛒 SHOPPING LIST"));
+  var cols=el("div","pcols"); box.appendChild(cols);
+  VOC.forEach(function(g){
+    var sec=el("div","psec"); sec.appendChild(el("div","psh",g.t));
+    g.w.forEach(function(w){
+      var word=w.k||w.w, types=w.k?P[w.k].ps.map(function(x){return x.n;}):null;
+      var d=el("div","pline");
+      var top=el("div","ptop");
+      var chk=el("span","pchk","☐");
+      var b=el("button","ptxt","<span class='pw'>"+word+"</span>"); b.type="button";
+      var p=el("button","play","▶"); p.type="button";
+      playBtn(p,word+". "+w.ex+(types?" "+types.join(". ")+".":""),"A");
+      top.appendChild(chk); top.appendChild(b); top.appendChild(p);
+      d.appendChild(top);
+      if(types){
+        var tl=el("ul","ptypes","");
+        types.forEach(function(n,k){ tl.appendChild(el("li","","<span class='pen'>"+n+"</span><span class='pun'> — "+TYP[w.k][k]+"</span>")); });
+        d.appendChild(tl);
+      }
+      d.appendChild(el("div","pdet",'<span class="pua">'+w.ua+'</span><i>'+w.ex+'</i><span class="pq">💬 '+VQQ[word]+'</span>'));
+      function tog(){ var on=d.classList.toggle("open"); chk.textContent=on?"☑":"☐"; }
+      b.onclick=tog; chk.onclick=tog;
+      sec.appendChild(d);
+    });
+    cols.appendChild(sec);
+  });
+})();
+
+/* ---------- step 5: read the labels ---------- */
+var lb={score:0,total:0,first:true};
+var LBTOT=LBG.reduce(function(n,g){return n+g.qs.length;},0);
+(function(){
+  var box=$("lbBox");
+  LBG.forEach(function(g,gi){
+    var sec=el("div","lbg"); sec.id="lbg"+gi;
+    sec.appendChild(el("h3","vgt",g.e+" "+g.title));
+    var row=el("div","lbrow"); sec.appendChild(row);
+    var qline=el("div","lbq",""); sec.appendChild(qline);
+    var fb=el("div","fb",""); sec.appendChild(fb);
+    var st={qi:0,first:true,done:false};
+    function showQ(){
+      if(st.qi>=g.qs.length){ qline.innerHTML="✅ Shelf finished!"; st.done=true; return; }
+      qline.innerHTML='<span class="lbqn">'+(st.qi+1)+'/'+g.qs.length+'</span> Which one is the <b>'+g.qs[st.qi]+'</b>? Click the product.';
+      st.first=true; fb.textContent="";
+    }
+    g.items.forEach(function(x,i){
+      var c=el("button","pcard",cardHTML(x,g.e)); c.type="button"; c.id="lb"+gi+"_"+i;
+      c.onclick=function(){
+        if(st.done) return;
+        var crit=g.qs[st.qi], w=winner(g.items,crit);
+        if(i===w){
+          c.classList.add("right"); lb.total++; if(st.first) lb.score++;
+          var sentence="The "+x.n+" "+isAre(x.n)+" the "+CRIT[crit].say+".";
+          fb.innerHTML='<span class="ok">Correct!</span> Say: <i>'+sentence+'</i>';
+          st.qi++;
+          setTimeout(function(){ row.querySelectorAll(".pcard").forEach(function(k){ k.classList.remove("right","wrong"); }); showQ(); if(!st.done) fb.innerHTML='<span class="ok">Correct!</span> Say: <i>'+sentence+'</i>'; },900);
+          $("lbScore").textContent="First try: "+lb.score+" / "+LBTOT;
+        } else {
+          c.classList.add("wrong"); st.first=false;
+          var hint={cheapest:"Look at the price.","most expensive":"Look at the price.",freshest:"Look at 'best before'. Later date = fresher.",biggest:"Look at the size.",heaviest:"Look at the weight.",best:"Look at the rating (stars)."}[crit];
+          fb.innerHTML='<span class="no">Not this one.</span> '+hint;
+        }
+      };
+      row.appendChild(c);
+    });
+    box.appendChild(sec); showQ();
+  });
+  $("lbScore").textContent="First try: 0 / "+LBTOT;
+})();
+
+/* ---------- step 6: mini-shop ---------- */
+var SHOPLIST=[["cottage cheese","healthiest"],["apples","sweetest"],["flour","cheapest"],["vegetable oil","tastiest"],["minced meat","cheapest"],["bin bags","biggest"]];
+var CRITS={"cottage cheese":["cheapest","freshest","best"],"apples":["cheapest","biggest","best"],"flour":["cheapest","biggest","best"],"vegetable oil":["cheapest","biggest","best"],"minced meat":["cheapest","freshest","most expensive"],"bin bags":["cheapest","biggest","best"]};
+var SHOP=SHOPLIST.map(function(x){ return {item:x[0],e:P[x[0]].e,ps:P[x[0]].ps,crit:CRITS[x[0]],main:x[1]}; });
+var shop={cur:-1,basket:{}};
+function renderList(){
+  var box=$("shopList"); box.innerHTML="";
+  SHOP.forEach(function(it,i){
+    var b=el("button","slrow"+(shop.cur===i?" cur":"")+(shop.basket[i]?" done":""),
+      '<span class="slchk">'+(shop.basket[i]?"✅":"⬜")+'</span><span>'+it.e+' '+it.item+'</span><em>the '+it.main+'</em>');
+    b.type="button"; b.id="sl"+i; b.onclick=function(){ openShelf(i); }; box.appendChild(b);
+  });
+}
+function renderBasket(){
+  var box=$("shopBasket"), tot=0, keys=Object.keys(shop.basket);
+  var cc=$("cartCount"); if(cc) cc.textContent=keys.length;
+  if(!keys.length){ box.innerHTML='<div class="empty">Your basket is empty.</div>'; return; }
+  box.innerHTML=keys.map(function(k){ var p=shop.basket[k]; tot+=p.p; return '<div class="brow"><span>'+SHOP[k].e+' '+p.n+'</span><b>'+money(p.p)+'</b></div>'; }).join("")+
+    '<div class="brow total"><span>Total</span><b id="basketTotal">'+money(tot)+'</b></div>';
+}
+function parseCrit(text){
+  var t=text.toLowerCase(), found=null;
+  Object.keys(CRIT).forEach(function(c){ if(t.indexOf(c)>-1) found=c; });
+  return found;
+}
+function openShelf(i){
+  stopSpeech(); shop.cur=i; shop.crit=null; shop.opened=(shop.opened||0)+1; var it=SHOP[i];
+  renderList();
+  var sh=$("shopShelf"); sh.innerHTML="";
+  var panel=el("div","shpanel"); sh.appendChild(panel);
+  var r0=el("div","shrow"); r0.innerHTML='<span class="shn">1</span><div class="shc"><div class="shl">Your task (from the list)</div>Buy <b class="sup">the '+it.main+' '+it.item+'</b>.</div>';
+  panel.appendChild(r0);
+  var line="We have three types of "+it.item+".";
+  var r1=el("div","shrow"); r1.innerHTML='<span class="shn">2</span><div class="shc"><div class="shl">The shop assistant (teacher) says</div><i>“'+line+'”</i> </div>';
+  var pb=el("button","play","▶"); pb.type="button"; pb.id="shIntro"; playBtn(pb,line,"B"); r1.querySelector(".shc").appendChild(pb);
+  panel.appendChild(r1);
+  var r2=el("div","shrow");
+  r2.innerHTML='<span class="shn">3</span><div class="shc"><div class="shl">You ask: build your own question</div>'+
+    '<div class="writeq"><input id="wqIn" type="text" placeholder="Which one is the …?" autocomplete="off"><button type="button" class="btn sm" id="wqBtn">Ask</button></div>'+
+    '<div class="shnote">Ask the assistant about the three types. Use: <b>the cheapest · the most expensive · the best · the freshest · the biggest · the heaviest</b><br>Taste and look: <b>the sweetest · the saltiest · the juiciest · the healthiest · the tastiest · the softest · the darkest · the reddest · the greenest</b></div><div id="wqFb" class="wqfb"></div></div>';
+  panel.appendChild(r2);
+  var r3=el("div","shrow hide"); r3.id="shR3";
+  var names=it.ps.map(function(x){return x.n;});
+  var offer="We have "+names[0]+", "+names[1]+" and "+names[2]+". What do you want?";
+  r3.innerHTML='<span class="shn">4</span><div class="shc"><div class="shl">The assistant answers and shows the products</div>'+
+    '<div class="shans" id="shOffer"><span class="who">🧑‍🍳 Assistant:</span> <i>“'+offer+'”</i> </div>'+
+    '<div class="shans" id="shAns">The assistant answers your question.</div><button class="btn sm alt" id="shHint" type="button">Show the assistant\'s answer</button>'+
+    '<div class="shl" style="margin-top:12px">5 · You choose and say: “I\'ll take the '+it.main+' one, please.”</div><div class="lbrow" id="shRow"></div></div>';
+  panel.appendChild(r3);
+  var ob=el("button","play","▶"); ob.type="button"; playBtn(ob,offer,"B"); r3.querySelector("#shOffer").appendChild(ob);
+  var row=r3.querySelector("#shRow");
+  function reveal(c){
+    stopSpeech(); r3.classList.remove("hide"); shop.crit=c||it.main;
+    $("shAns").innerHTML='The assistant answers your question.';
+    document.querySelectorAll("#shopShelf .pcard").forEach(function(z){ z.classList.remove("hint"); });
+  }
+  $("wqBtn").onclick=function(){
+    var t=$("wqIn").value.trim(), fb=$("wqFb");
+    if(!t){ fb.innerHTML='<span class="no">Write a question first.</span>'; return; }
+    var good=/^(which|what) (one )?(is|are) the [a-z ]+\?*$/i.test(t);
+    fb.innerHTML=good?'<span class="ok">Good question!</span> Now say it out loud.':'<span class="no">Check it:</span> Which one is the cheapest? / What is the best? <small>(the assistant answers anyway)</small>';
+    reveal(parseCrit(t));
+  };
+  $("wqIn").onkeydown=function(e){ if(e.key==="Enter") $("wqBtn").click(); };
+  it.ps.forEach(function(x,k){
+    var c=el("div","pcard shopcard"); c.id="sp"+i+"_"+k; c.innerHTML=cardHTML(x,it.e,true);
+    var ab=el("button","btn sm peach","I take this one"); ab.type="button"; ab.id="add"+i+"_"+k;
+    ab.onclick=function(){
+      var w=winner(it.ps,it.main);
+      row.querySelectorAll(".pcard").forEach(function(z){ z.classList.remove("wrong"); });
+      if(k===w){
+        shop.basket[i]=x; renderBasket(); renderList(); c.classList.add("sel");
+        $("shAns").innerHTML='<span class="ok">Yes!</span> Say: <i>I\'ll take the '+it.main+' one, please.</i> It is the '+x.n+'.';
+      } else {
+        c.classList.add("wrong");
+        var hint={cheapest:"Look at the price.",freshest:"Look at best before: a later date is fresher.",biggest:"Look at the size.",best:"Look at the stars."}[it.main]||"Look at the dots ● on the label.";
+        $("shAns").innerHTML='<span class="no">Not this one.</span> Your task: the <b>'+it.main+'</b> '+it.item+'. '+hint+' Ask the assistant again.';
+      }
+    };
+    c.appendChild(ab); row.appendChild(c);
+  });
+  $("shHint").onclick=function(){ showAnswer(i,shop.crit||it.main); };
+  sh.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+function showAnswer(i,crit){
+  var it=SHOP[i], box=$("shAns");
+  if(!canAsk(it,crit)){
+    var sorry="Hmm, I do not know. It is not on the label. Ask me something else.";
+    box.innerHTML='<span class="who">🧑‍🍳 Assistant:</span> <i>“'+sorry+'”</i> ';
+    var sb=el("button","play","▶"); sb.type="button"; playBtn(sb,sorry,"B"); box.appendChild(sb);
+    return;
+  }
+  var w=winner(it.ps,crit), x=it.ps[w], f=CRIT[crit].f;
+  var detail={cheapest:"That is "+priceSay(x.p)+".","most expensive":"That is "+priceSay(x.p)+".",freshest:"The best before date is the "+x.bb+"th of December.",biggest:"That is "+x.s+".",heaviest:"That is "+x.s+".",best:"People give it "+x.r.toFixed(1)+" stars."}[crit];
+  if(!detail) detail="On the label: "+x[f]+" out of 5.";
+  if(isAre(x.n)==="are") detail=detail.replace(/^People give it/,"People give them");
+  var say="The "+x.n+" "+isAre(x.n)+" the "+CRIT[crit].say+". "+detail;
+  box.innerHTML='<span class="who">🧑‍🍳 Assistant:</span> <i>“'+say+'”</i> ';
+  var pb=el("button","play","▶"); pb.type="button"; playBtn(pb,say,"B"); box.appendChild(pb);
+  document.querySelectorAll("#shopShelf .pcard").forEach(function(z,j){ z.classList.toggle("hint",j===w); });
+}
+function burst(){
+  var em=["🛒","🍎","🥛","🧀","🍞","🥕","⭐"];
+  for(var n=0;n<36;n++){
+    var d=document.createElement("div"); d.className="fallemo"; d.textContent=em[n%em.length];
+    d.style.left=(Math.random()*95)+"vw"; d.style.fontSize=(20+Math.random()*18)+"px";
+    d.style.animationDuration=(2.2+Math.random()*2.2)+"s"; d.style.animationDelay=(Math.random()*0.9)+"s";
+    document.body.appendChild(d); (function(x){ setTimeout(function(){ x.remove(); },6000); })(d);
+  }
+}
+$("shopPay").onclick=function(){
+  stopSpeech();
+  var keys=Object.keys(shop.basket), r=$("shopRec");
+  if(!keys.length){ r.innerHTML='<div class="mission"><b>Your basket is empty.</b> Choose at least one product.</div>'; return; }
+  var items=keys.map(function(k){ return shop.basket[k]; }), tot=0;
+  items.forEach(function(p){ tot+=p.p; });
+  var hi=items[0], lo=items[0];
+  items.forEach(function(p){ if(p.p>hi.p) hi=p; if(p.p<lo.p) lo=p; });
+  var left=SHOP.filter(function(it,i){ return !shop.basket[i]; }).map(function(it){ return it.item; });
+  var done=!left.length;
+  r.innerHTML='<div class="mission'+(done?' win':'')+'">'+(done?'<div class="trophy">🏆</div><div class="winh">Your whole list is done! Well done, Natali!</div>':'')+
+   '<div class="mh">🧺 My basket: say 3 sentences</div>'+
+   '<div class="sline">1. I bought <b>'+items.length+'</b> things. The total is <b>'+money(tot)+'</b>.</div>'+
+   (items.length>1?'<div class="sline">2. The most expensive thing is the <b>'+hi.n+'</b> ('+money(hi.p)+').</div><div class="sline">3. The cheapest thing is the <b>'+lo.n+'</b> ('+money(lo.p)+').</div>':'<div class="sline">Add more things to your basket.</div>')+
+   (done?'':'<div class="sline">Still on your list: <b>'+left.join(", ")+'</b>.</div>')+'</div>';
+  if(done) burst();
+  r.scrollIntoView({behavior:"smooth",block:"nearest"});
+};
+renderList(); renderBasket();
+
+/* ---------- quizzes & orders ---------- */
+renderQuiz("rcQuiz",RCQ); renderQuiz("vQuiz",VQ); renderQuiz("rdQuiz",RDQ); renderQuiz("rQuiz",RQ);
+renderQuiz("pQuiz",PQ); renderQuiz("cQuiz",CQ); renderQuiz("eQuiz",EQ);
+renderOrder("pOrder1",PO1);
+
+/* timer */
+(function(){
+  var secs=780, tid=null;
+  function show(){ var m=Math.floor(secs/60), s=secs%60; var t=$("timer"); t.textContent=(m<10?"0":"")+m+":"+(s<10?"0":"")+s; t.className="timer"+(secs<=60?" low":""); }
+  $("tStart").onclick=function(){
+    if(tid){ clearInterval(tid); tid=null; $("tStart").textContent="Start"; return; }
+    $("tStart").textContent="Pause";
+    tid=setInterval(function(){ secs--; show(); if(secs<=0){ clearInterval(tid); tid=null; $("tStart").textContent="Start"; secs=0; show(); } },1000);
+  };
+  $("tReset").onclick=function(){ clearInterval(tid); tid=null; secs=780; show(); $("tStart").textContent="Start"; };
+  show();
+})();
+
+
+/* ---------- RECORDER ---------- */
+(function(){
+  var rec=null, chunks=[], stream=null;
+  function msg(t){ $("recMsg").textContent=t; }
+  $("recStart").onclick=function(){
+    if(!navigator.mediaDevices || !window.MediaRecorder){ msg("Recording does not work in this browser. Record a voice message on your phone."); return; }
+    navigator.mediaDevices.getUserMedia({audio:true}).then(function(s){
+      stream=s; chunks=[]; rec=new MediaRecorder(s);
+      rec.ondataavailable=function(e){ if(e.data&&e.data.size) chunks.push(e.data); };
+      rec.onstop=function(){
+        var blob=new Blob(chunks,{type:rec.mimeType||"audio/webm"}), url=URL.createObjectURL(blob);
+        var p=$("recPlay"); p.src=url; p.style.display="block";
+        var d=$("recDl"); d.href=url; d.style.display="inline-block";
+        stream.getTracks().forEach(function(t){t.stop()});
+        msg("Listen to yourself. Then send the recording to your teacher.");
+      };
+      rec.start(); $("recStart").disabled=true; $("recStop").disabled=false; msg("Recording… speak now.");
+    }).catch(function(){ msg("The microphone is not allowed. Record a voice message on your phone."); });
+  };
+  $("recStop").onclick=function(){ if(rec&&rec.state!=="inactive") rec.stop(); $("recStart").disabled=false; $("recStop").disabled=true; };
+})();
+
+/* ---------- PROGRESS NAV ---------- */
+(function(){
+  var steps=[].slice.call(document.querySelectorAll(".step"));
+  var stops=$("stops"), btns=[];
+  steps.forEach(function(s,i){
+    var b=el("button","stop",'<i>'+(i+1)+'</i><span>'+s.dataset.label+'</span>'); b.type="button";
+    b.onclick=function(){ s.scrollIntoView({behavior:"smooth"}); };
+    stops.appendChild(b); btns.push(b);
+  });
+  function update(){
+    var current=0, mid=window.innerHeight*0.35;
+    steps.forEach(function(s,i){ if(s.getBoundingClientRect().top<mid) current=i; });
+    btns.forEach(function(b,i){ b.classList.toggle("on",i===current); b.classList.toggle("done",i<current); });
+    var w=btns.length>1 ? (current/(btns.length-1))*(stops.scrollWidth-28) : 0;
+    $("fill").style.width=w+"px";
+  }
+  window.addEventListener("scroll",update,{passive:true}); window.addEventListener("resize",update); update();
+})();
+
+/* ---------- FINISH ---------- */
+$("finishBtn").onclick=function(){
+  $("stamp").classList.add("show");
+  var colors=["#2F5D9B","#FFB547","#E4572E","#16263F","#fff"];
+  for(var i=0;i<90;i++){
+    var c=document.createElement("div"); c.className="confetti";
+    c.style.left=Math.random()*100+"vw"; c.style.background=colors[i%colors.length];
+    c.style.animationDuration=(2+Math.random()*2.5)+"s"; c.style.animationDelay=(Math.random()*0.8)+"s";
+    c.style.borderRadius=(i%3===0?"50%":"2px");
+    document.body.appendChild(c);
+    (function(n){setTimeout(function(){n.remove()},6000)})(c);
+  }
+  this.textContent="Lesson complete";
+};
+window.addEventListener("beforeunload",function(){ if(window.speechSynthesis) speechSynthesis.cancel(); });
+</script>
+<script type="application/json" id="lesson-meta">{"title": "Shopping: The Best Choice", "topic": "Покупки: продукти, ярлики, розмова з продавцем, міні-магазин", "grammar": "Найвищий ступінь порівняння: the cheapest, the most expensive, the best", "tags": ["Лексика", "Граматика", "Розмова", "Читання"], "words": [{"en": "a type", "uk": "вид, сорт", "ex": "We have three types of milk."}, {"en": "a shelf", "uk": "полиця", "ex": "The milk is on the top shelf."}, {"en": "a basket", "uk": "кошик", "ex": "Put the milk in the basket."}, {"en": "a shop assistant", "uk": "продавець-консультант", "ex": "Ask the shop assistant."}, {"en": "cottage cheese", "uk": "сир (кисломолочний)", "ex": "I always buy fresh cottage cheese for cheesecake."}, {"en": "sour cream", "uk": "сметана", "ex": "We put sour cream in the soup."}, {"en": "flour", "uk": "борошно", "ex": "I need flour for pancakes."}, {"en": "vegetable oil", "uk": "олія", "ex": "Do we have vegetable oil at home?"}, {"en": "minced meat", "uk": "фарш", "ex": "I need minced meat for dinner."}, {"en": "washing powder", "uk": "пральний порошок", "ex": "We need washing powder."}, {"en": "bin bags", "uk": "пакети для сміття", "ex": "Please buy bin bags."}, {"en": "fresh", "uk": "свіжий", "ex": "The bread is fresh today."}, {"en": "best before", "uk": "краще вжити до (дата)", "ex": "Look at the best before date."}, {"en": "healthy", "uk": "корисний", "ex": "Brown bread is healthy."}]}</script>
+</body>
+</html>
