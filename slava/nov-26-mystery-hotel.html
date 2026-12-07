@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Missing Violin – Case File 305</title>
+<style>
+:root{
+  --bg:#10161c; --panel:#18212a; --panel2:#202c38; --ink:#ebe6da; --muted:#9aa7b0;
+  --gold:#d9a84e; --gold2:#f0c878; --teal:#58bfb2; --red:#e0735a; --green:#4caf84; --line:#2c3a47;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif;line-height:1.55;
+  background-image:radial-gradient(1200px 500px at 70% -10%,rgba(217,168,78,.10),transparent 60%)}
+.mono{font-family:ui-monospace,"SF Mono",Consolas,monospace}
+header{position:sticky;top:0;z-index:30;background:rgba(16,22,28,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top{max-width:1000px;margin:0 auto;padding:10px 18px 0;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{font-family:Georgia,"Times New Roman",serif;font-size:1.05rem;letter-spacing:.04em}
+.brand b{color:var(--gold)}
+.voice{font-size:.74rem;color:var(--muted);display:flex;gap:6px;align-items:center}
+.voice select{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:3px 6px;max-width:230px;font-size:.74rem}
+.tabs{max-width:1000px;margin:0 auto;padding:8px 18px 0;display:flex;gap:4px;overflow-x:auto}
+.tab{flex:1 0 auto;min-width:86px;border:1px solid var(--line);border-bottom:0;background:var(--panel);color:var(--muted);padding:8px 12px;border-radius:10px 10px 0 0;font:inherit;font-size:.82rem;cursor:pointer;text-align:center}
+.tab:hover{color:var(--ink)}
+.tab.done{color:var(--teal)}
+.tab.now{background:var(--panel2);color:var(--gold2);border-color:var(--gold);font-weight:700}
+main{max-width:1000px;margin:0 auto;padding:22px 18px 100px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:18px}
+.tag{display:inline-block;font-family:ui-monospace,Consolas,monospace;font-size:.72rem;letter-spacing:.16em;color:var(--gold);border:1px solid var(--gold);border-radius:4px;padding:2px 8px;margin-bottom:10px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:700;margin:0 0 8px;line-height:1.2}
+h1{font-size:2.2rem} h2{font-size:1.45rem} h3{font-size:1.1rem}
+.ua{color:var(--muted);font-size:.86rem}
+.lead{font-size:1.1rem;color:#d8d2c4}
+.photo{margin:0;border-radius:12px;overflow:hidden;background:linear-gradient(135deg,#27384a,#1a232d);aspect-ratio:16/10;position:relative}
+.photo img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.92) contrast(1.04)}
+.photo.wide{aspect-ratio:21/9}
+.hero{padding:0;overflow:hidden;position:relative}
+.hero .photo{border-radius:0;aspect-ratio:21/9}
+.hero .over{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:22px;background:linear-gradient(0deg,rgba(16,22,28,.92),rgba(16,22,28,.1) 70%)}
+.hero h1{margin:6px 0 2px}
+.hero .tag{align-self:flex-start}
+.text{font-size:1.15rem;line-height:1.85}
+.text p{margin:0 0 6px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{border:0;border-radius:10px;padding:10px 20px;font:inherit;font-weight:700;cursor:pointer;background:var(--gold);color:#1b1305;transition:.15s}
+.btn:hover{background:var(--gold2)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--gold);color:var(--gold2)}
+.btn.sm{padding:6px 12px;font-size:.82rem}
+.chip{border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:999px;padding:7px 14px;font:inherit;cursor:pointer;transition:.15s}
+.chip:hover{border-color:var(--gold)}
+.chip.on{background:var(--gold);color:#1b1305;border-color:var(--gold);font-weight:700}
+.chip.ok{background:rgba(76,175,132,.2);border-color:var(--green);color:#a8e6c9}
+.chip.bad{background:rgba(224,115,90,.2);border-color:var(--red);color:#f3b3a4}
+.nav{display:flex;justify-content:space-between;margin-top:6px}
+.frame{border-left:3px solid var(--gold);background:var(--panel2);border-radius:0 10px 10px 0;padding:12px 16px;margin:14px 0}
+.frame b{color:var(--gold2)}
+.frame u{display:inline-block;min-width:80px;text-decoration:none;border-bottom:2px solid var(--gold);margin:0 3px}
+.task{background:rgba(88,191,178,.10);border:1px solid rgba(88,191,178,.45);border-radius:12px;padding:12px 16px;margin:14px 0}
+.task b{color:#9fe0d6}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.suspect{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:16px}
+.avatar{width:46px;height:46px;border-radius:50%;background:#0d1217;border:2px solid var(--gold);color:var(--gold2);display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-size:1.3rem;flex:none}
+.who{display:flex;gap:12px;align-items:center;margin-bottom:8px}
+.who small{color:var(--muted);display:block}
+.quote{font-size:1.05rem;font-style:italic;margin:6px 0 10px;color:#e3ddcf}
+.uniform{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:8px}
+.uniform div{background:var(--panel2);border-radius:10px;padding:10px 14px;border:1px solid var(--line)}
+.evid{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.evid .stamp{float:right;font-family:ui-monospace,Consolas,monospace;color:var(--gold2);font-size:.85rem}
+.evid .photo{margin:10px 0;max-width:420px}
+.opt{display:block;width:100%;text-align:left;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:6px 0;font:inherit;cursor:pointer}
+.opt:hover{border-color:var(--gold)}
+.opt.right{background:rgba(76,175,132,.2);border-color:var(--green)}
+.opt.wrong{background:rgba(224,115,90,.18);border-color:var(--red)}
+.match{display:grid;grid-template-columns:1fr 1.7fr;gap:10px}
+.match .chip{display:block;width:100%;text-align:left;border-radius:10px}
+.board{width:100%;border-collapse:collapse}
+.board td{padding:10px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.board .why{display:none;margin-top:6px;font-size:.92rem;color:#d8d2c4}
+.board tr.checked .why{display:block}
+.tl{position:relative;margin:10px 0 0 10px;padding-left:22px;border-left:2px solid var(--gold)}
+.tl .ev{margin:0 0 16px;position:relative;animation:in .4s}
+.tl .ev::before{content:"";position:absolute;left:-30px;top:6px;width:12px;height:12px;background:var(--gold);border-radius:50%;border:2px solid var(--bg)}
+.tl .t{font-family:ui-monospace,Consolas,monospace;color:var(--gold2);font-size:.9rem}
+.tl .photo{max-width:380px;margin-top:8px}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.q{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.line{min-height:48px;border:1px dashed var(--muted);border-radius:10px;padding:8px;margin:8px 0;display:flex;flex-wrap:wrap;gap:6px}
+.line.ok{border:1px solid var(--green);background:rgba(76,175,132,.10)}
+.line.bad{border-color:var(--red)}
+select{background:var(--panel2);color:var(--ink);border:1px solid var(--gold);border-radius:8px;padding:5px 8px;font:inherit}
+select.ok{border-color:var(--green);background:rgba(76,175,132,.2)}
+select.bad{border-color:var(--red);background:rgba(224,115,90,.2)}
+.closed{display:inline-block;font-family:Georgia,serif;font-size:2rem;letter-spacing:.14em;color:var(--green);border:4px solid var(--green);border-radius:8px;padding:6px 22px;transform:rotate(-6deg);animation:stamp .5s}
+@keyframes stamp{from{transform:scale(2.2) rotate(-6deg);opacity:0}to{transform:rotate(-6deg);opacity:1}}
+details.teacher{margin-top:16px;border:1px dashed var(--muted);border-radius:12px;padding:8px 14px;background:rgba(255,255,255,.03)}
+details.teacher summary{cursor:pointer;color:var(--muted);font-weight:700}
+details.teacher li{margin:5px 0}
+.say{background:#0d1217;border-radius:8px;padding:6px 10px;margin:4px 0;font-style:italic}
+.check label{display:block;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer}
+footer{max-width:1000px;margin:0 auto;padding:0 18px 40px;color:var(--muted);font-size:.75rem}
+@media(max-width:640px){h1{font-size:1.6rem}.match{grid-template-columns:1fr}.hero .photo{aspect-ratio:16/10}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top"><div class="brand"><b>CASE FILE 305</b> · Hotel Meridian</div>
+  <div class="voice">Voice <select id="voice"></select></div></div>
+  <div class="tabs" id="tabs"></div>
+</header>
+<main id="stage"></main>
+<footer>Photos: free stock images from Pexels (pexels.com). Characters and story are fictional.</footer>
+
+<script>
+/* ---------- PHOTOS (Pexels CDN; if a photo fails to load, a dark panel stays) ---------- */
+const PH={reception:7821345,corridor:9715221,door:18587982,lift:8243095,kitchen:15945555,rain:35289998,violin:10380835};
+const ph=(k,w,cls)=>`<figure class="photo ${cls||''}"><img src="https://images.pexels.com/photos/${PH[k]}/pexels-photo-${PH[k]}.jpeg?auto=compress&cs=tinysrgb&w=${w||900}" alt="" loading="lazy" onerror="this.style.display='none'"></figure>`;
+
+/* ---------- DATA ---------- */
+const vocab=[
+ ['suspect','a person you think did something wrong','підозрюваний'],
+ ['alibi','proof that you are in another place','алібі'],
+ ['evidence','facts that help you find the truth','докази'],
+ ['witness','a person who sees something','свідок'],
+ ['key card','a plastic card that opens a hotel door','ключ-картка'],
+ ['receptionist','a person who works at the front desk','адміністратор'],
+ ['housekeeper','a person who cleans hotel rooms','покоївка'],
+ ['chef','the main cook in a restaurant','шеф-кухар']];
+const vorder=[3,0,6,2,7,1,5,4];
+const facts=[['The violin is in room 305 now.',false],['The door of room 305 is locked.',true],['Clara Voss plays at the City Concert Hall tonight.',true],['The window is open.',false]];
+const suspects=[
+ {k:'marco',n:'Marco Reyes',r:'Receptionist',a:'M',s:`I am at the front desk all evening. I never leave my desk. I answer the phone and I check in guests.`},
+ {k:'elena',n:'Elena Brown',r:'Housekeeper',a:'E',s:`At 8:30 I clean room 305. Then I go to the laundry room. I stay there until 9:15. I don't go to the third floor again.`},
+ {k:'tom',n:'Tom Weber',r:'Chef',a:'T',s:`I love Clara Voss's music! But tonight I am in the kitchen. We have 40 guests for dinner. I don't go upstairs.`},
+ {k:'henry',n:'Henry Hale',r:'Guest in room 308 · Witness',a:'H',s:`At about 8:50 I go out of my room to get some ice. I see a person in a black jacket near room 305. He has a hotel badge. I don't see his face.`}];
+const evid=[
+ {t:'Key card log · room 305',p:'door',time:'8:48 p.m.',x:'Room 305 opens at 8:48 p.m. with a NEW key card. The new key card is made at 8:45 p.m. at the front desk.',
+  o:['A guest opens the door with his own key.','Somebody at the front desk makes a new key, and three minutes later room 305 opens.','The door of room 305 does not open tonight.'],a:1},
+ {t:'Kitchen camera',p:'kitchen',time:'7:00–10:00 p.m.',x:'Tom is in the kitchen from 7:00 p.m. to 10:00 p.m. He never leaves the room.',
+  o:['Tom is in the kitchen at 8:48, so he is not in room 305.','Tom leaves the kitchen at 8:45.','Tom is in the laundry room.'],a:0},
+ {t:'Laundry room door log',p:null,time:'8:40–9:15 p.m.',x:'The log shows only one entry: Elena enters at 8:40 p.m. and leaves at 9:15 p.m.',
+  o:['Elena is in the laundry room at 8:48.','Elena goes to the third floor at 8:48.','Elena is in the kitchen with Tom.'],a:0},
+ {t:'Front desk camera',p:'reception',time:'8:46–8:58 p.m.',x:'The front desk is empty from 8:46 p.m. to 8:58 p.m.',
+  o:['Marco is at the desk all evening, as he says.','The desk is empty for twelve minutes. Marco\'s statement is not true.','The camera is broken.'],a:1},
+ {t:'Lift camera',p:'lift',time:'8:47 p.m.',x:'At 8:47 p.m. the lift goes from floor 0 to floor 3. One person is inside. He wears a black jacket.',
+  o:['A chef goes to the third floor.','A person in a black jacket goes to the third floor at 8:47.','The lift stays on floor 0.'],a:1},
+ {t:'Phone log',p:null,time:'8:44 p.m.',x:'At 8:44 p.m. there is a one-minute call from the laundry room to the front desk.',
+  o:['Somebody in the laundry room (Elena) talks to the front desk one minute before the new key is made.','Tom calls Henry.','Henry calls the manager.'],a:0}];
+const board=[
+ {k:'tom',n:'Tom Weber',a:'cleared',why:'Kitchen camera: he is in the kitchen all evening.'},
+ {k:'elena',n:'Elena Brown',a:'cleared',why:'Laundry log: she is in the laundry room at 8:48. But she calls the front desk at 8:44, so she knows something.'},
+ {k:'marco',n:'Marco Reyes',a:'main',why:'Black jacket (reception uniform) + new key from the front desk + empty desk on the camera + the lift camera. His statement is not true.'},
+ {k:'henry',n:'Henry Hale',a:'cleared',why:'He is a witness. He only sees the black jacket.'}];
+const statusLabel={cleared:'Cleared',sus:'Suspicious',main:'Main suspect'};
+const qs=[
+ {t:['Where','are','you','at','8:50','p.m.?'],o:[2,4,0,5,1,3],ua:'Де ти о 8:50 вечора?'},
+ {t:['Why','is','the','front','desk','empty?'],o:[4,0,5,2,1,3],ua:'Чому стійка реєстрації порожня?'},
+ {t:['Who','makes','the','new','key?'],o:[3,1,4,0,2],ua:'Хто робить новий ключ?'},
+ {t:['What','do','you','do','in','room','305?'],o:[5,2,0,6,3,1,4],ua:'Що ти робиш у кімнаті 305?'},
+ {t:['Where','is','the','violin','now?'],o:[3,0,4,2,1],ua:'Де зараз скрипка?'}];
+const replay=[
+ ['8:44','Elena is in the laundry room. She remembers the window in room 305: it is open! She calls the front desk. "Marco, it is raining and the window is open!"',null],
+ ['8:45','Marco makes a new key for room 305. A guest does not ask for it. This is against the rules.',null],
+ ['8:46','Marco leaves the front desk. The desk is empty. This is against the rules too.',null],
+ ['8:47','He takes the lift to the third floor.',null],
+ ['8:48','He opens room 305. Rain is on the table, next to the violin. He closes the window.','rain'],
+ ['8:50','Henry Hale goes out for ice. He sees a person in a black jacket in the corridor.','corridor'],
+ ['8:52','Marco takes the violin to the hotel safe. It is dry and safe there. He locks the door.','violin'],
+ ['8:58','Marco is back at the front desk.',null],
+ ['9:15','The manager says, "Clara\'s violin is missing!" Marco is afraid. He says nothing.',null]];
+const report=[['not stolen',['stolen','not stolen']],['8:46',['9:15','8:30','8:46']],['hotel safe',['kitchen','lift','hotel safe']],['raining',['snowing','dark','raining']],['afraid',['angry','tired','afraid']]];
+const ethics=['Marco is a hero.','Marco does a good thing, but he must say sorry.','Marco must lose his job.','Marco must get a second chance.'];
+
+/* ---------- STATE (no saving; reload = clean slate) ---------- */
+let S;
+const fresh=()=>{S={step:0,facts:{},vsel:{w:null,d:null},vdone:[],vbad:null,op:{},ev:{},bd:{},bdChecked:false,qb:{},rp:0,eth:null,rep:{},repChecked:false,chk:{}};};
+fresh();
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>s.replace(/</g,'&lt;');
+
+/* ---------- SPEECH ---------- */
+let voices=[];
+function loadVoices(){
+  voices=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));
+  const sel=$('#voice');const prev=sel.value;
+  sel.innerHTML=voices.length?voices.map((v,i)=>`<option value="${i}">${v.name}</option>`).join(''):'<option>no English voice found</option>';
+  if(prev&&voices[prev])sel.value=prev;else{const i=voices.findIndex(v=>/Google US English/i.test(v.name));if(i>=0)sel.value=i;}
+}
+if('speechSynthesis' in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices;}
+function say(t){if(!('speechSynthesis' in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);const v=voices[$('#voice').value];if(v){u.voice=v;u.lang=v.lang;}u.rate=.9;speechSynthesis.speak(u);}
+const stopSay=()=>{if('speechSynthesis' in window)speechSynthesis.cancel();};
+
+/* ---------- PIECES ---------- */
+const teacher=a=>`<details class="teacher"><summary>Для викладача</summary><ul>${a.map(i=>`<li>${i}</li>`).join('')}</ul></details>`;
+const nav=(nextLabel)=>`<div class="nav">${S.step>0?`<button class="btn ghost" data-go="${S.step-1}">← Back</button>`:'<span></span>'}${S.step<6?`<button class="btn" data-go="${S.step+1}">${nextLabel||'Next →'}</button>`:''}</div>`;
+
+/* ---------- STEPS ---------- */
+const steps=[
+/* 0 BRIEFING */
+{n:'Briefing',html:()=>{
+ const vOk=S.vdone.length===vocab.length;
+ return `
+<div class="card hero">${ph('reception',1400,'wide')}
+  <div class="over"><span class="tag">CASE FILE 305 · HOTEL MERIDIAN</span><h1>The Missing Violin</h1><div class="mono" style="color:var(--gold2)">Friday · 9:15 p.m.</div></div></div>
+<div class="card">
+  <span class="tag">BRIEFING</span>
+  <div class="text" id="brief">
+    <p>It is Friday, 9:15 p.m. at Hotel Meridian.</p>
+    <p>Clara Voss is a famous violinist. Tonight she plays at the City Concert Hall.</p>
+    <p>Her violin is in room 305. But now the violin is not there!</p>
+    <p>The door is locked. The window is closed.</p>
+    <p>There are four people in this story. One of them knows the truth. You are the detective.</p>
+  </div>
+  <div class="row"><button class="btn sm" data-listen="brief">Listen</button><button class="btn sm ghost" data-stop>Stop</button></div>
+  <div class="task"><b>Fact check.</b> True or false? <span class="ua">Правда чи ні?</span>
+   ${facts.map((f,i)=>`<div class="row" style="margin:8px 0"><span style="flex:1 1 260px">${f[0]}</span>
+     <button class="chip ${S.facts[i]===true?(f[1]===true?'ok':'bad'):''}" data-fact="${i}" data-v="1">True</button>
+     <button class="chip ${S.facts[i]===false?(f[1]===false?'ok':'bad'):''}" data-fact="${i}" data-v="0">False</button></div>`).join('')}
+  </div>
+</div>
+<div class="card">
+  <span class="tag">DETECTIVE WORDS</span>
+  <p class="ua">Click a word, then its meaning. · Натисни слово, потім його значення.${vOk?' <b style="color:var(--green)">All matched!</b>':''}</p>
+  <div class="match"><div>${vocab.map((v,i)=>`<button class="chip ${S.vdone.includes(i)?'ok':S.vsel.w===i?'on':S.vbad&&S.vbad[0]===i?'bad':''}" data-vw="${i}" ${S.vdone.includes(i)?'disabled':''}>${v[0]}${S.vdone.includes(i)?` <span class="ua">· ${v[2]}</span>`:''}</button>`).join('<div style="height:6px"></div>')}</div>
+  <div>${vorder.map(j=>`<button class="chip ${S.vdone.includes(j)?'ok':S.vsel.d===j?'on':S.vbad&&S.vbad[1]===j?'bad':''}" data-vd="${j}" ${S.vdone.includes(j)?'disabled':''}>${vocab[j][1]}</button>`).join('<div style="height:6px"></div>')}</div></div>
+  ${teacher([
+   'Brief: 3–4 хв. Вона читає (або ви читаєте разом), потім Fact check. Помилка в Fact check — привід перечитати речення, а не виправляти.',
+   'Матчинг слів: слова з тексту й наступних кроків. Після пари з’являється український переклад.',
+   'Запитання для розігріву (необов’язково): “What do you think happens to the violin?” — будь-яка відповідь підходить.'])}
+</div>${nav()}`}},
+
+/* 1 SUSPECTS */
+{n:'Suspects',html:()=>`
+<div class="card">
+  <span class="tag">STEP 2 · THE PEOPLE</span>
+  <h2>Three suspects and one witness</h2>
+  <p class="lead">Read what each person says. Who do you believe?<br><span class="ua">Прочитай, що каже кожна людина. Кому ти віриш?</span></p>
+  <div class="grid2">${suspects.map((s,i)=>`<div class="suspect">
+    <div class="who"><div class="avatar">${s.a}</div><div><b>${s.n}</b><small>${s.r}</small></div></div>
+    <div class="quote" id="st${i}">“${s.s}”</div>
+    <div class="row"><button class="btn sm ghost" data-listen="st${i}">Listen</button>
+     <button class="chip ${S.op[s.k]==='yes'?'ok':''}" data-op="${s.k}" data-v="yes">I believe</button>
+     <button class="chip ${S.op[s.k]==='no'?'bad':''}" data-op="${s.k}" data-v="no">I'm not sure</button></div></div>`).join('')}</div>
+</div>
+<div class="card">
+  <span class="tag">STAFF UNIFORM GUIDE · FROM THE MANAGER</span>
+  <div class="uniform"><div><b>Reception</b><br>black jacket</div><div><b>Kitchen</b><br>white jacket</div><div><b>Housekeeping</b><br>grey uniform</div></div>
+  <div class="frame"><b>Say it:</b> I believe <u></u> because <u></u>. &nbsp; I'm not sure about <u></u> because <u></u>.</div>
+  ${teacher([
+   'Це перша думка учениці — без правильної відповіді. Просто нехай вимовить 1–2 речення за шаблоном.',
+   'Підказка, яку не показуйте: чорна куртка в Hale = uniform guide = reception. Якщо помітить сама, похваліть.',
+   'Допустимі короткі відповіді. Якщо мовчить, запитайте: “Who is the most interesting person? Who has a reason?”'])}
+</div>${nav()}`},
+
+/* 2 EVIDENCE */
+{n:'Evidence',html:()=>{
+ const done=Object.values(S.ev).filter(e=>e.ok).length;
+ return `
+<div class="card">
+  <span class="tag">STEP 3 · THE EVIDENCE</span>
+  <h2>Six pieces of evidence</h2>
+  <p class="lead">Read each one and choose what it tells us. <span class="ua">Прочитай кожен доказ і обери, що він означає.</span></p>
+  <div class="mono" style="color:var(--gold2)">Analysed: ${done} / ${evid.length}</div>
+</div>
+${evid.map((e,i)=>{const st=S.ev[i]||{tried:[],ok:false};return `<div class="evid">
+  <span class="stamp">${e.time}</span><span class="tag">EVIDENCE ${i+1}</span><h3>${e.t}</h3>
+  ${e.p?ph(e.p,700):''}
+  <p style="font-size:1.08rem">${e.x}</p>
+  <b>What does this tell us?</b>
+  ${e.o.map((o,j)=>`<button class="opt ${st.ok&&j===e.a?'right':st.tried.includes(j)?'wrong':''}" data-ev="${i}" data-o="${j}" ${st.ok?'disabled':''}>${o}</button>`).join('')}
+</div>`}).join('')}
+<div class="card">${done===evid.length?`<b style="color:var(--green)">All evidence analysed.</b> Now put it on the board.`:'Wrong answer? Read the evidence again and try another option.'}
+  ${teacher([
+   'Читання + висновок. Вона може міняти відповідь, поки не знайде правильну — це нормально.',
+   'Після кожного доказу попросіть сказати висновок своїми словами: “So Tom is in the kitchen. He is not in room 305.”',
+   'Evidence 6: проситься зв’язок із Evidence 3 (хто в пральні?). Якщо не бачить, підштовхніть: “Who is in the laundry room?”'])}
+</div>${nav()}`}},
+
+/* 3 BOARD */
+{n:'Board',html:()=>`
+<div class="card">
+  <span class="tag">STEP 4 · DETECTIVE BOARD</span>
+  <h2>What is the status of each person?</h2>
+  <p class="lead">Choose a status for each person, then check. <span class="ua">Обери статус для кожного й перевір.</span></p>
+  <table class="board">${board.map(b=>{const v=S.bd[b.k];const ok=S.bdChecked&&v===b.a;const bad=S.bdChecked&&v!==b.a;return `<tr class="${S.bdChecked?'checked':''}"><td style="width:150px"><b>${b.n}</b></td><td>
+   ${['cleared','sus','main'].map(x=>`<button class="chip ${v===x?(S.bdChecked?(ok?'ok':'bad'):'on'):''}" data-bd="${b.k}" data-v="${x}">${statusLabel[x]}</button>`).join(' ')}
+   <div class="why">${bad?'<b style="color:var(--red)">Not quite.</b> ':'<b style="color:var(--green)">Yes.</b> '}${b.why}</div></td></tr>`}).join('')}</table>
+  <div class="row" style="margin-top:12px"><button class="btn" data-check-board>Check the board</button>${S.bdChecked?'<button class="btn ghost" data-reset-board>Try again</button>':''}</div>
+  <div class="frame"><b>Say it:</b> I think <u></u> is the main suspect because the <u></u> shows <u></u>.</div>
+  ${teacher([
+   'Усі мовчать? Нехай просто покаже мишкою й прочитає одне речення з evidence. Цього достатньо.',
+   'Elena = “Cleared”, але вона дзвонить Marco — це зерно розв’язки. Після перевірки запитайте: “Why does Elena call Marco?” (ще не відповідайте).',
+   'Після Check: “Which evidence is the strongest?” — 1 речення за шаблоном.'])}
+</div>${nav('Interview Marco →')}`},
+
+/* 4 INTERVIEW */
+{n:'Interview',html:()=>`
+<div class="card">
+  <span class="tag">STEP 5 · INTERVIEW ROOM</span>
+  <h2>You are the detective. The teacher is Marco.</h2>
+  <p class="lead">Build the question, then ask it aloud. <span class="ua">Склади запитання з слів і постав його вголос.</span></p>
+  ${qs.map((q,i)=>{const st=S.qb[i]||{line:[],ok:false,bad:false};const used=st.line;
+   return `<div class="q"><div class="ua">${q.ua}</div>
+   <div class="line ${st.ok?'ok':st.bad?'bad':''}">${used.map(ix=>`<button class="chip on" data-qu="${i}" data-ix="${ix}" ${st.ok?'disabled':''}>${q.t[ix]}</button>`).join('')}</div>
+   <div class="row">${q.o.filter(ix=>!used.includes(ix)).map(ix=>`<button class="chip" data-qa="${i}" data-ix="${ix}">${q.t[ix]}</button>`).join('')}
+   ${used.length&&!st.ok?`<button class="btn sm ghost" data-qreset="${i}">Reset</button>`:''}
+   ${st.ok?`<span style="color:var(--green);font-weight:700">Correct. Now ask it aloud!</span> <button class="btn sm ghost" data-say="${q.t.join(' ').replace(/"/g,'')}">Listen</button>`:''}
+   ${st.bad?'<span style="color:var(--red)">Not yet. Reset and try again.</span>':''}</div></div>`}).join('')}
+</div>
+<div class="card">
+  <span class="tag">YOUR EVIDENCE · USE THESE SENTENCES</span>
+  <div class="say">The camera shows the front desk is empty.</div>
+  <div class="say">The key card log says a new key is made at 8:45.</div>
+  <div class="say">The lift camera shows a person in a black jacket.</div>
+  <div class="say">Mr Hale sees a person in a black jacket.</div>
+  ${teacher([
+   'Ви граєте Marco. Спочатку відпирайтесь, потім “здавайтесь” тільки коли вона наводить доказ реченням.',
+   'Скрипт Marco: Q1 “I am at the front desk. I never leave it.” · Q2 (після доказу з камери) “Um… I get a coffee.” · Q3 “Maybe the computer makes it.” (після key log) “OK. I make it.” · Q4 “I close the window.” · Q5 “It is in the hotel safe. I am sorry.”',
+   'Мета — щоб говорила вона: питання, потім докази своїми словами. Тримайте паузу 5–7 секунд, перш ніж підказати.',
+   'Якщо складно будувати речення зі слів, дозвольте спершу прочитати питання по шаблону на екрані, потім скласти.'])}
+</div>${nav('The truth →')}`},
+
+/* 5 REPLAY */
+{n:'Replay',html:()=>{
+ const all=S.rp>=replay.length;
+ return `
+<div class="card">
+  <span class="tag">STEP 6 · REPLAY</span>
+  <h2>What really happens?</h2>
+  <p class="lead">Press the button to see the evening, minute by minute. <span class="ua">Натискай кнопку й дивись вечір хвилина за хвилиною.</span></p>
+  <div class="tl">${replay.slice(0,S.rp).map(r=>`<div class="ev"><div class="t">${r[0]} p.m.</div><div>${r[1]}</div>${r[2]?ph(r[2],700):''}</div>`).join('')}</div>
+  ${all?'':`<button class="btn" data-replay>${S.rp===0?'Start the replay ▶':'Next moment ▶'}</button>`}
+</div>
+${all?`<div class="card">
+  <span class="tag">CASE RESULT</span>
+  <h2>Nobody steals the violin.</h2>
+  <p class="lead">Marco wants to protect it from the rain. But he breaks three rules and he does not tell the truth.</p>
+  <p class="quote">Clara Voss says: “Thank you, Marco. My violin is safe. But next time, please tell the truth.”</p>
+</div>
+<div class="card">
+  <span class="tag">YOUR OPINION</span>
+  <h3>What do you think about Marco?</h3>
+  <div class="row">${ethics.map((e,i)=>`<button class="chip ${S.eth===i?'on':''}" data-eth="${i}">${e}</button>`).join('')}</div>
+  <div class="frame"><b>Say it:</b> I think <u></u> because <u></u>.<br><b>And you?</b> In Marco's place, I would <u></u>.</div>
+  ${teacher([
+   'Тут немає правильної відповіді. Це “глибша” частина — оцінка вчинку. Не виправляйте граматику під час висловлювання, запишіть 2–3 помилки на потім.',
+   '“I would + verb” подаємо як готовий вираз (chunk), без пояснення граматики. Приклад: “I would call the manager.”',
+   'Додаткове запитання, якщо розмова йде: “Is a small lie OK when you want to help?”'])}
+</div>${nav()}`:`<div class="nav"><button class="btn ghost" data-go="4">← Back</button><span></span></div>`}`}},
+
+/* 6 CLOSE */
+{n:'Close',html:()=>{
+ const sel=(i)=>`<select data-rep="${i}" class="${S.repChecked?(S.rep[i]===report[i][0]?'ok':'bad'):''}"><option value="">…</option>${report[i][1].map(o=>`<option ${S.rep[i]===o?'selected':''}>${o}</option>`).join('')}</select>`;
+ const allOk=S.repChecked&&report.every((r,i)=>S.rep[i]===r[0]);
+ const lines=['I can say what a person does at a time. (At 8:46 he leaves the desk.)','I can ask questions with Where / Why / Who / What.','I can say why I believe or don\'t believe someone. (…because…)','I can give my opinion. (I think… because…)'];
+ return `
+<div class="card">
+  <span class="tag">STEP 7 · CLOSE THE CASE</span>
+  <h2>Detective report</h2>
+  <p class="lead">Complete the report. <span class="ua">Заповни звіт.</span></p>
+  <div class="text">Case 305 is closed. The violin is ${sel(0)}. At ${sel(1)} p.m., Marco leaves the front desk. He takes the violin to the ${sel(2)} because it is ${sel(3)}. He does not say the truth because he is ${sel(4)}.</div>
+  <div class="row" style="margin-top:12px"><button class="btn" data-check-report>Check my report</button>${allOk?'<span class="closed">CASE CLOSED</span>':''}</div>
+  ${S.repChecked&&!allOk?'<p style="color:var(--red)">Some answers are not correct. Look at the replay and try again.</p>':''}
+</div>
+<div class="card check">
+  <span class="tag">SELF-CHECK</span>
+  ${lines.map((l,i)=>`<label><input type="checkbox" data-chk="${i}" ${S.chk[i]?'checked':''}> ${l}</label>`).join('')}
+</div>
+<div class="card">
+  <span class="tag">HOMEWORK · CHOOSE ONE</span>
+  <p><b>A. Your alibi.</b> Where are you on Friday at 8 p.m.? Say 5 sentences and give “evidence”. (Voice message)</p>
+  <p><b>B. Your own mini mystery.</b> “Who eats the last pizza?” Write 3 suspects (what each person says) and 2 pieces of evidence.</p>
+  ${teacher([
+   'Фінальний етап: Report — це письмове закріплення (past/present не змішуємо, усе в present simple). Self-check — для рефлексії, не для оцінки.',
+   'Помилки, які ви почули, запишіть 2–3 найчастіші й надішліть після уроку.',
+   'Варіанти продовження: Mystery на іншому місці (museum, school trip), Real or Fake, Weird Jobs.'])}
+</div>${nav()}`}}
+];
+
+/* ---------- RENDER ---------- */
+function renderTabs(){
+ $('#tabs').innerHTML=steps.map((s,i)=>`<button class="tab ${i===S.step?'now':i<S.step?'done':''}" data-go="${i}">${i+1}. ${s.n}</button>`).join('');
+}
+function render(top){
+ stopSay();
+ $('#stage').innerHTML=steps[S.step].html();
+ renderTabs();
+ if(top)window.scrollTo({top:0});
+}
+
+/* ---------- EVENTS ---------- */
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button,input');if(!t)return;
+ const d=t.dataset;
+ if(t.tagName==='INPUT'&&d.chk!==undefined){S.chk[d.chk]=t.checked;return;}
+ if(d.go!==undefined){S.step=+d.go;render(true);return;}
+ if(d.listen){const el=document.getElementById(d.listen);say(el.innerText);return;}
+ if(d.say){say(d.say);return;}
+ if(t.hasAttribute('data-stop')){stopSay();return;}
+ if(d.fact!==undefined){S.facts[d.fact]=d.v==='1';render();return;}
+ if(d.vw!==undefined||d.vd!==undefined){
+  if(d.vw!==undefined)S.vsel.w=+d.vw;else S.vsel.d=+d.vd;
+  if(S.vsel.w!==null&&S.vsel.d!==null){
+   if(S.vsel.w===S.vsel.d)S.vdone.push(S.vsel.w);
+   else{S.vbad=[S.vsel.w,S.vsel.d];setTimeout(()=>{S.vbad=null;if(S.step===0)render();},700);}
+   S.vsel={w:null,d:null};
+  }
+  render();return;
+ }
+ if(d.op){S.op[d.op]=d.v;render();return;}
+ if(d.ev!==undefined){
+  const i=+d.ev,j=+d.o;const st=S.ev[i]=S.ev[i]||{tried:[],ok:false};
+  if(j===evid[i].a)st.ok=true;else if(!st.tried.includes(j))st.tried.push(j);
+  render();return;
+ }
+ if(d.bd){S.bd[d.bd]=d.v;S.bdChecked=false;render();return;}
+ if(t.hasAttribute('data-check-board')){S.bdChecked=true;render();return;}
+ if(t.hasAttribute('data-reset-board')){S.bd={};S.bdChecked=false;render();return;}
+ if(d.qa!==undefined){
+  const i=+d.qa,q=qs[i];const st=S.qb[i]=S.qb[i]||{line:[],ok:false,bad:false};
+  if(st.bad)return;
+  st.line.push(+d.ix);
+  if(st.line.length===q.t.length){
+   if(st.line.map(ix=>q.t[ix]).join(' ')===q.t.join(' '))st.ok=true;else st.bad=true;
+  }
+  render();return;
+ }
+ if(d.qu!==undefined){const i=+d.qu,st=S.qb[i];if(st&&!st.ok){st.line=st.line.filter(x=>x!==+d.ix);st.bad=false;render();}return;}
+ if(d.qreset!==undefined){S.qb[+d.qreset]={line:[],ok:false,bad:false};render();return;}
+ if(t.hasAttribute('data-replay')){S.rp++;render();return;}
+ if(d.eth!==undefined){S.eth=+d.eth;render();return;}
+ if(t.hasAttribute('data-check-report')){S.repChecked=true;render();return;}
+});
+document.addEventListener('change',e=>{
+ const t=e.target;
+ if(t.dataset&&t.dataset.rep!==undefined){S.rep[t.dataset.rep]=t.value;S.repChecked=false;render();}
+});
+render(true);
+</script>
+<script type="application/json" id="lesson-meta">
+{
+ "title": "The Missing Violin — Case File 305",
+ "topic": "Читання-детектив: готель Meridian",
+ "grammar": "",
+ "tags": [
+  "Читання",
+  "Розмова"
+ ],
+ "words": []
+}
+</script>
+</body>
+</html>
