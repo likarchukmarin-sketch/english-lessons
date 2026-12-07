@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Real or Fake? – A2 lesson</title>
+<style>
+:root{
+  --bg:#0d1117; --panel:#161b22; --panel2:#1d2430; --line:#2a3342; --ink:#e8eaed; --muted:#98a2b3;
+  --real:#3ddc97; --fake:#ff6b7a; --accent:#7aa2ff; --warm:#ffd166;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif;line-height:1.55;
+  background-image:radial-gradient(900px 420px at 15% -10%,rgba(122,162,255,.10),transparent 60%),radial-gradient(700px 380px at 95% 0,rgba(61,220,151,.07),transparent 60%)}
+header{position:sticky;top:0;z-index:30;background:rgba(13,17,23,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top{max-width:980px;margin:0 auto;padding:10px 18px 6px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{font-weight:800;letter-spacing:.02em}
+.brand span{color:var(--real)} .brand i{color:var(--fake);font-style:normal}
+.voice{font-size:.74rem;color:var(--muted);display:flex;gap:6px;align-items:center}
+.voice select{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:3px 6px;max-width:220px;font-size:.74rem}
+.steps{max-width:980px;margin:0 auto;padding:0 18px 10px;display:flex;gap:6px;overflow-x:auto}
+.dot{flex:1 0 auto;min-width:92px;border:0;border-radius:8px;background:var(--panel);color:var(--muted);padding:7px 10px;font:inherit;font-size:.8rem;cursor:pointer;border-bottom:3px solid var(--line);text-align:center}
+.dot.done{border-color:var(--real);color:#b7f0d6}
+.dot.now{background:var(--panel2);color:var(--ink);border-color:var(--accent);font-weight:700}
+main{max-width:980px;margin:0 auto;padding:22px 18px 100px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:18px}
+.tag{display:inline-block;font-family:ui-monospace,Consolas,monospace;font-size:.72rem;letter-spacing:.14em;color:var(--accent);border:1px solid var(--accent);border-radius:4px;padding:2px 8px;margin-bottom:10px}
+h1,h2,h3{margin:0 0 8px;line-height:1.2}
+h1{font-size:2.2rem} h2{font-size:1.45rem} h3{font-size:1.1rem}
+.lead{font-size:1.1rem;color:#d3d8e0}
+.ua{color:var(--muted);font-size:.86rem}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{border:0;border-radius:10px;padding:10px 20px;font:inherit;font-weight:700;cursor:pointer;background:var(--accent);color:#08101f;transition:.15s}
+.btn:hover{filter:brightness(1.1)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--accent)}
+.btn.real{background:var(--real);color:#04200f}
+.btn.fake{background:var(--fake);color:#2b0309}
+.btn.sm{padding:6px 12px;font-size:.82rem}
+.btn[disabled]{opacity:.45;cursor:default;filter:none}
+.chip{border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:999px;padding:7px 14px;font:inherit;cursor:pointer;transition:.15s}
+.chip:hover{border-color:var(--accent)}
+.chip.on{background:var(--accent);color:#08101f;border-color:var(--accent);font-weight:700}
+.chip.ok{background:rgba(61,220,151,.18);border-color:var(--real);color:#b7f0d6}
+.chip.bad{background:rgba(255,107,122,.18);border-color:var(--fake);color:#ffc3ca}
+.nav{display:flex;justify-content:space-between;margin-top:6px}
+.frame{border-left:3px solid var(--accent);background:var(--panel2);border-radius:0 10px 10px 0;padding:12px 16px;margin:14px 0}
+.frame b{color:#a9c1ff}
+.frame u{display:inline-block;min-width:80px;text-decoration:none;border-bottom:2px solid var(--accent);margin:0 3px}
+.task{background:rgba(122,162,255,.10);border:1px solid rgba(122,162,255,.4);border-radius:12px;padding:12px 16px;margin:14px 0}
+.post{background:var(--panel2);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:18px}
+.post .head{display:flex;align-items:center;gap:10px;padding:12px 16px}
+.av{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--real));color:#06101f;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}
+.post .head small{color:var(--muted);display:block;line-height:1.2}
+.photo{margin:0;background:linear-gradient(135deg,#1f2a3a,#141a24);aspect-ratio:16/9;position:relative}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.photo.fade img{filter:saturate(.9)}
+.post .body{padding:14px 16px 16px}
+.post .caption{font-size:1.18rem;line-height:1.6;margin:0 0 8px}
+.shares{color:var(--muted);font-size:.85rem;font-family:ui-monospace,Consolas,monospace}
+.clue{background:rgba(255,209,102,.10);border:1px solid rgba(255,209,102,.5);border-radius:10px;padding:8px 12px;margin:8px 0;animation:in .35s}
+.clue b{color:var(--warm)}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.verdict{margin-top:12px;border-radius:12px;padding:14px 16px;animation:in .4s}
+.verdict.real{background:rgba(61,220,151,.12);border:1px solid var(--real)}
+.verdict.fake{background:rgba(255,107,122,.12);border:1px solid var(--fake)}
+.verdict .stamp{display:inline-block;font-weight:900;letter-spacing:.14em;font-size:1.3rem;padding:2px 14px;border:3px solid;border-radius:8px;transform:rotate(-4deg);margin-bottom:8px}
+.verdict.real .stamp{color:var(--real)} .verdict.fake .stamp{color:var(--fake)}
+.you{font-size:.95rem;margin-top:8px}
+.match{display:grid;grid-template-columns:1fr 1.6fr;gap:10px}
+.match .chip{display:block;width:100%;text-align:left;border-radius:10px;margin-bottom:6px}
+.sentence{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:8px 0;font-size:1.12rem}
+.w{cursor:pointer;border-radius:6px;padding:0 2px}
+.w:hover{background:rgba(122,162,255,.2)}
+.w.ok{background:rgba(61,220,151,.25);color:#b7f0d6;font-weight:700}
+.w.bad{background:rgba(255,107,122,.25)}
+.timer{font-family:ui-monospace,Consolas,monospace;font-size:1.6rem;color:var(--warm)}
+.score{font-size:2rem;font-weight:800}
+.bar{height:10px;background:var(--panel2);border-radius:6px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--real))}
+.check label{display:block;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer}
+details.teacher{margin-top:16px;border:1px dashed var(--muted);border-radius:12px;padding:8px 14px;background:rgba(255,255,255,.03)}
+details.teacher summary{cursor:pointer;color:var(--muted);font-weight:700}
+details.teacher li{margin:5px 0}
+details.teacher a{color:#a9c1ff}
+footer{max-width:980px;margin:0 auto;padding:0 18px 40px;color:var(--muted);font-size:.75rem}
+@media(max-width:640px){h1{font-size:1.6rem}.match{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top"><div class="brand">REAL <span>✓</span> or FAKE <i>✗</i> ?</div><div class="voice">Voice <select id="voice"></select></div></div>
+  <div class="steps" id="steps"></div>
+</header>
+<main id="stage"></main>
+<footer>Photos: free stock images from Pexels (pexels.com), used as illustrations. The “accounts” and share numbers in the posts are made up for the lesson.</footer>
+
+<script>
+/* ---------- PHOTOS ---------- */
+const PH={lake:8414049,spag:769969,cat:9707928,wall:2412603,octo:10924818,gold:2053815};
+const ph=(k,w)=>`<figure class="photo fade"><img src="https://images.pexels.com/photos/${PH[k]}/pexels-photo-${PH[k]}.jpeg?auto=compress&cs=tinysrgb&w=${w||900}" alt="" loading="lazy" onerror="this.style.display='none'"></figure>`;
+
+/* ---------- DATA ---------- */
+const posts=[
+ {k:'lake',h:'@planet.wow',sh:'48.2K',t:'A lake in Australia has bright pink water. The colour is natural. Nobody paints it!',
+  c:['Source: a science website. It explains the lake with real research.','Pink lakes exist in many countries: for example Australia, Spain and Senegal.'],
+  real:true,title:'The Pink Lake',w:'This is Lake Hillier on Middle Island, Western Australia. Tiny living things in the salt water make the pink colour. It is natural, not a photo trick. (The photo here is an illustration of a pink salt lake.)'},
+ {k:'spag',h:'@food.facts.daily',sh:'12.4K',t:'In 1957 a British TV programme showed a family in Switzerland. They pick spaghetti from trees! About eight million people watch it.',
+  c:['Date: 1 April.','Spaghetti is made from flour and water. It is made in a factory, not in a garden.'],
+  real:false,title:'Spaghetti trees',w:'It is a joke. The BBC made it on April Fools\' Day, 1 April 1957. Many people believed it and called the BBC to ask how to grow their own spaghetti trees. The BBC answered: put a piece of spaghetti in tomato sauce and hope for the best.'},
+ {k:'cat',h:'@travel.japan.now',sh:'31.7K',t:'On a small island in Japan, there are more cats than people. There is even a shrine for cats.',
+  c:['Source: news websites and a Japanese government website.','The island has a name: Tashirojima. You can go there by ferry.'],
+  real:true,title:'Cat Island',w:'The island is Tashirojima in Japan. Cats live everywhere and they outnumber the people. In the middle of the island there is a cat shrine, “Neko-jinja”. Visitors go there by ferry (about 40 minutes).'},
+ {k:'wall',h:'@did.you.know.pl',sh:'76.9K',t:'The Great Wall of China is the only human-made thing that you can see from the Moon.',
+  c:['The Moon is about 384,000 km from Earth.','Look at the words: “the only”. Is that a strong claim?'],
+  real:false,title:'The Great Wall myth',w:'It is an old myth. Astronauts say you cannot see the wall from the Moon. Even from low Earth orbit, it is very hard to see it with your eyes: the wall is long, but it is narrow and its colour is similar to the land around it.'},
+ {k:'octo',h:'@ocean.life',sh:'22.1K',t:'An octopus has three hearts and blue blood.',
+  c:['Source: a famous science magazine (Smithsonian).','Different animals have different kinds of blood.'],
+  real:true,title:'Octopus hearts',w:'Two hearts send blood to the gills and one heart sends blood to the body. The blood is blue because it has copper in it.'},
+ {k:'gold',h:'@pet.tips',sh:'64.0K',t:'A goldfish has a memory of only three seconds.',
+  c:['Scientists use goldfish in memory experiments.','Some people say 2 seconds, some say 3, some say 10. Why are the numbers different?'],
+  real:false,title:'Goldfish memory',w:'It is a myth. Goldfish remember things for weeks or months. In experiments, they learn where and when they get food, and they remember it for a long time.'}
+];
+const reasons=['It sounds too strange','I know this already','The source looks good','A clue helps me','It sounds too perfect','Just a feeling'];
+const vocab=[['source','a place where information comes from'],['proof','something that shows a thing is true'],['hoax','a trick or joke that people believe'],['myth','a story many people believe, but it is not true'],['believe','to think that something is true'],['share','to send a post to other people']];
+const tips=[['Check the source','Who says this?'],['Check the date','When is it from?'],['Find a second source','Do other sites say the same?'],['Watch the words','Does it say only, always or never?']];
+const vOrder=[3,0,5,2,4,1], tOrder=[2,0,3,1];
+const warn=[{t:['The','Great','Wall','is','the','only','thing','you','can','see','from','the','Moon.'],w:[5]},{t:['Goldfish','never','remember','anything.'],w:[1]},{t:['All','cats','hate','water.'],w:[0]}];
+const topics=['Animals','Food','Space','Games','The internet','School','Music'];
+const eth=['People believe things online too fast.','A post with a lot of shares is probably true.','I check the source before I share something.'];
+const links=[['Pink lake','https://www.sciencefocus.com/planet-earth/australian-pink-lakes'],['Cat island','https://atlasobscura.com/places/cat-island'],['Spaghetti trees','https://en.wikipedia.org/wiki/Spaghetti-tree_hoax'],['Great Wall','https://www.scientificamerican.com/article/is-chinas-great-wall-visible-from-space/'],['Octopus hearts','https://www.sciencefocus.com/nature/why-does-an-octopus-have-more-than-one-heart'],['Goldfish memory','https://www.livescience.com/goldfish-memory.html']];
+
+
+const qf=[
+ ['Sharks are older than trees.',true,'Sharks are about 450 million years old. Trees are younger.'],
+ ['Lightning never hits the same place twice.',false,'It does! The Empire State Building gets hit many times every year. Remember the word “never”.'],
+ ['A day on Venus is longer than a year on Venus.',true,'Venus turns very slowly, but it goes around the Sun faster.'],
+ ['Bats are blind.',false,'Bats can see. Many of them also use sound to find food in the dark.'],
+ ['A group of flamingos is called a “flamboyance”.',true,'Yes, it is a real word for a group of flamingos.'],
+ ['People use only 10% of their brain.',false,'It is a myth. We use all parts of the brain.'],
+ ['Bulls hate the colour red.',false,'Bulls do not see red well. They react to the movement of the cloth.'],
+ ['Octopuses have three hearts.',true,'You already know this one!']
+];
+const flagsAll=[['ALL CAPS and !!!',true],['The word “never”',true],['No source and no date',true],['“Share before they delete it!”',true],['It has a photo',false],['It is short',false]];
+const gram=[
+ ['An octopus ___ three hearts.',['have','has'],1],
+ ['People ___ see the Great Wall from the Moon.',['can','can\'t'],1],
+ ['There ___ more cats than people on the island.',['is','are'],1],
+ ['Goldfish ___ remember things for months.',['can','can\'t'],0],
+ ['Some posts ___ fake.',['is','are'],1],
+ ['A good fact-checker ___ the source.',['check','checks'],1]
+];
+const dict=['Check the source first.','I think it is fake because there is no date.','Never share a post without proof.'];
+const survey=[
+ ['I ___ share posts.',['always','often','sometimes','rarely','never']],
+ ['I ___ check the source.',['always','often','sometimes','rarely','never']],
+ ['I ___ see fake posts.',['always','often','sometimes','rarely','never']]
+];
+const survey2=[['Where do you see most posts?',['Instagram','TikTok','YouTube','Telegram','Other']],['Who do you ask about a strange post?',['Nobody','A friend','My parents','Google','My teacher']]];
+const norm=s=>s.toLowerCase().replace(/[^a-z' ]/g,'').replace(/\s+/g,' ').trim();
+
+/* ---------- STATE (no saving; reload = clean slate) ---------- */
+let S,tick=null;
+const fresh=()=>{S={step:0,warm:{},M:{},p:posts.map(()=>({clue:0,v:null,r:[],done:false})),words:{},topic:null,tm:180,eth:{},chk:{},q:{i:0,a:[],pick:null},fl:{sel:[],done:false},g:{},d:{},sv:{},sv2:{}};};
+fresh();
+const $=(s,r=document)=>r.querySelector(s);
+
+/* ---------- SPEECH ---------- */
+let voices=[];
+function loadVoices(){
+  voices=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));
+  const sel=$('#voice');const prev=sel.value;
+  sel.innerHTML=voices.length?voices.map((v,i)=>`<option value="${i}">${v.name}</option>`).join(''):'<option>no English voice found</option>';
+  if(prev&&voices[prev])sel.value=prev;else{const i=voices.findIndex(v=>/Google US English/i.test(v.name));if(i>=0)sel.value=i;}
+}
+if('speechSynthesis' in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices;}
+function say(t){if(!('speechSynthesis' in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);const v=voices[$('#voice').value];if(v){u.voice=v;u.lang=v.lang;}u.rate=.9;speechSynthesis.speak(u);}
+const stopSay=()=>{if('speechSynthesis' in window)speechSynthesis.cancel();};
+
+/* ---------- PIECES ---------- */
+const teacher=a=>`<details class="teacher"><summary>Для викладача</summary><ul>${a.map(i=>`<li>${i}</li>`).join('')}</ul></details>`;
+const nav=(label)=>`<div class="nav">${S.step>0?`<button class="btn ghost" data-go="${S.step-1}">← Back</button>`:'<span></span>'}${S.step<steps.length-1?`<button class="btn" data-go="${S.step+1}">${label||'Next →'}</button>`:''}</div>`;
+const score=()=>S.p.filter((p,i)=>p.done&&p.v===posts[i].real).length;
+const answered=()=>S.p.filter(p=>p.done).length;
+
+/* generic matching panel: id, left items, right items, right order */
+function match(id,left,right,order){
+  const m=S.M[id]=S.M[id]||{sel:{l:null,r:null},done:[],bad:null};
+  return `<div class="match"><div>${left.map((l,i)=>`<button class="chip ${m.done.includes(i)?'ok':m.sel.l===i?'on':m.bad&&m.bad[0]===i?'bad':''}" data-ml="${id}" data-i="${i}" ${m.done.includes(i)?'disabled':''}>${l}</button>`).join('')}</div>
+  <div>${order.map(j=>`<button class="chip ${m.done.includes(j)?'ok':m.sel.r===j?'on':m.bad&&m.bad[1]===j?'bad':''}" data-mr="${id}" data-i="${j}" ${m.done.includes(j)?'disabled':''}>${right[j]}</button>`).join('')}</div></div>`;
+}
+function postCard(i){
+  const p=posts[i],s=S.p[i];
+  const ok=s.done&&s.v===p.real;
+  return `<div class="post" id="post${i}">
+   <div class="head"><div class="av">${p.h[1].toUpperCase()}</div><div><b>${p.h}</b><small class="shares">${p.sh} shares</small></div></div>
+   ${ph(p.k,1000)}
+   <div class="body"><p class="caption" id="cap${i}">${p.t}</p>
+   <div class="row"><button class="btn sm ghost" data-listen="cap${i}">Listen</button>
+     ${s.clue<2&&!s.done?`<button class="btn sm ghost" data-clue="${i}">${s.clue===0?'Show a clue':'Show another clue'}</button>`:''}</div>
+   ${p.c.slice(0,s.clue).map((c,j)=>`<div class="clue"><b>Clue ${j+1}.</b> ${c}</div>`).join('')}
+   ${s.done?'':`<div class="row" style="margin-top:12px"><button class="btn real" data-v="${i}" data-val="1">${s.v===true?'✓ ':''}REAL</button><button class="btn fake" data-v="${i}" data-val="0">${s.v===false?'✓ ':''}FAKE</button></div>
+   <div class="ua" style="margin-top:10px">Why? Choose your reason(s):</div>
+   <div class="row" style="margin-top:6px">${reasons.map((r,j)=>`<button class="chip ${s.r.includes(j)?'on':''}" data-r="${i}" data-j="${j}">${r}</button>`).join('')}</div>
+   <div class="frame"><b>Say it:</b> I think it is ${s.v===null?'<u></u>':(s.v?'real':'fake')} because ${s.r.length?s.r.map(j=>reasons[j].toLowerCase()).join(' and '):'<u></u>'}.</div>
+   <button class="btn" data-check="${i}" ${s.v===null?'disabled':''}>Check the answer</button>`}
+   ${s.done?`<div class="verdict ${p.real?'real':'fake'}"><span class="stamp">${p.real?'REAL':'FAKE'}</span>
+     <div><b>${p.title}.</b> ${p.w}</div>
+     <div class="you">${ok?'You are right!':'Not this time.'} You said: ${s.v?'real':'fake'}.</div></div>`:''}
+   </div></div>`;
+}
+
+/* ---------- STEPS ---------- */
+const steps=[
+/* 0 WARM-UP */
+{n:'Warm-up',html:()=>{
+ const w=S.warm;const ex=[['Kyiv is the capital of Ukraine.',true],['The Sun is cold.',false]];
+ return `
+<div class="card">
+  <span class="tag">STEP 1 · SCROLL TEST</span>
+  <h1>Real or Fake?</h1>
+  <p class="lead">You see a lot of posts every day. Some are real. Some are fake. Today you are a fact-checker.<br><span class="ua">Ти бачиш багато постів щодня. Одні справжні, інші фейкові. Сьогодні ти перевіряєш факти.</span></p>
+  <div class="task"><b>Quick test.</b> Real or fake?
+   ${ex.map((e,i)=>`<div class="sentence"><div>${e[0]}</div><div class="row" style="margin-top:8px">
+     <button class="chip ${w[i]===true?(e[1]?'ok':'bad'):''}" data-warm="${i}" data-v="1">Real</button>
+     <button class="chip ${w[i]===false?(!e[1]?'ok':'bad'):''}" data-warm="${i}" data-v="0">Fake</button>
+     ${w[i]!==undefined?`<span class="ua">${e[1]?'This is real.':'This is fake.'}</span>`:''}</div></div>`).join('')}</div>
+</div>
+<div class="card">
+  <span class="tag">WORDS FOR TODAY</span>
+  <p class="ua">Click a word, then its meaning. · Натисни слово, потім його значення.</p>
+  ${match('vocab',vocab.map(v=>v[0]),vocab.map(v=>v[1]),vOrder)}
+  ${teacher(['Розігрів: 5 хв. Вона має зрозуміти правила гри, а не показати знання.',
+   'Слова source / proof / hoax / myth / believe / share використаємо далі. Після матчингу попросіть: “Which word do you use every day?” (share).',
+   'Тема близька до її світу: пости й фейки в мережі. Не лякайте “fake news”, тон легкий.'])}
+</div>${nav('Start fact-checking →')}`}},
+
+/* 1 POSTS 1-3 */
+{n:'Posts 1–3',html:()=>`
+<div class="card">
+  <span class="tag">STEP 2 · FACT-CHECK · 1–3</span>
+  <h2>Read the post. Decide: real or fake?</h2>
+  <p class="lead">Use the clues if you need them. Then say why. <span class="ua">Використай підказки, якщо потрібно, і поясни свій вибір.</span></p>
+  ${teacher(['Для кожного поста: вона читає, за бажанням бере підказки, обирає REAL/FAKE і причину, вимовляє речення “I think it is… because…”.',
+   'Не виправляйте граматику під час відповіді. Похваліть за причину, навіть якщо вердикт хибний.',
+   'Відповіді: 1 Pink lake = real, 2 Spaghetti = fake (жарт BBC 1957), 3 Cat island = real.',
+   'Фото тут ілюстративні (з безкоштовного стоку), а не саме те місце. Скажіть їй про це після відповіді.'])}
+</div>
+${[0,1,2].map(postCard).join('')}
+${nav()}`},
+
+/* 2 POSTS 4-6 */
+{n:'Posts 4–6',html:()=>`
+<div class="card">
+  <span class="tag">STEP 3 · FACT-CHECK · 4–6</span>
+  <h2>Three more posts</h2>
+  <p class="lead">Be careful: some of these posts are very famous. <span class="ua">Обережно: деякі з цих тверджень дуже відомі.</span></p>
+  ${teacher(['Відповіді: 4 Great Wall = fake (міф, не видно з Місяця), 5 Octopus = real, 6 Goldfish = fake (міф).',
+   'Пост 4 і 6 — популярні міфи, багато дорослих вірять. Це нормально, що вона помилилася: обговоріть “Why do many people believe it?”.',
+   'Підказки (clues) — не відповідь, а напрям думки. Нехай прочитає вголос.'])}
+</div>
+${[3,4,5].map(postCard).join('')}
+${nav('Results →')}`},
+
+/* 3 RESULTS */
+{n:'Results',html:()=>{
+ const sc=score(),an=answered();
+ const lvl=sc>=6?'Pro fact-checker':sc>=4?'Fact-checker':sc>=2?'Rookie':'Beginner';
+ return `
+<div class="card">
+  <span class="tag">STEP 4 · RESULTS</span>
+  <div class="score">${sc} / 6</div>
+  <div class="bar"><i style="width:${sc/6*100}%"></i></div>
+  <p class="lead">${an<6?`You answered ${an} of 6 posts. Go back and finish.`:`Your level: <b>${lvl}</b>`}</p>
+  ${posts.map((p,i)=>{const s=S.p[i];const st=s.done?(s.v===p.real?'ok':'bad'):'';return `<div class="row" style="padding:6px 0;border-bottom:1px solid var(--line)"><span class="chip ${st}" style="min-width:34px;text-align:center">${i+1}</span><span style="flex:1">${p.title}</span><b style="color:${p.real?'var(--real)':'var(--fake)'}">${p.real?'REAL':'FAKE'}</b></div>`}).join('')}
+  <div class="frame"><b>Talk:</b> The post that surprised me most is number <u></u> because <u></u>.<br>I thought it was <u></u>, but it is <u></u>.</div>
+  ${teacher(['Підсумок і розмова. Запитання: “Which one surprised you?”, “Which one was the easiest?”.',
+   'Зверніть увагу: у фейкових постів було найбільше share (76.9K, 64K). Це підводка до наступного кроку: багато share ≠ правда.'])}
+</div>${nav('Quick-fire →')}`}},
+
+
+/* QUICK-FIRE */
+{n:'Quick-fire',html:()=>{
+ const q=S.q,n=qf.length,end=q.i>=n,sc=q.a.filter(Boolean).length;
+ let streak=0;for(let i=q.a.length-1;i>=0&&q.a[i];i--)streak++;
+ let body;
+ if(end){body=`<div class="score">${sc} / ${n}</div><div class="bar"><i style="width:${sc/n*100}%"></i></div>
+  <p class="lead">${sc>=7?'Amazing!':sc>=5?'Good job!':'These facts are tricky. Many adults make mistakes too.'}</p>
+  <div class="frame"><b>Talk:</b> Which fact is new for you? <u></u> I did not know that <u></u>.</div>
+  <button class="btn ghost" data-qreset>Play again</button>`;}
+ else{const it=qf[q.i];const done=q.pick!==null;
+  body=`<p class="ua">Question ${q.i+1} / ${n} · Streak: ${streak}</p>
+  <div class="sentence" style="font-size:1.4rem" id="qs">${it[0]}</div>
+  <div class="row"><button class="btn sm ghost" data-listen="qs">Listen</button></div>
+  ${done?`<div class="verdict ${it[1]?'real':'fake'}"><span class="stamp">${it[1]?'REAL':'FAKE'}</span><div>${it[2]}</div><div class="you">${q.pick===it[1]?'Correct!':'Not this time.'}</div></div>
+   <div style="margin-top:12px"><button class="btn" data-qnext>${q.i+1<n?'Next statement →':'See score'}</button></div>`
+  :`<div class="row" style="margin-top:12px"><button class="btn real" data-qv="1">REAL</button><button class="btn fake" data-qv="0">FAKE</button></div>`}`;}
+ return `<div class="card"><span class="tag">STEP 5 · QUICK-FIRE</span><h2>Eight fast statements</h2>
+  <p class="lead">Short sentences. Quick decision. <span class="ua">Короткі речення, швидке рішення.</span></p>${body}
+  ${teacher(['Швидкий темп: ~1 хв на речення. Нехай відповідає одним словом (real / fake), а “Why?” запитуйте лише в 2–3 випадках, де вона вагається.',
+   'Відповіді: Sharks=real, Lightning=fake, Venus=real, Bats=fake, Flamingos=real, 10% brain=fake, Bulls=fake, Octopus=real.',
+   'Пояснення в уроці короткі й написані простою англійською. Попросіть її перечитати вголос пояснення до тих, де вона помилилась.',
+   'Ці 7 нових фактів я не перевіряв через пошук, але вони загальновідомі й підтверджені науково. Якщо хочете, швидко перевірте самі.'])}</div>${nav('Spot the fake →')}`}},
+
+/* 4 SPOT THE FAKE */
+{n:'Spot the fake',html:()=>`
+<div class="card">
+  <span class="tag">STEP 6 · FOUR QUESTIONS</span>
+  <h2>How to spot a fake</h2>
+  <p class="lead">Match each tip with the question you ask yourself. <span class="ua">З'єднай кожну пораду із запитанням.</span></p>
+  ${match('tips',tips.map(t=>t[0]),tips.map(t=>t[1]),tOrder)}
+</div>
+<div class="card">
+  <span class="tag">WARNING WORDS</span>
+  <p class="lead">Click the warning word in each sentence. <span class="ua">Знайди «тривожне» слово в кожному реченні.</span></p>
+  ${warn.map((s,si)=>`<div class="sentence">${s.t.map((w,wi)=>{const pk=S.words[si+'-'+wi];return `<span class="w ${pk==='ok'?'ok':pk==='bad'?'bad':''}" data-w="${si}" data-wi="${wi}">${w}</span>`}).join(' ')}</div>`).join('')}
+  <div class="ua">Words like <b>only, always, never, all</b> make a claim very strong. Be careful!</div>
+  ${teacher(['Матчинг: 1 source — Who says this? · 2 date — When is it from? · 3 second source — Do other sites say the same? · 4 words — only/always/never.',
+   'Зв’яжіть з постом про спагетті (date: 1 April) і Great Wall (“the only”). Нехай сама назве, яка порада спрацювала б.',
+   'Warning words: only, never, All. Не вимагайте ідеально, головне, що вона помічає такі слова.'])}
+</div>
+<div class="card">
+  <span class="tag">RED FLAGS</span>
+  <p class="lead">Read this post. Click the red flags (problems). <span class="ua">Прочитай пост і познач «червоні прапорці».</span></p>
+  <div class="post"><div class="head"><div class="av">H</div><div><b>@health.secret.now</b><small class="shares">980K shares</small></div></div>
+  <div class="body"><p class="caption" id="fk">SHOCKING!!! Doctors HATE this trick! Drink hot water with lemon and you NEVER get ill again! Share before they delete it!</p>
+  <button class="btn sm ghost" data-listen="fk">Listen</button></div></div>
+  <div class="row">${flagsAll.map((f,j)=>{const on=S.fl.sel.includes(j);const c=S.fl.done?(f[1]?(on?'ok':'bad'):(on?'bad':'')):(on?'on':'');return `<button class="chip ${c}" data-flag="${j}">${f[0]}</button>`}).join('')}</div>
+  <div style="margin-top:12px"><button class="btn" data-flagcheck>Check</button></div>
+  ${S.fl.done?`<div class="verdict fake"><span class="stamp">FAKE</span><div>Four red flags: strong words, “never”, no source or date, and pressure to share. A photo or a short text is not a problem.</div></div>`:''}
+  <div class="frame"><b>Say it:</b> I think this post is fake because <u></u> and <u></u>.</div>
+  ${teacher(['Правильні прапорці: ALL CAPS/!!!, never, no source/date, “share before they delete it”. Фото й короткий текст — не ознака фейку (пастка).',
+   'Після перевірки зелені = знайдені, червоні = пропущені правильні або обрані зайві.'])}
+</div>${nav('Grammar →')}`},
+
+
+
+/* GRAMMAR + LISTEN */
+{n:'Grammar & listening',html:()=>`
+<div class="card">
+  <span class="tag">STEP 7 · GRAMMAR SPOT</span>
+  <h2>Facts need grammar</h2>
+  <div class="frame"><b>Remember:</b><br>he / she / it → <b>has</b>, <b>checks</b> (+s) · I / you / they → <b>have</b>, <b>check</b><br>there <b>is</b> + one thing · there <b>are</b> + many things<br>can = it is possible · can't = it is not possible<br><span class="ua">he/she/it додає -s; is — одне, are — багато.</span></div>
+  <p class="lead">Choose the correct word. <span class="ua">Обери правильне слово.</span></p>
+  ${gram.map((g,i)=>{const st=S.g[i];const parts=g[0].split('___');return `<div class="sentence">${parts[0]}<b style="color:${st&&st.ok?'var(--real)':'var(--accent)'}">${st&&st.ok?g[1][g[2]]:'___'}</b>${parts[1]}
+   <div class="row" style="margin-top:8px">${g[1].map((o,j)=>`<button class="chip ${st&&st.ok?(j===g[2]?'ok':''):(st&&st.pick===j?'bad':'')}" data-gi="${i}" data-gc="${j}" ${st&&st.ok?'disabled':''}>${o}</button>`).join('')}</div></div>`}).join('')}
+  <p class="ua">Score: ${Object.values(S.g).filter(x=>x.ok).length} / ${gram.length}</p>
+  ${teacher(['Граматичний міні-блок: has/have, is/are, can/can’t, +s для he/she/it. Це та сама граматика, що в постах. Хвилин 5–6.',
+   'Відповіді: has · can’t · are · can · are · checks.',
+   'Після кожного речення можна попросити: “Say the full sentence.” Вона промовляє, а не лише клікає.',
+   'Якщо швидко: попросіть змінити речення на заперечне (An octopus does not have…): це вже складніше, лише для сильного темпу.'])}
+</div>
+<div class="card">
+  <span class="tag">LISTEN AND WRITE</span>
+  <h3>Dictation: three sentences</h3>
+  <p class="ua">Натисни Listen, послухай і напиши речення. Можна слухати кілька разів.</p>
+  ${dict.map((t,i)=>{const r=S.d[i];return `<div class="sentence"><div class="row"><button class="btn sm" data-dsay="${i}">▶ Listen ${i+1}</button>
+   <input id="dict${i}" type="text" autocomplete="off" spellcheck="false" value="${r?r.v.replace(/"/g,'&quot;'):''}" placeholder="Write here" style="flex:1;min-width:200px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit">
+   <button class="btn sm ghost" data-dcheck="${i}">Check</button></div>
+   <div id="dres${i}" class="ua" style="margin-top:6px">${r?(r.ok?'<span style="color:var(--real)">✓ Correct!</span>':'Not exactly. Listen again.'):''}</div></div>`}).join('')}
+  ${teacher(['Диктант 3 речення. Можна читати самим, якщо озвучка в браузері не працює (звучить: Check the source first. / I think it is fake because there is no date. / Never share a post without proof.).',
+   'Перевірка ігнорує великі літери й розділові знаки. Якщо вона помилилась, нехай послухає ще раз і знайде помилку сама.'])}
+</div>${nav('Your turn →')}`},
+
+/* 5 YOUR POSTS */
+{n:'Your posts',html:()=>`
+<div class="card">
+  <span class="tag">STEP 8 · YOUR TURN</span>
+  <h2>Make two posts: one real, one fake</h2>
+  <p class="lead">Choose a topic. Prepare one real fact and one fake fact. The teacher guesses. <span class="ua">Обери тему. Придумай один справжній і один фейковий факт. Викладач вгадує.</span></p>
+  <div class="row">${topics.map(t=>`<button class="chip ${S.topic===t?'on':''}" data-topic="${t}">${t}</button>`).join('')}</div>
+  <div class="frame"><b>Post 1:</b> <u></u> <u></u> <u></u><br><b>Post 2:</b> <u></u> <u></u> <u></u><br><span class="ua">Example: “In Japan there are more cats than people on one island.”</span></div>
+  <div class="row"><span class="timer" id="timer">${Math.floor(S.tm/60)}:${String(S.tm%60).padStart(2,'0')}</span>
+   <button class="btn sm" data-timer>Start preparation</button><button class="btn sm ghost" data-timer-reset>Reset</button></div>
+  <div class="task"><b>Teacher asks:</b> Is it real or fake? · Who says this? · How do you know? · Do other sites say the same?</div>
+  <div class="frame"><b>Your clues:</b> The source is <u></u>. · The date is <u></u>. · You can find it on <u></u>.</div>
+  ${teacher(['Мета: 15 хв, говорить вона. Ви лише ставите запитання й вгадуєте з паузою; навмисно помиляйтеся один раз.',
+   'Якщо ідей немає: підкажіть тему, що її цікавить. Допустимі прості факти про тварин, їжу, ігри.',
+   'Можна поміняти ролі: ви придумуєте два пости, а вона вгадує й обґрунтовує.',
+   'Таймер 3 хв — лише на підготовку. Далі говоріть без таймера.'])}
+</div>${nav()}`},
+
+/* 6 CLOSE */
+{n:'Close',html:()=>{
+ const sc=score();
+ const lines=['I can say if something is real or fake and why.','I can use these words: source, proof, hoax, myth, believe, share.','I can ask: Who says this? When is it from?','I can find warning words (only, always, never).','I can use has/have, is/are, can/can\'t in facts.'];
+ return `
+<div class="card">
+  <span class="tag">STEP 9 · SURVEY</span>
+  <h2>About you and the internet</h2>
+  <p class="ua">Обери відповідь, потім скажи повне речення вголос.</p>
+  ${survey.map((q,i)=>{const a=S.sv[i];return `<div class="sentence">${a!==undefined?q[0].replace('___','<b style="color:var(--accent)">'+q[1][a]+'</b>'):q[0]}<div class="row" style="margin-top:8px">${q[1].map((o,j)=>`<button class="chip ${a===j?'on':''}" data-sv="${i}" data-sj="${j}">${o}</button>`).join('')}</div></div>`}).join('')}
+  ${survey2.map((q,i)=>`<div class="sentence">${q[0]}<div class="row" style="margin-top:8px">${q[1].map((o,j)=>`<button class="chip ${S.sv2[i]===j?'on':''}" data-sv2="${i}" data-sj="${j}">${o}</button>`).join('')}</div></div>`).join('')}
+  <div class="frame"><b>Ask the teacher:</b> How often do you share posts? · Where do you see most posts?</div>
+  ${teacher(['Опитування: 3 хв. Вона вибирає, потім говорить речення “I sometimes share posts.” (прислівники частоти + Present Simple).',
+   'Потім вона ставить ці запитання ВАМ. Це 2 хв розмови з її ініціативою.',
+   'Корисно: тут природно звучить розмова про її соцмережі, без тиску й оцінок.'])}
+</div>
+<div class="card">
+  <span class="tag">STEP 9 · TALK</span>
+  <h2>What do you think?</h2>
+  ${eth.map((e,i)=>`<div class="sentence">${e}<div class="row" style="margin-top:8px">${['I agree','I disagree','It depends'].map((o,j)=>`<button class="chip ${S.eth[i]===j?'on':''}" data-eth="${i}" data-j="${j}">${o}</button>`).join('')}</div></div>`).join('')}
+  <div class="frame"><b>Say it:</b> I <u></u> because <u></u>.<br>Example: I check the source when a post is very surprising.</div>
+</div>
+<div class="card check">
+  <span class="tag">SELF-CHECK</span>
+  ${lines.map((l,i)=>`<label><input type="checkbox" data-chk="${i}" ${S.chk[i]?'checked':''}> ${l}</label>`).join('')}
+</div>
+<div class="card">
+  <span class="tag">HOMEWORK</span>
+  <p>Find one surprising fact online. Is it real or fake? Send me a voice message:<br>1) the fact, 2) your source, 3) “I think it is real/fake because…”.</p>
+  <p class="ua">Next lesson: I guess, and you give me clues.</p>
+  ${sc?`<p class="ua">Today's score: ${sc} / 6.</p>`:''}
+  ${teacher(['Фінал: самоперевірка, не оцінка. Помилки, що ви почули, запишіть і надішліть 2–3 найчастіші після уроку.',
+   'Джерела для кожного факту (можна показати їй як “справжнє джерело”):',
+   links.map(l=>`${l[0]}: <a href="${l[1]}" target="_blank" rel="noopener">${l[1]}</a>`).join('<br>'),
+   'Нюанс: вірусна історія про 3000-річний мед теж ходить, але з нею складніше, тому її в уроці немає.'])}
+</div>${nav()}`}}
+];
+
+/* ---------- RENDER ---------- */
+function renderSteps(){$('#steps').innerHTML=steps.map((s,i)=>`<button class="dot ${i===S.step?'now':i<S.step?'done':''}" data-go="${i}">${i+1}. ${s.n}</button>`).join('');}
+function render(top){stopSay();$('#stage').innerHTML=steps[S.step].html();renderSteps();if(top)window.scrollTo({top:0});}
+
+/* ---------- EVENTS ---------- */
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button,input,.w');if(!t)return;
+ const d=t.dataset;
+ if(t.tagName==='INPUT'&&d.chk!==undefined){S.chk[d.chk]=t.checked;return;}
+ if(d.go!==undefined){clearInterval(tick);tick=null;S.step=+d.go;render(true);return;}
+
+ if(d.qv!==undefined){const it=qf[S.q.i];const pick=d.qv==='1';S.q.pick=pick;S.q.a.push(pick===it[1]);render();return;}
+ if(d.qnext!==undefined){S.q.i++;S.q.pick=null;render();return;}
+ if(d.qreset!==undefined){S.q={i:0,a:[],pick:null};render();return;}
+ if(d.flag!==undefined){const j=+d.flag;if(S.fl.done)return;S.fl.sel=S.fl.sel.includes(j)?S.fl.sel.filter(x=>x!==j):S.fl.sel.concat(j);render();return;}
+ if(d.flagcheck!==undefined){S.fl.done=true;render();return;}
+ if(d.gi!==undefined){const i=+d.gi,j=+d.gc;S.g[i]={pick:j,ok:j===gram[i][2]};render();return;}
+ if(d.dsay!==undefined){say(dict[+d.dsay]);return;}
+ if(d.dcheck!==undefined){const i=+d.dcheck;const v=document.getElementById('dict'+i).value;const ok=norm(v)===norm(dict[i]);S.d[i]={v,ok};document.getElementById('dres'+i).innerHTML=ok?'<span style="color:var(--real)">✓ Correct!</span>':'Not exactly. Listen again.';return;}
+ if(d.sv!==undefined){S.sv[+d.sv]=+d.sj;render();return;}
+ if(d.sv2!==undefined){S.sv2[+d.sv2]=+d.sj;render();return;}
+ if(d.listen){say(document.getElementById(d.listen).innerText);return;}
+ if(d.warm!==undefined){S.warm[d.warm]=d.v==='1';render();return;}
+ if(d.ml!==undefined||d.mr!==undefined){
+  const id=d.ml||d.mr;const m=S.M[id];
+  if(d.ml!==undefined)m.sel.l=+d.i;else m.sel.r=+d.i;
+  if(m.sel.l!==null&&m.sel.r!==null){
+   if(m.sel.l===m.sel.r)m.done.push(m.sel.l);
+   else{m.bad=[m.sel.l,m.sel.r];setTimeout(()=>{m.bad=null;render();},700);}
+   m.sel={l:null,r:null};
+  }
+  render();return;
+ }
+ if(d.clue!==undefined){S.p[+d.clue].clue++;render();return;}
+ if(d.v!==undefined&&d.val!==undefined){S.p[+d.v].v=d.val==='1';render();return;}
+ if(d.r!==undefined){const p=S.p[+d.r],j=+d.j;p.r=p.r.includes(j)?p.r.filter(x=>x!==j):p.r.concat(j);render();return;}
+ if(d.check!==undefined){S.p[+d.check].done=true;render();return;}
+ if(d.w!==undefined){
+  const si=+d.w,wi=+d.wi;const k=si+'-'+wi;
+  if(warn[si].w.includes(wi))S.words[k]='ok';else{S.words[k]='bad';setTimeout(()=>{delete S.words[k];if(steps[S.step].n==='Spot the fake')render();},600);}
+  render();return;
+ }
+ if(d.topic){S.topic=d.topic;render();return;}
+ if(t.hasAttribute('data-timer')){
+  if(tick)return;
+  tick=setInterval(()=>{S.tm=Math.max(0,S.tm-1);const el=$('#timer');if(el)el.textContent=Math.floor(S.tm/60)+':'+String(S.tm%60).padStart(2,'0');if(S.tm===0){clearInterval(tick);tick=null;}},1000);return;
+ }
+ if(t.hasAttribute('data-timer-reset')){clearInterval(tick);tick=null;S.tm=180;const el=$('#timer');if(el)el.textContent='3:00';return;}
+ if(d.eth!==undefined){S.eth[d.eth]=+d.j;render();return;}
+});
+render(true);
+</script>
+<script type="application/json" id="lesson-meta">
+{
+ "title": "Real or Fake?",
+ "topic": "Правда чи фейк: перевіряємо пости",
+ "grammar": "has / have, is / are, can / can't у фактах",
+ "tags": [
+  "Розмова",
+  "Лексика",
+  "Аудіювання"
+ ],
+ "words": [
+  {
+   "en": "source",
+   "uk": "джерело",
+   "ex": "Check the source first."
+  },
+  {
+   "en": "proof",
+   "uk": "доказ",
+   "ex": "Never share a post without proof."
+  },
+  {
+   "en": "hoax",
+   "uk": "фейк, містифікація",
+   "ex": "The spaghetti trees story was a hoax."
+  },
+  {
+   "en": "myth",
+   "uk": "міф",
+   "ex": "The Great Wall story is a myth."
+  },
+  {
+   "en": "believe",
+   "uk": "вірити",
+   "ex": "Many people believe fake posts."
+  },
+  {
+   "en": "share",
+   "uk": "поширювати, ділитися",
+   "ex": "I often share posts with my friends."
+  }
+ ]
+}
+</script>
+</body>
+</html>
