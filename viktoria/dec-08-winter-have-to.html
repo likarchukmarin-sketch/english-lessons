@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Winter Exchange 2 – have to / must</title>
+<style>
+:root{--bg:#e9f1f6;--panel:#ffffff;--panel2:#f1f6fa;--line:#cfdde8;--ink:#17293a;--muted:#5f7387;--green:#1f5f8b;--green2:#2a86b8;--blush:#d4e8f5;--gold:#d98a2b;--ok:#2c8a66;--bad:#c4473d}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif;line-height:1.55}
+header{position:sticky;top:0;z-index:30;background:rgba(233,241,246,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top{max-width:960px;margin:0 auto;padding:10px 18px 6px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{font-weight:800;color:var(--green)}.brand span{color:var(--gold)}
+.voice{font-size:.74rem;color:var(--muted);display:flex;gap:6px;align-items:center}
+.voice select{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:3px 6px;max-width:220px;font-size:.74rem}
+.steps{max-width:960px;margin:0 auto;padding:0 18px 10px;display:flex;gap:6px;overflow-x:auto}
+.dot{flex:1 0 auto;min-width:96px;border:0;border-radius:8px;background:#fff;color:var(--muted);padding:7px 10px;font:inherit;font-size:.8rem;cursor:pointer;border-bottom:3px solid var(--line);text-align:center}
+.dot.done{border-color:var(--green2);color:var(--green)}
+.dot.now{background:var(--blush);color:var(--ink);border-color:var(--green);font-weight:700}
+main{max-width:960px;margin:0 auto;padding:22px 18px 100px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:18px;box-shadow:0 2px 0 rgba(23,41,58,.03)}
+.tag{display:inline-block;font-family:ui-monospace,Consolas,monospace;font-size:.72rem;letter-spacing:.14em;color:var(--green);border:1px solid var(--green);border-radius:4px;padding:2px 8px;margin-bottom:10px}
+h1,h2,h3{margin:0 0 8px;line-height:1.2}h1{font-size:2.1rem;color:var(--green)}h2{font-size:1.45rem}h3{font-size:1.05rem}
+.lead{font-size:1.1rem}.ua{color:var(--muted);font-size:.86rem}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{border:0;border-radius:10px;padding:10px 20px;font:inherit;font-weight:700;cursor:pointer;background:var(--green);color:#fff;transition:.15s}
+.btn:hover{filter:brightness(1.12)}.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}.btn.ghost:hover{border-color:var(--green)}
+.btn.sm{padding:6px 12px;font-size:.82rem}.btn[disabled]{opacity:.45;cursor:default;filter:none}
+.chip{border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:999px;padding:7px 14px;font:inherit;cursor:pointer;transition:.15s}
+.chip:hover{border-color:var(--green)}
+.chip.on{background:var(--green);color:#fff;border-color:var(--green);font-weight:700}
+.chip.ok{background:#dff1e8;border-color:var(--ok);color:#14513a;font-weight:700}
+.chip.bad{background:#f8dedb;border-color:var(--bad);color:#8e2a22}
+.chip.blk{display:block;width:100%;text-align:left;border-radius:12px;margin-bottom:6px}
+.nav{display:flex;justify-content:space-between;margin-top:6px}
+.frame{border-left:4px solid var(--green);background:var(--panel2);border-radius:0 10px 10px 0;padding:12px 16px;margin:14px 0}
+.frame u{display:inline-block;min-width:80px;text-decoration:none;border-bottom:2px solid var(--green);margin:0 3px}
+.sentence{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:8px 0;font-size:1.1rem}
+.sign{display:inline-block;background:#fff;border:2px solid var(--ink);border-radius:6px;padding:2px 10px;font-weight:800;letter-spacing:.06em;font-size:.82rem;margin-bottom:6px;text-transform:uppercase}
+.sign.red{border-color:var(--bad);color:var(--bad)}.sign.grn{border-color:var(--ok);color:var(--ok)}.sign.blu{border-color:#2b5ea7;color:#2b5ea7}
+.mail{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:16px 20px;font-size:1.06rem;line-height:1.7}
+.mail .hd{color:var(--muted);font-size:.85rem;border-bottom:1px solid var(--line);margin-bottom:10px;padding-bottom:8px}
+.mail p{margin:0 0 10px}
+.vw{border-bottom:2px dotted var(--gold);font-weight:600}
+table.mt{width:100%;border-collapse:collapse;font-size:.98rem}
+table.mt th{text-align:left;font-size:.75rem;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;padding:6px 8px;border-bottom:2px solid var(--line)}
+table.mt td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+table.mt td:first-child{font-weight:800;color:var(--green);font-size:1.05rem;white-space:nowrap}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.tile{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 12px;font:inherit;font-size:1.05rem;cursor:pointer;box-shadow:0 2px 0 var(--line)}
+.tile.used{opacity:.3}
+.line{min-height:48px;border:2px dashed var(--line);border-radius:10px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;background:var(--panel2)}
+.line .tile{background:var(--blush)}
+.w{cursor:pointer;border-radius:6px;padding:0 3px}.w:hover{background:var(--blush)}.w.bad{background:#f8dedb}.w.ok{background:#dff1e8;font-weight:800;color:#14513a}
+.score{font-size:2rem;font-weight:800;color:var(--green)}
+.scn{background:var(--blush);border-radius:14px;padding:18px 20px;margin:12px 0}
+.scn h3{font-size:1.25rem;color:var(--green)}
+.scn p{margin:6px 0}
+.pill{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:999px;padding:2px 12px;margin:3px 4px 3px 0;font-size:.9rem}
+.poster{border:2px solid var(--green);border-radius:14px;padding:16px 20px;background:#fff;margin-top:12px}
+.poster h3{color:var(--green);text-transform:uppercase;letter-spacing:.08em}
+.poster li{margin:4px 0}
+.ill{border-radius:14px;overflow:hidden;margin:0 0 14px;line-height:0}
+.ill svg{width:100%;height:auto;display:block}
+.check label{display:block;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.two .chip{text-align:center;border-radius:12px;padding:10px 8px}
+@media(max-width:640px){h1{font-size:1.6rem}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top"><div class="brand">WINTER <span>EXCHANGE</span> · part 2</div><div class="voice">Voice <select id="voice"></select></div></div>
+  <div class="steps" id="steps"></div>
+</header>
+<main id="stage"></main>
+
+<script>
+/* ---------- ILLUSTRATIONS (original SVG) ---------- */
+const rnd=seed=>{let s=seed;return()=>{s=(s*9301+49297)%233280;return s/233280};};
+const snow=(n,w,h,seed)=>{const r=rnd(seed);return Array.from({length:n},()=>`<circle cx="${(r()*w).toFixed(0)}" cy="${(r()*h).toFixed(0)}" r="${(r()*2+1).toFixed(1)}" fill="#fff" opacity="${(r()*.5+.4).toFixed(2)}"/>`).join('');};
+const pine=(x,y,s,c)=>`<g transform="translate(${x} ${y}) scale(${s})"><polygon points="0,-78 20,-44 10,-44 28,-14 -28,-14 -10,-44 -20,-44" fill="${c||'#2f5d57'}"/><polygon points="0,-78 8,-62 -8,-62" fill="#f4f9fc" opacity=".9"/><polygon points="-10,-44 10,-44 20,-44 14,-50 -14,-50" fill="#f4f9fc" opacity=".55"/><rect x="-4" y="-14" width="8" height="14" fill="#5b4636"/></g>`;
+const house=(x,y,w,h,body,roof)=>`<g transform="translate(${x} ${y})"><rect x="0" y="${-h}" width="${w}" height="${h}" fill="${body}"/><polygon points="-6,${-h} ${w/2},${-h-w*.32} ${w+6},${-h}" fill="${roof}"/><polygon points="-6,${-h} ${w/2},${-h-w*.32} ${w+6},${-h} ${w+2},${-h-3} ${w/2},${-h-w*.32-5} 2,${-h-3}" fill="#f4f9fc"/><rect x="${w*.18}" y="${-h*.7}" width="${w*.22}" height="${h*.3}" rx="2" fill="#ffd27a"/><rect x="${w*.6}" y="${-h*.7}" width="${w*.22}" height="${h*.3}" rx="2" fill="#ffd27a"/><rect x="${w*.42}" y="${-h*.38}" width="${w*.16}" height="${h*.38}" fill="#6a4a3a"/></g>`;
+const svg=(vb,body)=>`<div class="ill"><svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">${body}</svg></div>`;
+function heroScene(){
+ return svg('0 0 800 230',`<defs><linearGradient id="hs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#27496d"/><stop offset="1" stop-color="#a9c9e3"/></linearGradient></defs>
+ <rect width="800" height="230" fill="url(#hs)"/>
+ <circle cx="650" cy="62" r="46" fill="#f7efd0" opacity=".25"/><circle cx="650" cy="62" r="28" fill="#f7efd0"/>
+ <path d="M0 150 Q120 110 240 140 T480 130 T800 140 V230 H0Z" fill="#c9dcec"/>
+ <path d="M0 175 Q160 140 320 168 T620 160 T800 172 V230 H0Z" fill="#eef5fa"/>
+ ${house(70,176,64,46,'#c9785a','#6b4a5a')}${house(170,170,52,38,'#8aa4bf','#4f5f78')}${house(560,172,70,50,'#d6a35c','#7a5a4f')}${house(660,176,56,40,'#9aa9c4','#5a5f7a')}
+ ${pine(290,185,.9)}${pine(330,190,.7,'#3a6c64')}${pine(470,182,1)}${pine(520,188,.75,'#3a6c64')}${pine(760,190,.9)}${pine(30,195,.8)}
+ <rect y="196" width="800" height="34" fill="#f4f9fc"/>
+ ${snow(70,800,200,7)}`);
+}
+function rinkScene(){
+ return svg('0 0 800 230',`<defs><linearGradient id="rs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe3f2"/><stop offset="1" stop-color="#eef5fa"/></linearGradient></defs>
+ <rect width="800" height="230" fill="url(#rs)"/>
+ ${pine(80,120,1.1)}${pine(140,125,.8,'#3a6c64')}${pine(700,118,1.15)}${pine(640,126,.8,'#3a6c64')}${pine(760,130,.9)}
+ <rect y="120" width="800" height="110" fill="#f6fafc"/>
+ <ellipse cx="400" cy="172" rx="250" ry="48" fill="#b98a5a"/><ellipse cx="400" cy="170" rx="240" ry="42" fill="#d7ecf8" stroke="#8fb6d1" stroke-width="2"/>
+ <path d="M220 172 Q400 140 580 170" fill="none" stroke="#fff" stroke-width="2" opacity=".8"/><path d="M250 184 Q400 200 560 180" fill="none" stroke="#fff" stroke-width="2" opacity=".7"/><path d="M300 160 Q420 150 520 165" fill="none" stroke="#9cc4de" stroke-width="1.5"/>
+ <g transform="translate(330 150)"><circle cx="0" cy="-26" r="7" fill="#f0c9a8"/><rect x="-7" y="-19" width="14" height="22" rx="5" fill="#d0584a"/><rect x="-8" y="-21" width="16" height="4" rx="2" fill="#f3e6c8"/><path d="M-6 3 L-12 18 M6 3 L12 14" stroke="#2c3e50" stroke-width="3" stroke-linecap="round"/><path d="M-18 19 H-6 M8 15 H20" stroke="#8aa4bf" stroke-width="2"/></g>
+ <g transform="translate(450 164)"><circle cx="0" cy="-26" r="7" fill="#e5b896"/><rect x="-7" y="-19" width="14" height="22" rx="5" fill="#2a86b8"/><rect x="-8" y="-21" width="16" height="4" rx="2" fill="#ffd27a"/><path d="M-6 3 L-10 17 M6 3 L10 17" stroke="#2c3e50" stroke-width="3" stroke-linecap="round"/><path d="M-16 18 H-4 M4 18 H16" stroke="#8aa4bf" stroke-width="2"/></g>
+ <path d="M60 60 Q400 20 740 60" fill="none" stroke="#6a5a4f" stroke-width="1.5"/>${[100,180,260,340,420,500,580,660,720].map((x,i)=>`<circle cx="${x}" cy="${[52,41,35,31,30,31,35,41,50][i]}" r="5" fill="${i%2?'#ffd27a':'#ff9a7a'}"/>`).join('')}
+ ${snow(50,800,230,3)}`);
+}
+function marketScene(){
+ const stall=(x,c1,c2)=>`<g transform="translate(${x} 120)"><rect x="6" y="40" width="148" height="60" fill="#8a6a50"/><rect x="0" y="0" width="160" height="40" fill="${c1}"/>${[0,1,2,3,4,5,6,7].map(i=>i%2?`<rect x="${i*20}" y="0" width="20" height="40" fill="${c2}"/>`:'').join('')}<path d="M0 40 q10 12 20 0 q10 12 20 0 q10 12 20 0 q10 12 20 0 q10 12 20 0 q10 12 20 0 q10 12 20 0 q10 12 20 0" fill="${c1}"/><rect x="20" y="52" width="120" height="14" fill="#f4f9fc" opacity=".85"/><circle cx="40" cy="48" r="5" fill="#ffd27a"/><circle cx="80" cy="48" r="5" fill="#ffb59a"/><circle cx="120" cy="48" r="5" fill="#ffd27a"/></g>`;
+ return svg('0 0 800 230',`<defs><linearGradient id="ms" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d4a6e"/><stop offset="1" stop-color="#7ea5c7"/></linearGradient></defs>
+ <rect width="800" height="230" fill="url(#ms)"/>
+ ${stall(40,'#c7473d','#f4f9fc')}${stall(320,'#2f7a63','#f4f9fc')}${stall(600,'#c7473d','#f4f9fc')}
+ <path d="M0 40 Q200 80 400 40 T800 40" fill="none" stroke="#e8dcc0" stroke-width="1.5"/>${Array.from({length:21},(_,i)=>{const x=i*40;const y=40+Math.sin(i/20*Math.PI*2*2)*0;return `<circle cx="${x}" cy="${i%2?58:44}" r="4.5" fill="${['#ffd27a','#ff9a7a','#fff3c2'][i%3]}"/>`}).join('')}
+ <rect y="205" width="800" height="25" fill="#f4f9fc"/>
+ ${snow(80,800,210,11)}`);
+}
+function cozyScene(){
+ return svg('0 0 800 230',`<rect width="800" height="230" fill="#efe3d6"/>
+ <rect x="240" y="18" width="320" height="170" rx="6" fill="#fff"/><rect x="254" y="32" width="292" height="142" fill="#25456b"/>
+ <path d="M254 174 L546 174 L546 150 Q480 130 400 148 T254 146Z" fill="#eaf3fa"/>${pine(330,160,.8)}${pine(470,162,.65,'#3a6c64')}
+ <circle cx="500" cy="64" r="12" fill="#f7efd0"/>
+ <svg x="254" y="32" width="292" height="142" viewBox="0 0 292 142">${snow(60,292,142,5)}</svg>
+ <line x1="400" y1="32" x2="400" y2="174" stroke="#fff" stroke-width="6"/><line x1="254" y1="103" x2="546" y2="103" stroke="#fff" stroke-width="6"/>
+ <path d="M200 10 H250 Q262 100 240 200 H200Z" fill="#d97a5a"/><path d="M600 10 H550 Q538 100 560 200 H600Z" fill="#d97a5a"/>
+ <rect x="226" y="188" width="348" height="12" rx="3" fill="#b98a5a"/>
+ <g transform="translate(330 150)"><rect x="0" y="0" width="34" height="38" rx="6" fill="#f4f9fc"/><rect x="0" y="12" width="34" height="8" fill="#c7473d"/><path d="M34 8 q16 0 16 14 q0 12 -16 12" fill="none" stroke="#f4f9fc" stroke-width="5"/><path d="M10 -6 q-6 -10 0 -18 M20 -6 q-6 -10 0 -18 M30 -6 q-6 -10 0 -18" fill="none" stroke="#b9a58f" stroke-width="2.5" stroke-linecap="round" opacity=".8"/></g>
+ <g transform="translate(420 168)"><rect x="0" y="0" width="30" height="20" rx="3" fill="#8aa4bf"/><rect x="4" y="-12" width="22" height="14" rx="2" fill="#c0392b"/></g>
+ <rect y="200" width="800" height="30" fill="#c9a784"/>`);
+}
+const skateIcon=`<svg viewBox="0 0 64 64" width="44" height="44" aria-hidden="true"><path d="M14 8h16v22l22 8v10H12z" fill="#1f5f8b"/><rect x="8" y="48" width="48" height="4" rx="2" fill="#8aa4bf"/><path d="M14 8h16v8H14z" fill="#d4e8f5"/></svg>`;
+
+/* ---------- DATA (new) ---------- */
+const recapTF=[
+ ['After must we use the base verb: “You must wear a hat.”',true],
+ ['We can say: “She cans skate.”',false],
+ ['“mustn’t” means: it is forbidden.',true],
+ ['“should” means: it is a rule.',false],
+ ['“Do I can use my phone?” is a correct question.',false],
+ ['“can’t” can mean: you are not allowed.',true],
+ ['We can say: “He should to go home.”',false],
+ ['“shouldn’t” means: it is a bad idea.',true]
+];
+const recapGap=[
+ ['___ I sit here? (permission)',['Must','Can','Should'],1],
+ ['You ___ have a ticket. It is a rule.',["mustn't",'must','can'],1],
+ ['You ___ eat snow. It is not clean. (advice)',["shouldn't","can't",'must'],0],
+ ['He ___ play the guitar really well. (ability)',['must','should','can'],2],
+ ['You ___ cross the road on a red light.',['must',"mustn't",'should'],1],
+ ['It is minus ten. You ___ wear a hat. (advice)',['should','must',"mustn't"],0]
+];
+const recapQ=[
+ ['What is the weather like today?','Today it is… · It is minus… · There is snow / no snow.'],
+ ['What do you usually do on winter weekends?','At the weekend I usually… · I often…'],
+ ['Which rule from the last lesson is the most useful for you?','I think … is useful because…'],
+ ['Do you have any plans for the weekend?','I\'m going to… · I want to…']
+];
+const vocab=[['optional','you can choose; not necessary'],['ticket','a paper or a code you need to enter a place'],['chore','a boring job at home'],['stall','a small shop at a market'],['crowded','with a lot of people'],['queue','a line of people who wait']];
+const vOrder=[3,0,5,1,4,2];
+const tf=[['The bus leaves at 8:30.',true],['You have to bring money to the market.',false],['You have to wear warm boots.',true],['Emma has to go to school on Sunday.',false],['Emma has to wash the dishes on Sunday.',true],['Skating on Sunday is optional.',true]];
+const tryit=[
+ {q:'Entry to the market is free for students. Nobody asks for money.',o:["You mustn't pay.","You don't have to pay.",'You have to pay.'],a:1},
+ {q:'It is forbidden to take dogs into the food area.',o:["You mustn't take dogs there.","You don't have to take dogs there.",'You have to take dogs there.'],a:0},
+ {q:"There is no school on Sunday. Emma can stay at home.",o:['Emma has to go to school on Sunday.',"Emma doesn't have to go to school on Sunday.","Emma mustn't go to school on Sunday."],a:1},
+ {q:"Emma's mum says: “Wash the dishes after dinner. It is your job.”",o:['Emma has to wash the dishes.',"Emma doesn't have to wash the dishes.","Emma can't wash the dishes."],a:0},
+ {q:'The bus leaves at 8:30. If you are late, it goes without you.',o:['You have to be on time.',"You don't have to be on time.",'You can be late.'],a:0},
+ {q:'A helmet is a good idea for adults, but the rink does not ask for it.',o:['Adults have to wear a helmet.',"Adults don't have to wear a helmet.","Adults mustn't wear a helmet."],a:1},
+ {q:"Emma's friend Alex asks if he must bring his own skates. Emma has a spare pair. What do you ask?",o:['Does Alex have to bring skates?','Alex have to bring skates?','Do Alex has to bring skates?'],a:0},
+ {q:'Mum has a surprise present. Nobody can tell her about it. It is a secret!',o:["You mustn't tell Mum.","You don't have to tell Mum.",'You have to tell Mum.'],a:0}
+];
+const signs2=[
+ ['ENTRY FREE','grn','You ___ pay to enter.',["don't have to","mustn't",'have to'],0],
+ ['NO ENTRY','red','You ___ go in.',["don't have to","mustn't",'have to'],1],
+ ['TICKETS REQUIRED','red','You ___ buy a ticket.',['have to',"mustn't","don't have to"],0],
+ ['HELMET OPTIONAL FOR ADULTS','blu','Adults ___ wear a helmet.',["don't have to",'have to',"mustn't"],0],
+ ['NO PHOTOS IN THE MUSEUM','red','Visitors ___ take photos.',['have to',"don't have to","mustn't"],2],
+ ['STUDENTS: SHOW YOUR ID CARD','red','Students ___ show an ID card.',['have to',"mustn't","don't have to"],0],
+ ['TAKE A TRAY IF YOU WANT ONE','blu','You ___ take a tray.',["don't have to",'have to',"mustn't"],0],
+ ['STAFF ONLY','red','Students ___ enter.',["mustn't",'have to',"don't have to"],0]
+];
+const hasGap=[
+ ['Emma ___ wash the dishes every Sunday.',['has to','have to','has'],0],
+ ['My brother ___ clean the stairs.',['have to','has to','must to'],1],
+ ['We ___ go to school on Saturday. It is a day off.',["doesn't have to","don't have to","mustn't"],1],
+ ['She ___ get up early on Sunday.',["don't have to","hasn't to","doesn't have to"],2],
+ ['___ I have to wear a hat?',['Do','Does','Am'],0],
+ ['___ your dad have to work on Saturday?',['Do','Is','Does'],2]
+];
+const eh2=[
+ [['She','have','to','go','early.'],1,['She has to go early.','She have to goes early.','She has go early.'],0],
+ [['He',"doesn't",'has','to','pay.'],2,["He doesn't have to pay.","He don't have to pay.","He doesn't has to pays."],0],
+ [['Does','she','has','to','wash','the','dishes?'],2,['Does she has to wash the dishes?','Does she have to wash the dishes?','Do she have to wash the dishes?'],1],
+ [['I','have','to','getting','up','early.'],3,['I have to get up early.','I have to gets up early.','I has to get up early.'],0],
+ [['They',"doesn't",'have','to','pay.'],1,["They doesn't have to pay.","They don't have to pay.","They don't has to pay."],1],
+ [['You',"don't",'have','to','go','in!','It','is','forbidden.'],[1,2,3],["You don't must go in! It is forbidden.","You mustn't go in! It is forbidden.","You haven't to go in! It is forbidden."],1]
+];
+const jobs=[
+ {q:'“She has to prepare lessons. She doesn’t have to wear a uniform. She has to be patient.” Who is it?',o:['a pilot','a teacher','a chef'],a:1},
+ {q:'“He has to wear a uniform. He mustn’t be late for work. He doesn’t have to work in an office.” Who is it?',o:['a pilot','a dentist','a waiter'],a:0},
+ {q:'“He has to get up early to buy food. He has to wear a white hat. He doesn’t have to talk to many customers.” Who is it?',o:['a teacher','a chef','a pilot'],a:1},
+ {q:'“She has to watch the swimmers. She mustn’t look at her phone. She doesn’t have to wear shoes at work.” Who is it?',o:['a vet','a lifeguard','a taxi driver'],a:1},
+ {q:'“He has to work a lot in December. He doesn’t have to work in summer. He has to visit every house in one night.” Who is it?',o:['a postman','a farmer','Santa Claus'],a:2},
+ {q:'“He doesn’t have to wear a suit. He has to think a lot. He has to sit at a computer.” Who is it?',o:['a chef','a lifeguard','a programmer'],a:2}
+];
+const myJobs=['a doctor','a footballer','a bus driver','a photographer','a streamer','a police officer'];
+const quick=[
+ ['You ___ pay. The museum is free on Sundays.',["don't have to","mustn't",'have to'],0],
+ ['You ___ run on the ice. It is dangerous.',["mustn't","don't have to",'have to'],0],
+ ['Emma ___ clean the stairs today. It is her turn.',["doesn't have to",'has to',"mustn't"],1],
+ ['___ she have to wear a uniform?',['Do','Does','Is'],1],
+ ['You ___ wear a hat. It is optional.',["don't have to","mustn't",'have to'],0],
+ ['We ___ be at the stop at 8:30. The bus leaves!',["don't have to","can't",'have to'],2]
+];
+const plans=['A school day','A perfect Sunday','A day in December'];
+const selfLines=["I know the difference: mustn't = forbidden, don't have to = not necessary.",'I can say what I have to do every week.','I can use has to / doesn\'t have to with he / she.','I can ask: Do I have to…? Does she have to…?'];
+
+const build=['Can I rent skates here?','You should wear a warm hat.',"Students mustn't run on the ice.",'What time must I leave?','Should I bring gloves?'];
+const vmText="Hi, it's Emma's mum. Tonight we are going to the Christmas market. Please be at the door at five forty-five, because we leave at six. You must wear your warm boots, because the street is very slippery. You can borrow Emma's red scarf. You shouldn't eat dinner before we go, because there is a lot of food at the market. And you mustn't be late: the bus doesn't wait! See you soon.";
+const vmQ=[
+ {q:'Where are you going tonight?',o:['To the ice rink','To the Christmas market','To school'],a:1},
+ {q:'What time do you leave?',o:['At 5:45','At six','At seven'],a:1},
+ {q:'Why must you wear boots?',o:['The street is slippery.','It is a school rule.','It is a party.'],a:0},
+ {q:'What can you borrow?',o:["Emma's red scarf","Emma's skates","Emma's gloves"],a:0},
+ {q:"Why shouldn't you eat dinner first?",o:['There is no time.','There is a lot of food at the market.',"You don't like dinner."],a:1},
+ {q:"What mustn't you do?",o:['Be late','Wear boots','Eat'],a:0}
+];
+const pairs=[
+ {audio:"You mustn't walk on the lake.",o:['You must walk on the lake.',"You mustn't walk on the lake."],a:1},
+ {audio:'She should wear gloves.',o:['She should wear gloves.',"She shouldn't wear gloves."],a:0},
+ {audio:'I need my gloves.',o:['I need my glasses.','I need my gloves.'],a:1},
+ {audio:'It is minus ten today.',o:['It is plus ten today.','It is minus ten today.'],a:1},
+ {audio:"You can't go in.",o:['You can go in.',"You can't go in."],a:1}
+];
+const scen=[
+ {t:'At the ice rink',p:'It is Saturday afternoon. You are at the ice rink with your host family. Your new friend Alex has never skated before. You know all the rules.',task:'Tell Alex: one thing he must do, one thing he mustn\'t do, one thing he should do and one thing he can do.',w:['helmet','gloves','slippery','rent'],me:'Teacher: Alex (asks “Why?” and “What if I fall?”).'},
+ {t:'At the Christmas market',p:'You and your host sister are at the Christmas market. Your friend from Ukraine is on a video call and asks: “What can I do there? What should I try?”',task:'Describe what people can do there, what they should try and what they mustn\'t forget.',w:['hot chocolate','lights','gifts','crowd'],me:'Teacher: your friend from Ukraine.'},
+ {t:'A snowy morning',p:'It is 7:15 and you are late. Your host mum asks: “Are you ready?” She has a lot of rules about winter mornings.',task:'Answer her. Say what you must do before you leave and what you mustn\'t forget. Ask her two questions with Can I…? and Should I…?',w:['boots','hat','bus','forecast'],me:'Teacher: host mum.'},
+ {t:'A snow day',p:'School is closed because of the snow. Your friend calls and asks: “What can we do today? What should we do outside? What shouldn\'t we do?”',task:'Make a plan for the day. Use can, should and shouldn\'t.',w:['frozen','slippery','sledge','hot tea'],me:'Teacher: your friend.'},
+ {t:'A ski resort',p:'Your class is at a ski resort. The instructor is strict and asks if you know the rules.',task:'Ask the instructor three questions: Can I…? Must I…? Should I…? Then repeat two rules.',w:['helmet','rent','lift','forecast'],me:'Teacher: the instructor.'},
+ {t:'On the school bus',p:'A new student from another country sits next to you on the bus. It is her first winter here.',task:'Give her advice about winter in your city: three things she should or shouldn\'t do and two rules she must follow.',w:['gloves','slippery','frozen','forecast'],me:'Teacher: the new student.'}
+];
+const polM=['wear a warm hat','arrive on time','take off wet boots','listen to the teacher','be kind to other students'];
+const polN=['throw snowballs at people','walk on thin ice','run on the ice','go out with wet hair','leave the door open'];
+const polS=['drink hot tea','wear two pairs of socks','sleep eight hours','take a warm jacket','walk slowly on the ice'];
+/* ---------- STATE ---------- */
+let S;
+const fresh=()=>{S={step:0,rt:{},rq:-1,M:{},tfa:{},G:{},MQ:{},show:{},eh:{},sb:{},sc:-1,pol:{m:[],n:[],s:[]},self:{},hw:null,job:null};};fresh();
+const $=(s,r=document)=>r.querySelector(s);
+
+/* ---------- SPEECH ---------- */
+let voices=[];
+function loadVoices(){voices=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));const sel=$('#voice');const prev=sel.value;
+ sel.innerHTML=voices.length?voices.map((v,i)=>`<option value="${i}">${v.name}</option>`).join(''):'<option>no English voice found</option>';
+ if(prev&&voices[prev])sel.value=prev;else{const i=voices.findIndex(v=>/Google US English/i.test(v.name));if(i>=0)sel.value=i;}}
+if('speechSynthesis' in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices;}
+function say(t,rate){if(!('speechSynthesis' in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);const v=voices[$('#voice').value];if(v){u.voice=v;u.lang=v.lang;}u.rate=rate||.9;speechSynthesis.speak(u);}
+const stopSay=()=>{if('speechSynthesis' in window)speechSynthesis.cancel();};
+
+/* ---------- HELPERS ---------- */
+const nav=l=>`<div class="nav">${S.step>0?`<button class="btn ghost" data-go="${S.step-1}">← Back</button>`:'<span></span>'}${S.step<steps.length-1?`<button class="btn" data-go="${S.step+1}">${l||'Next →'}</button>`:''}</div>`;
+const cnt=o=>Object.values(o||{}).filter(x=>x.ok).length;
+const listJoin=a=>a.length<=1?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
+
+function match(id,left,right,order){
+ const m=S.M[id]=S.M[id]||{sel:{l:null,r:null},done:[],bad:null};
+ return `<div style="display:grid;grid-template-columns:1fr 1.6fr;gap:10px"><div>${left.map((l,i)=>`<button class="chip blk ${m.done.includes(i)?'ok':m.sel.l===i?'on':m.bad&&m.bad[0]===i?'bad':''}" data-ml="${id}" data-i="${i}" ${m.done.includes(i)?'disabled':''}>${l}</button>`).join('')}</div>
+ <div>${order.map(j=>`<button class="chip blk ${m.done.includes(j)?'ok':m.sel.r===j?'on':m.bad&&m.bad[1]===j?'bad':''}" data-mr="${id}" data-i="${j}" ${m.done.includes(j)?'disabled':''}>${right[j]}</button>`).join('')}</div></div>`;
+}
+function gap(id,items,withSign){
+ const G=S.G[id]=S.G[id]||{};
+ return items.map((it,i)=>{
+  const sg=withSign?it[0]:null,col=withSign?it[1]:null,sen=withSign?it[2]:it[0],opts=withSign?it[3]:it[1],ans=withSign?it[4]:it[2];
+  const st=G[i];const parts=sen.split('___');
+  return `<div class="sentence">${sg?`<div class="sign ${col}">${sg}</div><br>`:''}${parts[0]}<b style="color:${st&&st.ok?'var(--ok)':'var(--green)'}">${st&&st.ok?opts[ans]:'___'}</b>${parts[1]||''}
+  <div class="row" style="margin-top:8px">${opts.map((o,j)=>`<button class="chip ${st&&st.ok?(j===ans?'ok':''):(st&&st.pick===j?'bad':'')}" data-gp="${id}" data-gi="${i}" data-gc="${j}" ${st&&st.ok?'disabled':''}>${o}</button>`).join('')}</div></div>`}).join('')
+  +`<p class="ua">Score: ${cnt(G)} / ${items.length}</p>`;
+}
+const MQS={mq1:tryit,mq2:vmQ,mq3:pairs,mq4:jobs};
+const GS={g0:recapGap,g1:signs2,g2:quick,g3:hasGap};
+const hit=(e,wi)=>[].concat(e[1]).includes(wi);
+function mq(id){
+ const items=MQS[id];const M=S.MQ[id]=S.MQ[id]||{};
+ return items.map((it,i)=>{const st=M[i];
+  const head=it.audio!==undefined?`<div class="row"><button class="btn sm" data-mqs="${id}:${i}">▶ Listen ${i+1}</button><span class="ua">Which sentence did you hear?</span></div>`:`<div>${it.q}</div>`;
+  return `<div class="sentence">${head}<div style="margin-top:8px">${it.o.map((o,j)=>`<button class="chip blk ${st&&st.ok?(j===it.a?'ok':''):(st&&st.pick===j?'bad':'')}" data-mq="${id}" data-i="${i}" data-j="${j}" ${st&&st.ok?'disabled':''}>${o}</button>`).join('')}</div></div>`}).join('')
+  +`<p class="ua">Score: ${cnt(M)} / ${items.length}</p>`;
+}
+
+
+const steps=[
+/* 0 RECAP */
+{n:'Recap',html:()=>{
+ const q=S.rq>=0?recapQ[S.rq%recapQ.length]:null;
+ return `<div class="card">
+  ${heroScene()}
+  <span class="tag">STEP 1 · RECAP</span>
+  <h1>Winter, part 2</h1>
+  <p class="lead">Last time you learned can, must and should. Let's remember. <span class="ua">Минулого разу ми розбирали can, must, should. Згадаємо.</span></p>
+  <h3>Right or wrong?</h3>
+  ${recapTF.map((t,i)=>{const a=S.rt[i];return `<div class="sentence">${t[0]}<div class="row" style="margin-top:8px">
+   <button class="chip ${a!==undefined&&a===true?(t[1]?'ok':'bad'):''}" data-rt="${i}" data-v="1">Right</button>
+   <button class="chip ${a!==undefined&&a===false?(!t[1]?'ok':'bad'):''}" data-rt="${i}" data-v="0">Wrong</button></div></div>`}).join('')}
+ </div>
+ <div class="card">
+  <span class="tag">MIXED PRACTICE</span>
+  <h3>Choose the best word</h3>
+  ${gap('g0',recapGap,false)}
+ </div>
+ <div class="card">
+  <span class="tag">TALK</span>
+  <h3>Winter small talk</h3>
+  <button class="btn" data-rq>${q?'Next question':'Ask me a question'}</button>
+  ${q?`<div class="scn"><h3 id="tq">${q[0]}</h3><button class="btn sm ghost" data-listen="tq">▶ Listen</button><p class="ua" style="margin-top:8px">Start with: ${q[1]}</p></div>`:''}
+ </div>${nav('Build sentences →')}`}},
+
+/* 6 BUILD */
+{n:'Build sentences',html:()=>{
+ return `<div class="card">
+  <span class="tag">STEP 2 · BUILD · from last time</span>
+  <h2>Put the words in order</h2>
+  <p class="lead">Click the words in the correct order. <span class="ua">Склади речення, натискаючи слова по порядку.</span></p>
+  ${build.map((b,i)=>{const w=b.split(' ');const tiles=w.slice().reverse();const st=S.sb[i]||{seq:[],ok:false};
+   return `<div class="sentence"><div class="line">${st.seq.map(k=>`<button class="tile" data-sbu="${i}" data-k="${k}">${tiles[k]}</button>`).join('')||'<span class="ua">Your sentence…</span>'}</div>
+   <div class="tiles">${tiles.map((t,k)=>`<button class="tile ${st.seq.includes(k)?'used':''}" data-sb="${i}" data-k="${k}" ${st.seq.includes(k)||st.ok?'disabled':''}>${t}</button>`).join('')}</div>
+   <div class="row"><button class="btn sm" data-sbc="${i}" ${st.ok?'disabled':''}>Check</button><button class="btn sm ghost" data-sbr="${i}" ${st.ok?'disabled':''}>Reset</button>
+   <span>${st.ok?'<span style="color:var(--ok);font-weight:700">✓ Correct!</span>':(st.bad?'<span style="color:var(--bad)">Not yet. Try again.</span>':'')}</span></div></div>`}).join('')}
+  <div class="frame"><b>Then ask the teacher:</b> Can I…? · Should I…? · What time must I…?</div>
+ </div>${nav('Listening →')}`}},
+
+/* 7 LISTEN */
+{n:'Listening',html:()=>{
+ return `<div class="card">
+  <span class="tag">STEP 3 · LISTEN · from last time</span>
+  <h2>A voicemail from your host mum</h2>
+  <p class="lead">Listen. Then answer the questions. You can listen again. <span class="ua">Послухай голосове і дай відповіді. Можна слухати кілька разів.</span></p>
+  <div class="row"><button class="btn" data-vm>▶ Listen</button><button class="btn ghost" data-vm="slow">▶ Slowly</button><button class="btn sm ghost" data-vmshow>${S.show.vm?'Hide text':'Show text'}</button></div>
+  ${S.show.vm?`<div class="mail" style="margin-top:12px">${vmText}</div>`:''}
+  <div style="margin-top:12px">${mq('mq2')}</div>
+</div>
+<div class="card">
+  <span class="tag">LISTEN</span>
+  <h3>Which one did you hear?</h3>
+  <p class="ua">Послухай і обери речення, яке почула.</p>
+  ${mq('mq3')}
+</div>${nav('Speak →')}`}},
+
+/* 8 SPEAK */
+{n:'Speak',html:()=>{
+ const sc=S.sc>=0?scen[S.sc%scen.length]:null;
+ const P=S.pol;
+ const pick=(k,arr,label)=>`<h3 style="margin-top:12px">${label} <span class="ua">(max 3)</span></h3><div class="row">${arr.map((a,i)=>`<button class="chip ${P[k].includes(i)?'on':''}" data-pol="${k}" data-pi="${i}">${a}</button>`).join('')}</div>`;
+ return `<div class="card">
+  ${marketScene()}
+  <span class="tag">STEP 4 · SPEAKING · A · from last time</span>
+  <h2>Role-play</h2>
+  <p class="lead">Draw a situation. Read it. Do the task. <span class="ua">Витягни ситуацію, прочитай і виконай завдання.</span></p>
+  <button class="btn" data-draw>${sc?'Next situation':'Draw a situation'}</button>
+  ${sc?`<div class="scn"><h3>${sc.t}</h3><p>${sc.p}</p><p><b>Task:</b> ${sc.task}</p><p>${sc.w.map(w=>`<span class="pill">${w}</span>`).join('')}</p><p class="ua">${sc.me}</p></div>
+  <div class="frame">You must <u></u>. · You mustn't <u></u>.<br>You should <u></u>. · You can <u></u>.</div>`:''}
+</div>
+<div class="card">
+  <span class="tag">SPEAKING · B</span>
+  <h2>Our winter rules</h2>
+  <p class="lead">Choose winter rules for students. Then read your poster aloud. <span class="ua">Вибери зимові правила для учнів і прочитай плакат вголос.</span></p>
+  ${pick('m',polM,'Students MUST…')}${pick('n',polN,"Students MUSTN'T…")}${pick('s',polS,'Students SHOULD…')}
+  <div class="poster"><h3>Our winter rules</h3>
+   <ul>${P.m.map(i=>`<li>Students <b>must</b> ${polM[i]}.</li>`).join('')}${P.n.map(i=>`<li>Students <b>mustn't</b> ${polN[i]}.</li>`).join('')}${P.s.map(i=>`<li>Students <b>should</b> ${polS[i]}.</li>`).join('')}
+   ${P.m.length+P.n.length+P.s.length===0?'<li class="ua">Choose some rules above…</li>':''}</ul></div>
+</div>${nav('New topic: have to →')}`}},
+
+/* 4 EMAIL 2 */
+{n:'New email',html:()=>{
+ return `<div class="card">
+  <span class="tag">STEP 5 · THE STORY CONTINUES</span>
+  <h2>Emma writes again</h2>
+  <p class="lead">It is Thursday. Emma sends you a plan for the weekend.<br><span class="ua">Четвер. Емма надсилає план на вихідні.</span></p>
+  ${marketScene()}
+  <div class="mail"><div class="hd">From: Emma · To: You · Subject: Saturday plan</div>
+   <div id="mail2">
+   <p>Hi!</p>
+   <p>I'm so happy that you're coming to the Christmas market with us on Saturday! Here is the plan. We have to get up early, because the bus leaves at 8:30. Dad has to drive to the station first, so we mustn't be late. You don't have to bring money: Mum is paying for the <span class="vw">tickets</span>. And you don't have to wear a helmet at the market, of course! But you have to wear warm boots, because the streets are very <span class="vw">crowded</span> and slippery.</p>
+   <p>My favourite <span class="vw">stall</span> sells hot apple juice, but there is always a long <span class="vw">queue</span>. I think it is worth waiting!</p>
+   <p>On Sunday we don't have to go to school, so we can sleep late. But I have to do my <span class="vw">chores</span> in the morning: I have to wash the dishes and my brother has to clean the stairs. In the afternoon we can go skating or stay at home. It's <span class="vw">optional</span>, so you can choose.</p>
+   <p>One more thing: you mustn't tell Mum about her Christmas present. It's a surprise!</p>
+   <p>See you soon,<br>Emma</p></div>
+   <div style="margin-top:6px"><button class="btn sm ghost" data-listen="mail2">▶ Listen</button></div></div>
+  <h3 style="margin-top:18px">True or false?</h3>
+  ${tf.map((t,i)=>{const a=S.tfa[i];return `<div class="sentence">${t[0]}<div class="row" style="margin-top:8px">
+   <button class="chip ${a!==undefined&&a===true?(t[1]?'ok':'bad'):''}" data-tf="${i}" data-v="1">True</button>
+   <button class="chip ${a!==undefined&&a===false?(!t[1]?'ok':'bad'):''}" data-tf="${i}" data-v="0">False</button></div></div>`}).join('')}
+  <div class="frame"><b>Look:</b> have to, has to, don't have to, mustn't. What is the difference?<br><span class="ua">Які речення про обов'язок? Яке про заборону? Яке про те, що не обов'язково?</span></div>
+ </div>
+ <div class="card"><span class="tag">WORDS FROM THE EMAIL</span>
+  <p class="ua">Слова підкреслені в листі пунктиром. Натисни слово, потім його значення.</p>${match('vocab',vocab.map(v=>v[0]),vocab.map(v=>v[1]),vOrder)}
+ </div>${nav('Learn the difference →')}`}},
+
+/* 5 RULE 2 */
+{n:'The rule',html:()=>`
+<div class="card">
+  <span class="tag">STEP 6 · THE GRAMMAR</span>
+  <div class="row">${skateIcon}<h2 style="margin:0">have to or mustn't?</h2></div>
+  <table class="mt" style="margin-top:10px"><tr><th>Phrase</th><th>Meaning</th><th>Example</th><th>Українською</th></tr>
+   <tr><td>have to / has to</td><td>it is necessary</td><td>We have to get up early. Emma has to wash the dishes.</td><td>треба, потрібно</td></tr>
+   <tr><td>don't / doesn't have to</td><td>it is NOT necessary: you can choose</td><td>You don't have to bring money.</td><td>не треба, не обов'язково</td></tr>
+   <tr><td>mustn't</td><td>forbidden</td><td>You mustn't tell Mum.</td><td>НЕ МОЖНА</td></tr>
+  </table>
+  <div class="frame"><b>Formula:</b> I / you / we / they <b>have to</b> + base verb · he / she / it <b>has to</b> + base verb<br>
+   No: I <b>don't</b> have to · She <b>doesn't</b> have to (not “doesn't has to”)<br>
+   Question: <b>Do</b> I have to…? <b>Does</b> she have to…? (not “Does she has to…?”)</div>
+  <div class="frame" style="border-color:var(--gold)"><b>Careful!</b> “don't have to” ≠ “mustn't”<br>
+   You <b>don't have to</b> wear a hat = можна й без шапки (не обов'язково).<br>
+   You <b>mustn't</b> wear a hat = шапку носити заборонено.<br>
+   <span class="ua">must і have to у стверджувальних реченнях майже однакові: You must / have to wear boots.</span></div>
+</div>
+<div class="card">
+  <span class="tag">TRY IT</span>
+  <h3>What would you say?</h3>
+  <p class="lead">Read the situation. Choose the best sentence. <span class="ua">Прочитай ситуацію й обери найкраще речення.</span></p>
+  ${mq('mq1')}
+</div>${nav('Practice →')}`},
+
+/* 6 SIGNS 2 */
+{n:'Signs',html:()=>`
+<div class="card">
+  ${rinkScene()}
+  <span class="tag">STEP 7 · MUSTN'T OR DON'T HAVE TO?</span>
+  <h2>Read the sign. Complete the sentence.</h2>
+  <p class="lead">Be careful: is it forbidden, necessary or optional? <span class="ua">Заборонено, потрібно чи не обов'язково?</span></p>
+  ${gap('g1',signs2,true)}
+  <div class="frame"><b>Say it:</b> At the market you have to <u></u> and you mustn't <u></u>. You don't have to <u></u>.</div>
+</div>${nav('Chores & mistakes →')}`},
+
+/* 7 CHORES */
+{n:'Chores & mistakes',html:()=>{
+ return `<div class="card">
+  <span class="tag">STEP 8 · HAS TO / HAVE TO</span>
+  <h2>Emma's family</h2>
+  <p class="lead">Choose the correct form. <span class="ua">Обери правильну форму (he/she → has to).</span></p>
+  ${gap('g3',hasGap,false)}
+</div>
+<div class="card">
+  <span class="tag">FIND THE MISTAKE</span>
+  <h2>Every sentence has one mistake</h2>
+  <p class="lead">Click the wrong word. Then choose the correct sentence. <span class="ua">Натисни хибне слово, потім обери правильне речення.</span></p>
+  ${eh2.map((e,i)=>{const st=S.eh[i]||{w:null,ok:false,found:false,pick:null};
+   return `<div class="sentence">${e[0].map((w,wi)=>`<span class="w ${st.found&&hit(e,wi)?'ok':st.bad===wi?'bad':''}" data-ew="${i}" data-wi="${wi}">${w}</span>`).join(' ')}
+   ${st.found?`<div style="margin-top:8px">${e[2].map((o,j)=>`<button class="chip blk ${st.ok?(j===e[3]?'ok':''):(st.pick===j?'bad':'')}" data-ep="${i}" data-pj="${j}" ${st.ok?'disabled':''}>${o}</button>`).join('')}</div>`:''}</div>`}).join('')}
+  <p class="ua">Score: ${Object.values(S.eh).filter(x=>x.ok).length} / ${eh2.length}</p>
+ </div>${nav('Guess the job →')}`}},
+
+/* 8 JOBS */
+{n:'Guess the job',html:()=>{
+ return `<div class="card">
+  <span class="tag">STEP 9 · GUESS THE JOB</span>
+  <h2>Who is it?</h2>
+  <p class="lead">Read the clues. Choose the job. <span class="ua">Прочитай підказки й обери професію.</span></p>
+  ${mq('mq4')}
+ </div>
+ <div class="card">
+  <span class="tag">YOUR TURN</span>
+  <h2>Now you give the clues</h2>
+  <p class="lead">Choose a job. Say three clues. The teacher guesses. <span class="ua">Обери професію, дай три підказки, викладач вгадує.</span></p>
+  <div class="row">${myJobs.map((j,i)=>`<button class="chip ${S.job===i?'on':''}" data-job="${i}">${j}</button>`).join('')}</div>
+  ${S.job!==null?`<div class="scn"><h3>${myJobs[S.job]}</h3><p>Say three clues:</p><div class="frame" style="background:#fff">He / She <b>has to</b> <u></u>.<br>He / She <b>doesn't have to</b> <u></u>.<br>He / She <b>mustn't</b> <u></u>.</div><p class="ua">Think: uniform? office? early morning? phone? money? tired?</p></div>`:''}
+ </div>${nav('Finish →')}`}},
+
+/* 9 CLOSE */
+{n:'Close',html:()=>{
+ const tot=cnt(S.G.g0)+cnt(S.MQ.mq1)+cnt(S.G.g1)+cnt(S.G.g3)+Object.values(S.eh).filter(x=>x.ok).length+cnt(S.MQ.mq4)+cnt(S.G.g2)+cnt(S.MQ.mq2)+cnt(S.MQ.mq3)+Object.values(S.sb).filter(x=>x.ok).length;
+ return `<div class="card">
+  <span class="tag">STEP 10 · QUICK CHECK</span>
+  <h2>Last six questions</h2>
+  ${gap('g2',quick,false)}
+</div>
+<div class="card check">
+  <span class="tag">SELF-CHECK</span>
+  ${selfLines.map((l,i)=>`<label><input type="checkbox" data-chk="${i}" ${S.self[i]?'checked':''}> ${l}</label>`).join('')}
+</div>
+<div class="card">
+  ${cozyScene()}
+  <span class="tag">HOMEWORK</span>
+  <h2>My day: have to or don't have to?</h2>
+  <p class="lead">Choose a day. Tell me about it. <span class="ua">Обери день і розкажи про нього.</span></p>
+  <div class="row">${plans.map((p,i)=>`<button class="chip ${S.hw===i?'on':''}" data-hw="${i}">${p}</button>`).join('')}</div>
+  ${S.hw!==null?`<div class="scn"><h3>${plans[S.hw]}</h3><p>Send me a voice message (1–2 minutes):</p><p>1) <b>Three things you have to do</b> on this day.<br>2) <b>Three things you don't have to do</b> (and you are happy about it!).<br>3) <b>Two things you can do</b> if you want.<br>4) <b>One thing you mustn't forget.</b></p></div>`:'<p class="ua">Обери день, щоб побачити завдання.</p>'}
+  <p class="ua">Today's score in the exercises: ${tot} correct answers.</p>
+</div>${nav()}`}}
+];
+
+/* ---------- RENDER ---------- */
+function renderSteps(){$('#steps').innerHTML=steps.map((s,i)=>`<button class="dot ${i===S.step?'now':i<S.step?'done':''}" data-go="${i}">${i+1}. ${s.n}</button>`).join('');}
+function render(top){stopSay();$('#stage').innerHTML=steps[S.step].html();renderSteps();if(top)window.scrollTo({top:0});}
+
+/* ---------- EVENTS ---------- */
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button,input,.w');if(!t)return;const d=t.dataset;
+ if(t.tagName==='INPUT'&&d.chk!==undefined){S.self[d.chk]=t.checked;return;}
+ if(d.go!==undefined){S.step=+d.go;render(true);return;}
+ if(d.listen){say(document.getElementById(d.listen).innerText);return;}
+  if(d.rt!==undefined){S.rt[d.rt]=d.v==='1';render();return;}
+ if(d.rq!==undefined){S.rq++;render();return;}
+ if(d.tf!==undefined){S.tfa[d.tf]=d.v==='1';render();return;}
+ if(d.ml!==undefined||d.mr!==undefined){
+  const id=d.ml||d.mr;const m=S.M[id];
+  if(d.ml!==undefined)m.sel.l=+d.i;else m.sel.r=+d.i;
+  if(m.sel.l!==null&&m.sel.r!==null){
+   if(m.sel.l===m.sel.r)m.done.push(m.sel.l);else{m.bad=[m.sel.l,m.sel.r];setTimeout(()=>{m.bad=null;render();},700);}
+   m.sel={l:null,r:null};
+  }
+  render();return;}
+ if(d.gp!==undefined){const G=S.G[d.gp],i=+d.gi,j=+d.gc;const it=GS[d.gp][i];const ans=d.gp==='g1'?it[4]:it[2];G[i]={pick:j,ok:j===ans};render();return;}
+ if(d.mq!==undefined){const i=+d.i,j=+d.j;S.MQ[d.mq][i]={pick:j,ok:j===MQS[d.mq][i].a};render();return;}
+ if(d.mqs!==undefined){const [id,i]=d.mqs.split(':');say(MQS[id][+i].audio,.8);return;}
+ if(d.vm!==undefined){say(vmText,d.vm==='slow'?.7:.9);return;}
+ if(d.vmshow!==undefined){S.show.vm=!S.show.vm;render();return;}
+ if(d.ew!==undefined){const i=+d.ew,wi=+d.wi;const st=S.eh[i]=S.eh[i]||{w:null,ok:false,found:false,pick:null};if(st.found)return;
+  if(hit(eh2[i],wi)){st.found=true;st.bad=null;}else{st.bad=wi;setTimeout(()=>{if(S.eh[i]&&S.eh[i].bad===wi){S.eh[i].bad=null;render();}},600);}
+  render();return;}
+ if(d.ep!==undefined){const i=+d.ep,j=+d.pj;const st=S.eh[i];st.pick=j;st.ok=j===eh2[i][3];render();return;}
+ if(d.sb!==undefined){const st=S.sb[d.sb]=S.sb[d.sb]||{seq:[],ok:false};st.seq.push(+d.k);st.bad=false;render();return;}
+ if(d.sbu!==undefined){const st=S.sb[d.sbu];if(!st||st.ok)return;st.seq=st.seq.filter(k=>k!==+d.k);render();return;}
+ if(d.sbr!==undefined){S.sb[d.sbr]={seq:[],ok:false};render();return;}
+ if(d.sbc!==undefined){const i=+d.sbc;const st=S.sb[i]=S.sb[i]||{seq:[],ok:false};const tiles=build[i].split(' ').reverse();
+  const s=st.seq.map(k=>tiles[k]).join(' ');st.ok=s===build[i];st.bad=!st.ok;render();return;}
+ if(d.draw!==undefined){S.sc=S.sc+1;render();return;}
+ if(d.pol!==undefined){const a=S.pol[d.pol],i=+d.pi;S.pol[d.pol]=a.includes(i)?a.filter(x=>x!==i):(a.length<3?a.concat(i):a);render();return;}
+ if(d.hw!==undefined){S.hw=+d.hw;render();return;}
+ if(d.job!==undefined){S.job=+d.job;render();return;}
+});
+render(true);
+</script>
+<script type="application/json" id="lesson-meta">{"title": "Winter Exchange 2: have to / must", "topic": "Зима: лист від Емми, плани на вихідні, правила, обов'язки й заборони, гра «вгадай професію»", "grammar": "have to / has to, don't have to і mustn't: потрібно, не обов'язково, заборонено", "tags": ["Граматика", "Лексика", "Аудіювання", "Розмова"], "words": [{"en": "optional", "uk": "необов'язковий, за вибором", "ex": "It's optional, so you can choose."}, {"en": "ticket", "uk": "квиток", "ex": "Mum is paying for the tickets."}, {"en": "chore", "uk": "хатня робота", "ex": "I have to do my chores in the morning."}, {"en": "stall", "uk": "кіоск, прилавок на ринку", "ex": "My favourite stall sells hot apple juice."}, {"en": "crowded", "uk": "переповнений людьми", "ex": "The streets are very crowded and slippery."}, {"en": "queue", "uk": "черга", "ex": "There is always a long queue."}, {"en": "have to", "uk": "треба, потрібно", "ex": "We have to get up early."}, {"en": "don't have to", "uk": "не треба, не обов'язково", "ex": "You don't have to bring money."}, {"en": "mustn't", "uk": "не можна, заборонено", "ex": "You mustn't tell Mum."}]}</script>
+</body>
+</html>
