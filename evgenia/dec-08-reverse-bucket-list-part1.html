@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ta-da! The Reverse Bucket List · Part 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Manrope:wght@400;500;600;700;800&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: light;
+  --paper:#EEF1F6;
+  --sheet:#FFFFFF;
+  --sheet-2:#F6F8FB;
+  --ink:#16203A;
+  --ink-2:#4F5A73;
+  --ink-3:#8A93A8;
+  --line:#D6DCE7;
+  --rule:#C9D6EC;
+  --blue:#2741B8;
+  --blue-soft:#E3E8FA;
+  --lime:#D8F26A;
+  --lime-soft:#F1FBC8;
+  --red:#E2553A;
+  --red-soft:#FCE3DD;
+  --ok:#1F7A4D;
+  --ok-soft:#DEF2E6;
+  --display:"Young Serif", Georgia, serif;
+  --hand:"Kalam", "Comic Sans MS", cursive;
+  --sans:"Manrope", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --r:12px;
+  --wrap:960px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background-color:var(--paper);background-image:radial-gradient(circle at 1px 1px,rgba(39,65,184,.13) 1px,transparent 1.6px);background-size:22px 22px;color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--display);font-weight:400;margin:0;line-height:1.1;color:var(--ink)}
+p{margin:0 0 .8em}
+a{color:var(--blue);text-underline-offset:3px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 20px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+mark,.hl{background:linear-gradient(transparent 52%,var(--lime) 52%);color:inherit;padding:0 2px}
+
+/* ---------- top checklist bar ---------- */
+.topbar{position:sticky;top:0;z-index:30;background:rgba(238,241,246,.95);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;gap:14px;padding-top:10px;padding-bottom:10px}
+.tb-title{font-family:var(--display);font-size:1.05rem;white-space:nowrap}
+.boxes{flex:1;display:flex;gap:6px;min-width:0}
+.box{flex:1;min-width:0;display:flex;align-items:center;gap:6px;background:none;border:0;padding:0;text-align:left}
+.box .sq{flex:none;width:24px;height:24px;border:2px solid var(--ink-3);border-radius:5px;background:var(--sheet);position:relative}
+.box .sq svg{position:absolute;inset:-4px -2px -2px -4px;width:30px;height:30px;overflow:visible}
+.box .sq path{fill:none;stroke:var(--blue);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40;transition:stroke-dashoffset .45s ease}
+.box.done .sq path{stroke-dashoffset:0}
+.box.done .sq{border-color:var(--blue)}
+.box span{font-size:.72rem;font-weight:700;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.box.current span{color:var(--ink)}
+.box.current .sq{box-shadow:0 0 0 3px var(--lime)}
+.count{font-size:.8rem;font-weight:700;color:var(--ink-2);white-space:nowrap}
+@media (max-width:820px){.box span:not(.sq){display:none}.box{flex:none}.boxes{justify-content:space-between}}
+@media (max-width:420px){.tb-title{display:none}}
+
+/* ---------- hero ---------- */
+.hero{padding:56px 0 60px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px;align-items:center}
+@media (max-width:840px){.hero-grid{grid-template-columns:1fr;gap:30px}}
+.kicker{font-size:.86rem;font-weight:700;color:var(--blue);margin-bottom:16px}
+.hero h1{font-size:clamp(3rem,8.6vw,5.6rem);line-height:.95;letter-spacing:-.01em}
+.hero h1 .tada{display:block;color:var(--blue)}
+.hero .sub{font-size:clamp(1.15rem,2.4vw,1.4rem);font-weight:600;color:var(--ink-2);margin:18px 0 16px}
+.lede{max-width:54ch;color:var(--ink-2)}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 26px;padding:0;list-style:none}
+.facts li{background:var(--sheet);border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:.88rem;font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 22px;border-radius:999px;border:2px solid var(--blue);background:var(--blue);color:#fff;font-weight:800;text-decoration:none;font-size:.95rem;transition:background .2s}
+.btn:hover{background:#1f3496}
+.btn.ghost{background:transparent;color:var(--blue)}
+.btn.ghost:hover{background:var(--blue-soft)}
+.btn.small{min-height:38px;padding:6px 16px;font-size:.86rem}
+
+.notebook{background:var(--sheet);border-radius:6px;box-shadow:0 22px 40px -28px rgba(22,32,58,.55);padding:26px 26px 22px 56px;position:relative;
+  background-image:linear-gradient(var(--sheet) 0 0),repeating-linear-gradient(transparent 0 37px,var(--rule) 37px 38px);background-size:100% 58px,100% 100%;background-repeat:no-repeat,repeat;background-position:0 0,0 20px;transform:rotate(-1.2deg)}
+.notebook::before{content:"";position:absolute;left:40px;top:0;bottom:0;width:2px;background:var(--red);opacity:.45}
+.nb-title{font-family:var(--hand);font-weight:700;font-size:1.7rem;margin-bottom:6px;line-height:1.2;color:var(--blue)}
+.nb-list{list-style:none;margin:0;padding:0}
+.nb-list li{height:38px;display:flex;align-items:center;gap:10px;font-weight:600;position:relative}
+.nb-list li button{all:unset;cursor:pointer;font-family:var(--hand);font-size:1.25rem;font-weight:400}
+.nb-list li button:focus-visible{outline:2px solid var(--blue)}
+.nb-hint{font-family:var(--hand);font-size:1rem;color:var(--ink-3);margin-top:6px}
+.nb-list li .tk{position:absolute;left:-34px;width:24px;height:24px}
+.nb-list li .tk path{fill:none;stroke:var(--blue);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40}
+.nb-list li.on .tk path{animation:draw .5s ease forwards}
+.nb-list li.off .tk path{animation:none;stroke-dashoffset:40}
+.nb-list li.off .txt{animation:none;background-size:0 100%}
+.nb-list li.on .txt{background:linear-gradient(transparent 55%,var(--lime) 55%) no-repeat 0 0/0 100%;animation:hlgrow .5s ease .25s forwards}
+.nb-stamp{position:absolute;right:18px;bottom:16px;border:3px solid var(--red);color:var(--red);font-weight:800;font-size:.95rem;padding:4px 10px;border-radius:6px;transform:rotate(-10deg);opacity:0;animation:stamp .4s ease 2.6s forwards;letter-spacing:.04em}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes hlgrow{to{background-size:100% 100%}}
+@keyframes stamp{0%{opacity:0;transform:rotate(-10deg) scale(1.6)}100%{opacity:.9;transform:rotate(-10deg) scale(1)}}
+
+/* ---------- stages ---------- */
+.stage{padding:30px 0}
+.panel{background:var(--sheet);border-radius:18px;padding:clamp(22px,4vw,40px);border:1px solid var(--line);position:relative}
+.panel::before{content:"";position:absolute;top:-11px;left:34px;width:110px;height:24px;transform:rotate(-3deg);border-radius:2px;opacity:.85;
+  background:repeating-linear-gradient(45deg,rgba(216,242,106,.95) 0 8px,rgba(216,242,106,.7) 8px 16px)}
+.stage:nth-of-type(even) .panel::before{left:auto;right:40px;transform:rotate(4deg);background:repeating-linear-gradient(-45deg,rgba(39,65,184,.35) 0 8px,rgba(39,65,184,.22) 8px 16px)}
+.panel .stamp{position:absolute;top:22px;right:24px;border:3px solid var(--red);color:var(--red);font-weight:800;font-size:.9rem;letter-spacing:.06em;padding:3px 10px;border-radius:6px;transform:rotate(8deg) scale(1.6);opacity:0;pointer-events:none;transition:opacity .25s,transform .3s cubic-bezier(.3,1.6,.5,1)}
+.panel.stamped .stamp{opacity:.9;transform:rotate(8deg) scale(1)}
+@media (max-width:700px){.panel .stamp{top:-12px;right:12px;font-size:.75rem;background:#fff}}
+.note-hand{font-family:var(--hand);color:var(--blue);font-size:1.15rem;line-height:1.3;display:inline-block;transform:rotate(-2deg)}
+.margin-note{display:flex;align-items:center;gap:8px;margin:10px 0 0 6px}
+.margin-note svg{width:46px;height:26px;flex:none;fill:none;stroke:var(--blue);stroke-width:2;stroke-linecap:round}
+.shead{display:flex;gap:16px;align-items:flex-start;margin-bottom:20px}
+.snum{flex:none;width:48px;height:48px;border:2px solid var(--blue);border-radius:10px;display:grid;place-items:center;position:relative;background:var(--sheet)}
+.snum svg{position:absolute;inset:-8px -6px -4px -6px;width:60px;height:60px;overflow:visible;pointer-events:none}
+.snum svg path{fill:none;stroke:var(--red);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:70;stroke-dashoffset:70;transition:stroke-dashoffset .5s ease}
+.panel.stamped .snum svg path{stroke-dashoffset:0}
+.snum b{font-family:var(--display);font-weight:400;font-size:1.4rem;color:var(--blue)}
+.shead h2{font-size:clamp(1.6rem,3.6vw,2.2rem);display:inline;background:linear-gradient(transparent 62%,var(--lime) 62%) no-repeat 0 0/0% 100%;transition:background-size .9s ease .15s}
+.stage.seen .shead h2{background-size:100% 100%}
+.smeta{font-size:.86rem;color:var(--ink-2);margin:4px 0 0;font-weight:600}
+.smeta b{color:var(--red)}
+.intro{max-width:64ch;color:var(--ink-2)}
+.task{margin-top:32px;padding-top:24px;border-top:1px dashed var(--line)}
+.task h3{font-size:1.35rem;margin-bottom:6px}
+.task .instr{color:var(--ink-2);max-width:64ch;margin-bottom:14px}
+.sfoot{display:flex;justify-content:flex-end;margin-top:28px}
+.done-btn{min-height:42px;padding:8px 18px;border:2px solid var(--line);background:var(--sheet);color:var(--ink-2);border-radius:999px;font-weight:800;font-size:.88rem}
+.done-btn[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+.done-btn[aria-pressed="true"]::before{content:"✓ "}
+input[type=text],textarea,select{font:inherit;font-size:1rem;color:var(--ink);background:var(--sheet-2);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;line-height:1.4;width:100%}
+textarea{min-height:72px;resize:vertical}
+input[type=text]:focus,textarea:focus,select:focus{outline:none;border-color:var(--blue);background:var(--sheet);box-shadow:0 0 0 3px var(--blue-soft)}
+::placeholder{color:var(--ink-3)}
+
+/* reveal list */
+.qlist{display:grid;gap:8px}
+.qrow{display:grid;grid-template-columns:32px 1fr auto;gap:12px;align-items:center;background:var(--sheet-2);border:1.5px solid var(--line);border-radius:var(--r);padding:10px 14px}
+.qrow .n{font-weight:800;color:var(--ink-3)}
+.qrow .reveal{background:none;border:0;text-align:left;padding:8px 0;color:var(--ink-2)}
+.qrow .qt{margin:0;font-weight:700;font-size:1.04rem;line-height:1.35}
+.qrow .tick{border:1.5px solid var(--blue);background:transparent;color:var(--blue);border-radius:999px;padding:5px 12px;font-size:.8rem;font-weight:700;min-height:36px;white-space:nowrap}
+.qrow.done{background:var(--lime-soft);border-color:#C5DE5A}
+.qrow.done .tick{background:var(--blue);color:#fff}
+@media (max-width:560px){.qrow{grid-template-columns:26px 1fr}.qrow .tick{grid-column:2;justify-self:start}}
+
+/* warm-up: vocab recall */
+.recall{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.rcard{background:var(--sheet-2);border:1.5px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px;position:relative}
+.rcard .num{font-family:var(--hand);font-size:1.05rem;color:var(--blue)}
+.rcard .sit{margin:0;font-weight:600;line-height:1.45}
+.rcard .ropts{display:grid;gap:6px;margin-top:auto}
+.rcard .ropts button{text-align:left;border:1.5px solid var(--line);background:var(--sheet);border-radius:10px;padding:8px 12px;font-weight:700;font-size:.93rem;min-height:42px}
+.rcard .ropts button:hover:not([disabled]){border-color:var(--blue)}
+.rcard .ropts button.right{background:var(--ok-soft);border-color:var(--ok)}
+.rcard .ropts button.wrong{background:var(--red-soft);border-color:var(--red);text-decoration:line-through;text-decoration-color:rgba(226,85,58,.5)}
+.rcard .ropts button[disabled]{cursor:default}
+.rcard.solved{background:var(--lime-soft);border-color:#C5DE5A}
+.rcard.solved::after{content:"✓";position:absolute;top:10px;right:14px;font-family:var(--hand);font-size:1.6rem;color:var(--blue);line-height:1}
+.rscore{margin-top:12px;font-weight:700;color:var(--ink-2)}
+@keyframes fade{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+
+/* never have I ever */
+.nhie{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.ncard{background:var(--blue);color:#fff;border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:12px;min-height:200px}
+.ncard .lead{font-size:.82rem;font-weight:700;opacity:.8}
+.ncard .q{font-family:var(--display);font-size:1.35rem;line-height:1.2;margin:0}
+.ncard .yn{display:flex;gap:6px;margin-top:auto}
+.ncard .yn button{flex:1;min-height:42px;border:2px solid rgba(255,255,255,.7);background:transparent;color:#fff;border-radius:999px;font-weight:800;font-size:.88rem}
+.ncard .yn button[aria-pressed="true"]{background:var(--lime);color:var(--ink);border-color:var(--lime)}
+.ncard .gl{font-size:.82rem;opacity:.85;margin-top:-6px}
+.ncard .say{display:none;background:rgba(255,255,255,.12);border-radius:10px;padding:10px 12px;font-size:.92rem;line-height:1.45}
+.ncard .say b{display:block;font-size:.74rem;opacity:.8;margin-bottom:2px}
+.ncard.answered .say{display:block;animation:fade .3s ease}
+.ncard:nth-child(3n+2){background:#1F2F7E}
+.ncard:nth-child(3n){background:#3B57D6}
+
+/* answer builder */
+.builder{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:2px solid var(--ink);border-radius:14px;overflow:hidden;background:var(--sheet)}
+.bstep{padding:16px;border-right:2px solid var(--ink);position:relative}
+.bstep:last-child{border-right:0}
+.bstep .k{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;font-weight:800;font-size:.85rem;margin-bottom:6px}
+.bstep h4{font-family:var(--sans);font-weight:800;font-size:1rem;margin-bottom:2px}
+.bstep .tense{font-size:.76rem;font-weight:700;color:var(--blue);margin-bottom:8px;display:block}
+.bstep p{margin:0;font-size:.9rem;color:var(--ink-2)}
+.bstep .frame{display:block;margin-top:8px;font-weight:700;color:var(--ink);font-size:.93rem}
+.bstep:nth-child(1){background:var(--lime-soft)}
+@media (max-width:760px){.builder{grid-template-columns:1fr 1fr}.bstep:nth-child(2){border-right:0}.bstep:nth-child(1),.bstep:nth-child(2){border-bottom:2px solid var(--ink)}}
+@media (max-width:440px){.builder{grid-template-columns:1fr}.bstep{border-right:0;border-bottom:2px solid var(--ink)}.bstep:last-child{border-bottom:0}}
+.model{margin-top:14px;background:var(--sheet-2);border-left:6px solid var(--blue);border-radius:0 12px 12px 0;padding:14px 18px;max-width:760px}
+.model .tag{font-size:.78rem;font-weight:800;color:var(--blue);display:block;margin-bottom:4px}
+.model p{margin:0;font-size:1.02rem}
+.model span[data-s]{border-radius:4px;padding:0 2px}
+.model span[data-s="1"]{background:var(--lime)}
+.model span[data-s="2"]{background:var(--blue-soft)}
+.model span[data-s="3"]{background:var(--red-soft)}
+.model span[data-s="4"]{background:#EDE3FA}
+
+/* vocab badges */
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.badge-card{background:var(--sheet-2);border:1.5px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px;min-height:208px;transition:background .3s,border-color .3s}
+.badge-top{display:flex;gap:12px;align-items:center}
+.medal{flex:none;width:46px;height:46px;border-radius:50%;background:var(--line);display:grid;place-items:center;position:relative;transition:background .3s}
+.medal svg{width:22px;height:22px;fill:none;stroke:var(--ink-2);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.medal .star{display:none}
+.badge-card .lbl{font-size:.78rem;font-weight:800;color:var(--ink-3)}
+.badge-card .clue{margin:0;font-size:.95rem}
+.badge-card .ask{margin:0;font-size:.86rem;color:var(--ink-2)}
+.badge-card .unlock{margin-top:auto;align-self:flex-start;border:1.5px solid var(--blue);background:transparent;color:var(--blue);border-radius:999px;padding:6px 14px;font-weight:800;font-size:.85rem;min-height:38px}
+.badge-card .back{display:none}
+.badge-card.open{background:var(--lime-soft);border-color:#C5DE5A}
+.badge-card.open .medal{background:var(--blue)}
+.badge-card.open .medal .lock{display:none}
+.badge-card.open .medal .star{display:block;stroke:#fff;fill:var(--lime)}
+.badge-card.open .lbl{color:var(--blue)}
+.badge-card.open .unlock{display:none}
+.badge-card.open .clue,.badge-card.open .ask{display:none}
+.badge-card.open .back{display:block;animation:fade .35s ease}
+.back .term{font-family:var(--display);font-size:1.35rem;line-height:1.2}
+.back .ua{font-weight:700;color:var(--ok);margin:2px 0 6px}
+.back .ex{font-style:italic;color:var(--ink-2);margin:0 0 6px}
+.back .heard{font-size:.86rem;margin:0}
+.back .heard b{font-size:.7rem;background:var(--ink);color:#fff;border-radius:4px;padding:1px 6px;margin-right:6px;font-weight:700}
+.vtools{display:flex;gap:12px;align-items:center;margin-top:14px;font-weight:700;color:var(--ink-2);font-size:.9rem;flex-wrap:wrap}
+
+/* video */
+.video{position:relative;aspect-ratio:16/9;background:var(--ink);border-radius:14px;overflow:hidden}
+.video .poster{position:absolute;inset:0;padding:clamp(18px,4vw,36px);display:flex;flex-direction:column;justify-content:space-between;color:#fff;
+  background-image:repeating-linear-gradient(transparent 0 37px,rgba(255,255,255,.08) 37px 38px)}
+.video .poster .t{font-family:var(--display);font-size:clamp(2rem,6vw,3.8rem);line-height:1}
+.video .poster small{font-weight:700;font-size:.85rem;opacity:.8}
+.video .play{position:absolute;right:clamp(18px,4vw,36px);bottom:clamp(18px,4vw,36px);display:flex;align-items:center;gap:12px;background:none;border:0;color:#fff;font-weight:800}
+.video .play .disc{width:62px;height:62px;border-radius:50%;background:var(--lime);display:grid;place-items:center;flex:none}
+.video .play .disc::after{content:"";border-left:19px solid var(--ink);border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:5px}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vmeta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-top:12px}
+.vmeta .t{font-weight:800}
+.vmeta .t small{display:block;font-weight:500;font-size:.85rem;color:var(--ink-2)}
+.note{font-size:.86rem;color:var(--ink-2);margin-top:8px}
+.who-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:640px;margin-bottom:14px}
+.who-row div{background:var(--sheet-2);border:1.5px solid var(--line);border-radius:var(--r);padding:12px 14px;font-size:.93rem}
+.who-row b{display:block;font-family:var(--display);font-weight:400;font-size:1.2rem}
+@media (max-width:520px){.who-row{grid-template-columns:1fr}}
+.predict{background:var(--lime-soft);border-radius:var(--r);padding:12px 16px;margin-bottom:16px;max-width:680px}
+
+/* mcq */
+.mcq{margin-bottom:22px}
+.mcq .q{font-weight:800;font-size:1.04rem;margin-bottom:10px}
+.opts{display:grid;gap:8px;max-width:680px}
+.opt{display:grid;grid-template-columns:30px 1fr;align-items:center;text-align:left;background:var(--sheet-2);border:1.5px solid var(--line);border-radius:10px;padding:10px 14px;min-height:48px;transition:border-color .2s,background .2s}
+.opt b{color:var(--ink-3)}
+.opt:hover:not([disabled]){border-color:var(--blue)}
+.opt.right{background:var(--ok-soft);border-color:var(--ok)}
+.opt.wrong{background:var(--red-soft);border-color:var(--red);text-decoration:line-through;text-decoration-color:rgba(226,85,58,.5)}
+.opt[disabled]{cursor:default}
+.fb{margin-top:8px;font-size:.93rem}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--red)}
+
+/* done list check */
+.dlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px;max-width:800px}
+.ditem{display:flex;gap:10px;align-items:center;background:var(--sheet-2);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;min-height:48px;font-weight:600}
+.ditem input{width:20px;height:20px;accent-color:var(--blue);flex:none;margin:0}
+.ditem.good{background:var(--ok-soft);border-color:var(--ok)}
+.ditem.missed{border-color:var(--ok);border-style:dashed}
+.ditem.bad{background:var(--red-soft);border-color:var(--red)}
+.ditem .mk{margin-left:auto;font-size:.74rem;font-weight:800}
+.ditem.good .mk,.ditem.missed .mk{color:var(--ok)}
+.ditem.bad .mk{color:var(--red)}
+.dtools{display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.dres{font-size:.92rem;color:var(--ink-2);font-weight:600}
+
+/* gap select */
+.gaps{display:grid;gap:10px;max-width:760px}
+.grow{background:var(--sheet-2);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;line-height:2.1}
+.grow .who{font-size:.78rem;font-weight:800;color:var(--ink-3);display:block;line-height:1.3}
+select.g{width:auto;display:inline-block;padding:4px 8px;font-weight:800;background:var(--lime-soft);border-color:var(--ink);min-height:36px}
+select.g.ok{background:var(--ok-soft);border-color:var(--ok)}
+select.g.bad{background:var(--red-soft);border-color:var(--red)}
+.gtools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.gres{font-size:.9rem;font-weight:700}
+
+/* grammar */
+.gcols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:700px){.gcols{grid-template-columns:1fr}}
+.gcard{background:var(--sheet-2);border:1.5px solid var(--line);border-radius:14px;padding:18px}
+.gcard h4{font-size:1.35rem;margin-bottom:8px}
+.gcard p{margin:0 0 6px}
+.gcard .ex{font-style:italic}
+.gcard .ua{color:var(--ink-2);font-size:.92rem}
+.gcard.wide{grid-column:1/-1}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.vs div{background:var(--sheet);border-radius:10px;padding:12px;border:1.5px solid var(--line)}
+.vs div b{display:block;font-size:1.02rem}
+.vs div span{font-size:.9rem;color:var(--ink-2)}
+@media (max-width:520px){.vs{grid-template-columns:1fr}}
+
+/* guided discovery */
+.disc{display:grid;gap:14px}
+.dstep{background:var(--sheet-2);border:1.5px solid var(--line);border-radius:14px;padding:18px;display:grid;grid-template-columns:auto 1fr;gap:4px 16px}
+.dstep .dn{grid-row:span 3;width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:800}
+.dstep h4{font-family:var(--sans);font-weight:800;font-size:1.02rem;margin:4px 0 6px}
+.exs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.exs div{background:var(--sheet);border-radius:10px;border:1.5px solid var(--line);padding:10px 12px}
+.exs div b{display:block;font-size:.76rem;color:var(--ink-3);margin-bottom:4px}
+.exs div p{margin:0 0 4px;font-style:italic}
+.exs.one{grid-template-columns:1fr}
+@media (max-width:600px){.exs{grid-template-columns:1fr}}
+.dq{font-weight:700;margin:4px 0 8px}
+.dopts{display:flex;flex-wrap:wrap;gap:8px}
+.dopts button{border:1.5px solid var(--ink);background:var(--sheet);border-radius:999px;padding:7px 14px;font-weight:700;font-size:.9rem;min-height:40px}
+.dopts button.right{background:var(--ok);border-color:var(--ok);color:#fff}
+.dopts button.wrong{background:var(--red-soft);border-color:var(--red);color:var(--red);text-decoration:line-through}
+.dopts button[disabled]{cursor:default}
+.rule{display:none;margin-top:10px;background:var(--lime-soft);border-radius:10px;padding:10px 14px;border-left:5px solid var(--lime)}
+.rule .note-hand{font-size:1.2rem;transform:none;display:block;margin-bottom:2px}
+.rule p{margin:0}
+.dstep.solved .rule{display:block;animation:fade .35s ease}
+.dstep > *:not(.dn){grid-column:2}
+.myrule{margin-top:16px;border:2px solid var(--ink);border-radius:14px;padding:18px;background:var(--sheet)}
+.myrule h4{font-family:var(--hand);font-weight:700;font-size:1.5rem;color:var(--blue);margin-bottom:6px}
+.myrule p{line-height:2.2;margin:0 0 4px}
+
+/* main task */
+.cats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.cats button{border:1.5px solid var(--line);background:var(--sheet-2);border-radius:999px;padding:7px 14px;font-weight:700;font-size:.88rem;min-height:40px}
+.cats button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.ideas{min-height:1.6em;font-size:.92rem;color:var(--ink-2);margin:6px 0 16px}
+.ideas b{color:var(--ink)}
+.mylist{list-style:none;margin:0;padding:0;display:grid;gap:10px;max-width:760px}
+.mylist li{display:grid;grid-template-columns:30px auto 1fr;gap:10px;align-items:center;background:var(--sheet-2);border:1.5px solid var(--line);border-radius:12px;padding:8px 12px}
+.mylist .tk{width:26px;height:26px;border:2px solid var(--ink-3);border-radius:6px;position:relative;background:var(--sheet)}
+.mylist .tk svg{position:absolute;inset:-4px;width:34px;height:34px}
+.mylist .tk path{fill:none;stroke:var(--blue);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40;transition:stroke-dashoffset .4s ease}
+.mylist li.filled .tk path{stroke-dashoffset:0}
+.mylist li.filled .tk{border-color:var(--blue)}
+.mylist .pre{font-weight:800;white-space:nowrap}
+.mylist input{background:var(--sheet)}
+.notyet li{border-style:dashed}
+.notyet .pre{color:var(--red)}
+.speak{display:grid;grid-template-columns:1fr auto;gap:22px;align-items:start}
+@media (max-width:720px){.speak{grid-template-columns:1fr}}
+.checks{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.check{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1.5px solid var(--line);background:var(--sheet-2);border-radius:10px;cursor:pointer}
+.check input{width:22px;height:22px;accent-color:var(--blue);margin:1px 0 0;flex:none}
+.check:has(input:checked){background:var(--lime-soft);border-color:#C5DE5A}
+.allset{display:none;margin-top:12px;font-weight:800;color:var(--blue)}
+.allset.on{display:block;animation:fade .4s ease}
+.timer{border-radius:14px;background:var(--ink);color:#fff;padding:18px 22px;min-width:230px;text-align:center}
+.timer .lbl{font-size:.82rem;opacity:.8;font-weight:700}
+.timer .num{font-family:var(--display);font-size:3rem;line-height:1;margin:6px 0;font-variant-numeric:tabular-nums}
+.timer .bar{height:6px;background:rgba(255,255,255,.2);border-radius:3px;position:relative;margin:4px 0 14px}
+.timer .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--lime);border-radius:3px;width:0}
+.timer .bar .m{position:absolute;left:66.6%;top:-4px;bottom:-4px;width:2px;background:var(--red)}
+.timer .tb{display:flex;gap:8px;justify-content:center}
+.timer .btn{background:#fff;color:var(--ink);border-color:#fff}
+.timer .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+.timer .msg{font-size:.84rem;color:var(--lime);min-height:1.3em;margin-top:8px}
+.levels{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 12px}
+.levels span{font-size:.78rem;font-weight:800;border-radius:999px;padding:3px 10px;background:var(--blue-soft);color:var(--blue)}
+
+/* homework */
+.hw{background:var(--sheet);border:2px solid var(--ink);border-radius:18px;padding:clamp(22px,4vw,40px);position:relative}
+.hw h3{font-size:clamp(1.6rem,3.6vw,2.2rem);margin-bottom:10px}
+.hw h4{font-family:var(--sans);font-weight:800;font-size:1.05rem;margin:22px 0 8px}
+.hw ol,.hw ul{margin:0;padding-left:1.3em}
+.hw li{margin-bottom:5px}
+.either{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:stretch;max-width:600px;margin-top:8px}
+.either div{border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--sheet-2)}
+.either div strong{display:block;font-weight:800;font-size:1.1rem}
+.either .or{border:0;background:none;display:flex;align-items:center;color:var(--ink-2);padding:0}
+@media (max-width:520px){.either{grid-template-columns:1fr}.either .or{justify-content:center}}
+.selfcheck{list-style:none;padding:0!important;display:grid;gap:6px}
+.selfcheck label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px}
+.selfcheck input{width:20px;height:20px;accent-color:var(--blue);flex:none;margin:2px 0 0}
+.selfcheck label:has(input:checked){background:var(--lime-soft);border-color:#C5DE5A}
+.hwtools{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+
+footer{padding:20px 0 60px;font-size:.84rem;color:var(--ink-3)}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);opacity:0;z-index:50;pointer-events:none;transition:opacity .4s,transform .4s;background:var(--sheet);border:2px solid var(--ink);border-radius:14px;padding:16px 22px;text-align:center;box-shadow:6px 6px 0 var(--lime);max-width:min(92vw,380px)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast b{display:block;font-family:var(--display);font-weight:400;font-size:1.6rem;color:var(--blue)}
+.toast span{font-size:.9rem}
+
+@media print{
+  body{background:#fff;font-size:11pt}
+  .topbar,.sfoot,.hwtools,.toast,.btn,.shoptools,.gtools,.dtools,.vtools,.timer,.video .play,.notebook{display:none!important}
+  .panel{border:1px solid #bbb}
+  .badge-card .back,.ncard .say{display:block!important}
+  .qrow .reveal{display:none!important}
+  .qrow .qt[hidden]{display:block!important}
+  .ncard{background:#fff!important;color:#000;border:1px solid #999}
+  .badge-card,.mcq,.grow,.ncard,.gcard,.shop{break-inside:avoid}
+  body.print-hw .hero,body.print-hw .stage:not(#s4){display:none!important}
+}
+
+/* reading homework */
+.reading{background:var(--sheet-2);border:1.5px solid var(--line);border-radius:16px;padding:clamp(20px,4vw,36px);margin:14px 0 6px;max-width:760px}
+.reading .by{font-size:.84rem;color:var(--ink-2);font-weight:700;margin:0 0 4px;letter-spacing:.02em}
+.reading h4.rt{font-family:var(--display);font-weight:400;font-size:clamp(1.5rem,3.4vw,2rem);margin:0 0 14px}
+.reading p{font-size:1.06rem;line-height:1.75;margin:0 0 14px}
+.reading h4.rt+p::first-letter{font-family:var(--display);font-size:3.1em;float:left;line-height:.9;margin:6px 8px 0 0;color:var(--blue)}
+.reading mark{background:linear-gradient(transparent 55%,var(--lime) 55%);color:inherit;padding:0 1px;font-weight:700}
+.reading .sign{font-family:var(--hand);font-size:1.4rem;color:var(--blue);margin:0}
+.tf{display:grid;gap:10px;margin-top:6px;max-width:760px}
+.tfrow{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--sheet)}
+.tfrow .n{font-family:var(--hand);color:var(--blue);font-size:1.15rem}
+.tfrow .tfb{display:flex;gap:6px}
+.tfrow button{font:inherit;font-weight:800;font-size:.86rem;border:1.5px solid var(--ink);background:#fff;border-radius:999px;padding:6px 14px;cursor:pointer}
+.tfrow button.right{background:var(--lime);border-color:var(--lime)}
+.tfrow button.wrong{text-decoration:line-through;opacity:.45}
+.tfrow .why{grid-column:2/4;font-size:.9rem;color:var(--ink-2);margin:0;display:none}
+.tfrow.solved .why{display:block}
+.tfrow.solved{border-color:#C5DE5A;background:var(--lime-soft)}
+@media (max-width:560px){.tfrow{grid-template-columns:auto 1fr}.tfrow .tfb{grid-column:2}.tfrow .why{grid-column:1/3}}
+.hwnotes{list-style:none;counter-reset:hn;padding:0!important;display:grid;gap:8px;max-width:560px;margin-top:8px!important}
+.hwnotes li{counter-increment:hn;display:flex;gap:10px;align-items:center}
+.hwnotes li::before{content:counter(hn);font-family:var(--hand);color:var(--blue);font-size:1.2rem;width:1em}
+.hwnotes input{flex:1;font:inherit;padding:10px 12px;border:1.5px dashed var(--ink-3);border-radius:10px;background:var(--sheet-2)}
+.hwnotes input:focus{outline:2px solid var(--blue);border-style:solid}
+.mini4{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.mini4 span{border:1.5px solid var(--ink);border-radius:999px;padding:5px 12px;font-size:.86rem;font-weight:700;background:var(--sheet)}
+.mini4 b{color:var(--red);margin-right:4px}
+</style>
+</head>
+<body>
+
+<div class="topbar" role="navigation" aria-label="Lesson progress">
+  <div class="wrap">
+    <span class="tb-title">Ta-da list</span>
+    <div class="boxes" id="boxes"></div>
+    <span class="count" id="count" aria-live="polite">0 / 4 done</span>
+  </div>
+</div>
+
+<main>
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="kicker">Part 1 of 2 · Follows on from Black Friday &amp; Retail Therapy</p>
+      <h1>The Reverse<span class="tada">Bucket List</span></h1>
+      <p class="sub">Not what you want to do. What you’ve already done.</p>
+      <p class="lede">A normal bucket list is about the future. Today we turn it around: we’ll remember last lesson’s words, play “Never have I ever…”, learn how to tell a great story about your experience, and unlock eight new expressions.</p>
+      <ul class="facts"><li>A2+ to B1</li><li>Part 1 · about 25 min</li><li>Speaking</li><li>Present Perfect: experience</li></ul>
+      <a class="btn" href="#s1">Start the lesson</a>
+    </div>
+    <div class="notebook" aria-label="An example of a reverse bucket list">
+      <div class="nb-title">My ta-da list</div>
+      <ul class="nb-list" id="nbList">
+        <li><svg class="tk" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13l6 6L21 5"/></svg><button type="button" class="txt" aria-pressed="false">I’ve lived on my own</button></li>
+        <li><svg class="tk" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13l6 6L21 5"/></svg><button type="button" class="txt" aria-pressed="false">I’ve learned to drive</button></li>
+        <li><svg class="tk" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13l6 6L21 5"/></svg><button type="button" class="txt" aria-pressed="false">I’ve swum in the sea at night</button></li>
+        <li><svg class="tk" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13l6 6L21 5"/></svg><button type="button" class="txt" aria-pressed="false">I’ve survived Black Friday</button></li>
+      </ul>
+      <p class="nb-hint">tap a line to tick it</p>
+      <span class="nb-stamp" aria-hidden="true">TA-DA!</span>
+    </div>
+  </div>
+</header>
+
+<!-- 1 WARM-UP: VOCABULARY RECALL -->
+<section class="stage" id="s1" data-stage="1" aria-labelledby="t1">
+  <div class="wrap"><div class="panel">
+    <span class="stamp" aria-hidden="true">DONE ✓</span>
+    <div class="shead"><span class="snum"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M12 32l12 12L50 12"/></svg><b>1</b></span><div><h2 id="t1">Remember these?</h2><p class="smeta">Warm-up: words from last lesson · <b>7 min</b></p></div></div>
+    <p class="intro">Eight situations, eight expressions from our shopping lesson. Read the situation and choose the expression that fits. Try to say it before you look at the options!</p>
+    <div class="recall" id="recall"></div>
+    <p class="rscore" id="rscore" aria-live="polite"></p>
+    <div class="task">
+      <h3>Now use them</h3>
+      <p class="instr">Answer with the expressions. Listen to the questions: most of them start with “Have you ever…?” or “What’s the best… you’ve…?”</p>
+      <div class="qlist" id="useQs"></div>
+    </div>
+    <div class="sfoot"><button type="button" class="done-btn" data-done="1" aria-pressed="false">Mark complete</button></div>
+  </div></div>
+</section>
+
+<!-- 2 NEVER HAVE I EVER + ANSWER BUILDER -->
+<section class="stage" id="s2" data-stage="2" aria-labelledby="t2">
+  <div class="wrap"><div class="panel">
+    <span class="stamp" aria-hidden="true">DONE ✓</span>
+    <div class="shead"><span class="snum"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M12 32l12 12L50 12"/></svg><b>2</b></span><div><h2 id="t2">Never have I ever…</h2><p class="smeta">Game + answer builder · <b>6 min</b></p></div></div>
+    <p class="intro">First, learn how to build a great answer. A short “Yes, I have” is fine, but a good answer has four parts.</p>
+    <div class="builder" aria-label="Four steps of a good answer">
+      <div class="bstep"><span class="k">1</span><h4>What</h4><span class="tense">Present Perfect</span><p>Say what you’ve done.</p><span class="frame">I’ve… / I’ve never…</span></div>
+      <div class="bstep"><span class="k">2</span><h4>When &amp; where</h4><span class="tense">Past Simple</span><p>Give one detail.</p><span class="frame">It was in… / I was… years old.</span></div>
+      <div class="bstep"><span class="k">3</span><h4>How it felt</h4><span class="tense">Past Simple</span><p>Say how you felt.</p><span class="frame">It was… / I felt…</span></div>
+      <div class="bstep"><span class="k">4</span><h4>Now</h4><span class="tense">Your opinion</span><p>Would you do it again?</p><span class="frame">I’d love to do it again. / Once was enough!</span></div>
+    </div>
+    <div class="margin-note"><svg viewBox="0 0 46 26" aria-hidden="true"><path d="M44 22C30 24 12 20 6 6M6 6l-2 9M6 6l9 2"/></svg><span class="note-hand">use these four steps every time you answer!</span></div>
+    <div class="model">
+      <span class="tag">Example</span>
+      <p><span data-s="1">I’ve been on a TV show.</span> <span data-s="2">It was in 2019, in Kyiv. I was 23.</span> <span data-s="3">I was so nervous, but it was really fun.</span> <span data-s="4">Would I do it again? Maybe!</span></p>
+    </div>
+    <div class="task">
+      <h3>Play the game</h3>
+      <p class="instr">Read the card. If you’ve done it, tap “I have!” and answer using the four steps. If you haven’t, tap “Never!” and say why. Then your teacher answers too.</p>
+      <div class="nhie" id="nhie"></div>
+    </div>
+    <div class="sfoot"><button type="button" class="done-btn" data-done="2" aria-pressed="false">Mark complete</button></div>
+  </div></div>
+</section>
+
+<!-- 3 VOCAB BADGES -->
+<section class="stage" id="s3" data-stage="3" aria-labelledby="t3">
+  <div class="wrap"><div class="panel">
+    <span class="stamp" aria-hidden="true">DONE ✓</span>
+    <div class="shead"><span class="snum"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M12 32l12 12L50 12"/></svg><b>3</b></span><div><h2 id="t3">Achievements to unlock</h2><p class="smeta">Vocabulary · <b>5 min</b></p></div></div>
+    <p class="intro">Read each situation and guess the expression. Then unlock the achievement to check. You’ll hear the first six in today’s video; the last two are a bonus for your own list.</p>
+    <div class="badges" id="badges"></div>
+    <div class="vtools"><span id="vcount">0 of 8 unlocked</span><button type="button" class="btn ghost small" id="unlockAll">Unlock all</button></div>
+    <div class="sfoot"><button type="button" class="done-btn" data-done="3" aria-pressed="false">Mark complete</button></div>
+  </div></div>
+</section>
+
+<!-- 4 HOMEWORK: READING + SMALL TASK -->
+<section class="stage" id="s4" data-stage="4" aria-labelledby="t4">
+  <div class="wrap"><div class="panel" style="padding:0;border:0;background:none">
+    <div class="shead" style="padding:0 4px"><span class="snum"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M12 32l12 12L50 12"/></svg><b>4</b></span><div><h2 id="t4">Homework</h2><p class="smeta">Reading + a small task · <b>3 min</b> to explain</p></div></div>
+    <div class="hw">
+      <h3>Read Lisa’s ta-da list</h3>
+      <p>Lisa writes a blog about small changes. Read her post. The eight expressions from today are highlighted: can you remember what they mean?</p>
+      <article class="reading" lang="en">
+        <p class="by">BLOG · SMALL CHANGES · by Lisa, 34</p>
+        <h4 class="rt">I stopped writing bucket lists. Here’s why.</h4>
+        <p>Every January I used to write a bucket list: learn Spanish, run a marathon, see Japan. And every December I felt a little sad, because the list was still so long. Last year my friend Marta gave me a different idea. “Stop looking at what you haven’t done,” she said. “Write down everything you’ve already <mark>accomplished</mark>.” She called it a ta-da list.</p>
+        <p>So I made a cup of tea and started writing. At first it was hard, but then I remembered more and more.</p>
+        <p>I’ve lived in three different cities. I’ve learned to swim (at the age of 30!). I’ve been to Georgia twice, and I’ve tried some really <mark>exotic</mark> food there. I’ve also given a speech at my sister’s wedding. I’m quite shy, so I really had to <mark>step out of my comfort zone</mark>. I was so nervous that my hands were shaking, but everyone laughed at my jokes.</p>
+        <p>I’ve seen the northern lights, too. It happened in Norway in 2021. We waited outside in the cold for four hours, and then the sky turned green. It was <mark>a once-in-a-lifetime experience</mark>.</p>
+        <p>Of course, there are things I’ve never done. I’ve never been skydiving, and to be honest, I <mark>have no desire to</mark> try it. I like my feet on the ground!</p>
+        <p>The list didn’t change my life, but it changed how I see it. Now I try to <mark>live in the now</mark>, not only in my plans. I still have dreams, of course. I’m really <mark>looking forward to</mark> my trip to Portugal in May. I want to <mark>explore</mark> small towns by the sea and maybe learn to surf. But December doesn’t make me sad anymore. I just open my ta-da list and smile.</p>
+        <p class="sign">Lisa x</p>
+      </article>
+      <h4>1. True or false?</h4>
+      <div class="tf" id="tf"></div>
+      <h4>2. Small task: start your own ta-da list</h4>
+      <p>Write five things you’ve already done and you’re proud of. Big or small, everything counts. Short notes only, not full sentences: <i>lived in Lviv</i>, <i>learned to drive</i>, <i>stepped out of my comfort zone at work</i>. Bring your list to the next lesson: we’ll use it there.</p>
+      <ol class="hwnotes" id="hwNotes"><li><input type="text" aria-label="Note 1" placeholder="e.g. lived on my own"></li><li><input type="text" aria-label="Note 2" placeholder=""></li><li><input type="text" aria-label="Note 3" placeholder=""></li><li><input type="text" aria-label="Note 4" placeholder=""></li><li><input type="text" aria-label="Note 5" placeholder=""></li></ol>
+      <div class="hwtools">
+        <button type="button" class="btn ghost small" id="printHw">Print the homework</button>
+        <button type="button" class="btn ghost small" id="copyHw">Copy the homework text</button>
+      </div>
+    </div>
+    <div class="sfoot"><button type="button" class="done-btn" data-done="4" aria-pressed="false">Mark complete</button></div>
+  </div></div>
+</section>
+
+</main>
+
+<div class="wrap"><footer>Ta-da! The Reverse Bucket List · Part 1 of 2 · A2+ to B1 speaking lesson</footer></div>
+<div class="toast" id="toast" role="status" aria-live="polite"><b>Ta-da!</b><span>Lesson complete. Add it to your list.</span></div>
+
+<script>
+(function(){
+"use strict";
+/* No saving anywhere: every page load starts as a clean sheet. */
+function $(s,r){return (r||document).querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+var TICK='<svg viewBox="0 0 30 30" aria-hidden="true"><path d="M6 16l6 6L25 7"/></svg>';
+
+/* hero notebook animation */
+var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+$$("#nbList li").forEach(function(li,i){
+  setTimeout(function(){li.classList.add("on");},reduce?0:500+i*450);
+  var b=li.querySelector("button");
+  b.addEventListener("click",function(){var on=!li.classList.contains("on")||li.classList.contains("off");li.classList.toggle("off",!on);if(on){li.classList.remove("on");void li.offsetWidth;li.classList.add("on");}b.setAttribute("aria-pressed",on?"true":"false");});
+});
+
+/* checklist progress */
+var stageNames=["Word recall", "Never have I ever", "Vocabulary", "Homework"],N=stageNames.length,done={},celebrated=false;
+stageNames.forEach(function(n,i){
+  var b=document.createElement("button");b.type="button";b.className="box";b.setAttribute("aria-label","Stage "+(i+1)+": "+n);b.title=n;
+  b.innerHTML='<span class="sq">'+TICK+'</span><span>'+esc(n)+'</span>';
+  b.addEventListener("click",function(){document.getElementById("s"+(i+1)).scrollIntoView();});
+  $("#boxes").appendChild(b);
+});
+var boxes=$$(".box");
+function paintDone(){
+  var n=0;
+  for(var i=1;i<=N;i++){var on=!!done[i];if(on)n++;boxes[i-1].classList.toggle("done",on);var pn=document.querySelector("#s"+i+" .panel");if(pn)pn.classList.toggle("stamped",on);var btn=$('[data-done="'+i+'"]');btn.setAttribute("aria-pressed",on?"true":"false");btn.textContent=on?"Done":"Mark complete";}
+  $("#count").textContent=n+" / "+N+" done";return n;
+}
+$$("[data-done]").forEach(function(b){b.addEventListener("click",function(){done[b.dataset.done]=!done[b.dataset.done];if(paintDone()===N&&!celebrated){celebrated=true;var t=$("#toast");t.classList.add("on");setTimeout(function(){t.classList.remove("on");},5000);}});});
+paintDone();
+if("IntersectionObserver" in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("seen");var i=+e.target.dataset.stage;boxes.forEach(function(g,k){g.classList.toggle("current",k===i-1);});}});},{rootMargin:"-40% 0px -55% 0px"});
+  $$(".stage").forEach(function(s){io.observe(s);});
+}
+
+function qList(host,qs){
+  qs.forEach(function(q,i){
+    var d=document.createElement("div");d.className="qrow";
+    d.innerHTML='<span class="n">'+(i+1)+'</span><div><button type="button" class="reveal" aria-expanded="false">Tap to reveal question '+(i+1)+'</button><p class="qt" hidden>'+esc(q)+'</p></div><button type="button" class="tick" aria-pressed="false" hidden>Discussed</button>';
+    var rv=$(".reveal",d),qt=$(".qt",d),tk=$(".tick",d);
+    rv.addEventListener("click",function(){rv.hidden=true;rv.setAttribute("aria-expanded","true");qt.hidden=false;tk.hidden=false;});
+    tk.addEventListener("click",function(){var v=!d.classList.contains("done");d.classList.toggle("done",v);tk.setAttribute("aria-pressed",v?"true":"false");});
+    host.appendChild(d);
+  });
+}
+
+/* 1 vocabulary recall */
+var recall=[
+ ["After a terrible day at work, Lena went to the shops and bought three new tops. She felt much better.",["retail therapy","a rip-off","a good purchase"],0],
+ ["Tom only wanted to buy milk, but he came home with two bags of snacks.",["He saved up for snacks.","He ended up buying a lot.","He’s a bargain."],1],
+ ["This small coffee costs €12!",["What a bargain!","What a good purchase!","What a rip-off!"],2],
+ ["Marta put away €50 every month for a year to buy a new laptop.",["She saved up for it.","She went crazy shopping.","She couldn’t resist it."],0],
+ ["Ivan saw the advert ten times and finally bought the watch. He didn’t need it.",["He’s a bargain shopper.","He’s a victim of good marketing.","He lives in the now."],1],
+ ["These boots cost €40, and I’ve worn them every day for three years.",["They were a rip-off.","They were retail therapy.","They were a good purchase."],2],
+ ["Sofia buys new clothes every week and can’t stop.",["She’s a shopaholic.","She’s a good purchase.","She ended up."],0],
+ ["There was a 70% sale on chocolate, so I bought ten bars!",["I saved up for it.","I couldn’t resist.","It was a rip-off."],1]
+];
+var rRight=0,rDone=0;
+recall.forEach(function(r,i){
+  var d=document.createElement("article");d.className="rcard";
+  d.innerHTML='<span class="num">#'+(i+1)+'</span><p class="sit">'+esc(r[0])+'</p><div class="ropts" role="group" aria-label="Choose the expression"></div>';
+  var box=$(".ropts",d),first=true;
+  r[1].forEach(function(o,k){
+    var b=document.createElement("button");b.type="button";b.textContent=o;
+    b.addEventListener("click",function(){
+      if(k===r[2]){$$("button",box).forEach(function(x){x.disabled=true;});b.classList.add("right");d.classList.add("solved");rDone++;if(first)rRight++;
+        if(rDone===recall.length)$("#rscore").textContent="First try: "+rRight+" of 8. "+(rRight>=6?"You remember them well!":"Let’s use them again today.");}
+      else{b.classList.add("wrong");b.disabled=true;first=false;}
+    });
+    box.appendChild(b);
+  });
+  $("#recall").appendChild(d);
+});
+qList($("#useQs"),[
+ "What’s the best purchase you’ve made this year? Why was it worth it?",
+ "Have you ever saved up for something for a long time? What was it?",
+ "What can’t you resist when you go shopping?",
+ "Have you ever ended up buying something completely different from what you planned?"
+]);
+
+/* 2 never have I ever */
+[
+ ["…gone on a spontaneous trip.","Where did you go? Who were you with? Was it a good idea?","spontaneous = без планування, «на емоціях»"],
+ ["…eaten something really strange.","What was it? Where did you try it? Did you like it?",""],
+ ["…binge-watched a whole series in one weekend.","Which series was it? Was it worth it?","binge-watch = дивитися серія за серією без зупинки"],
+ ["…sung karaoke in public.","What song did you sing? How did you feel?",""],
+ ["…pulled an all-nighter.","Why? What were you doing? How did you feel the next day?","pull an all-nighter = не спати всю ніч (через роботу, навчання, вечірку)"],
+ ["…got lost in a foreign city.","Where was it? How did you find your way?",""],
+ ["…fallen asleep in the cinema.","What film was it? Did anyone notice?",""],
+ ["…learned something new from a YouTube tutorial.","What did you learn? Did it work?",""]
+].forEach(function(c){
+  var d=document.createElement("article");d.className="ncard";
+  d.innerHTML='<span class="lead">Never have I ever…</span><p class="q">'+esc(c[0].replace(/^…/,""))+'</p>'+(c[2]?'<p class="gl" lang="uk">'+esc(c[2])+'</p>':'')+'<div class="say" aria-live="polite"></div><div class="yn" role="group" aria-label="Your answer"><button type="button" data-v="y" aria-pressed="false">I have!</button><button type="button" data-v="n" aria-pressed="false">Never!</button></div>';
+  var bs=$$(".yn button",d),say=$(".say",d);
+  var verb=c[0].replace(/^…/,"").replace(/\.$/,"");
+  bs.forEach(function(b){b.addEventListener("click",function(){
+    bs.forEach(function(o){o.setAttribute("aria-pressed",o===b?"true":"false");});
+    if(b.dataset.v==="y"){say.innerHTML='<b>Start: “Yes! I’ve '+esc(verb)+'.”</b>'+esc(c[1]);}
+    else{say.innerHTML='<b>Start: “No, I’ve never '+esc(verb)+'.”</b>Would you like to? Why or why not?';}
+    d.classList.add("answered");
+  });});
+  $("#nhie").appendChild(d);
+});
+
+/* 3 vocab badges */
+var vocab=[
+ {c:"Anna doesn’t make plans for next year. She enjoys today and thinks about what’s happening now.",a:"How does Anna live?",t:"live in the now",ua:"жити сьогоднішнім днем",ex:"I try to live in the now and not worry about the future.",h:"“I like to live in the now.”"},
+ {c:"Max is going on holiday next week. He’s really happy and excited when he thinks about it.",a:"How does Max feel about the trip?",t:"look forward to (something)",ua:"з нетерпінням чекати чогось",ex:"I’m looking forward to the weekend.",h:"“I’m really looking forward to that.”"},
+ {c:"On holiday, Ivan doesn’t stay in the hotel. He walks around, visits small streets and finds new places.",a:"What does Ivan like to do?",t:"explore",ua:"досліджувати, відкривати для себе",ex:"I love exploring new cities on foot.",h:"“…just exploring a country that I’ve never been to.”"},
+ {c:"Kate wanted to run 10 km. She trained for three months, and last Sunday she did it!",a:"What did Kate do?",t:"accomplish (something)",ua:"досягти, здійснити щось",ex:"I’ve accomplished a lot this year.",h:"“…things that you have accomplished already?”"},
+ {c:"In Thailand, Dmytro tried a fruit he had never seen before. It was pink and very unusual.",a:"What kind of fruit was it?",t:"exotic",ua:"екзотичний, незвичний",ex:"Have you ever eaten anything exotic?",h:"“Have you ever eaten anything exotic…?”"},
+ {c:"Everyone says bungee jumping is amazing, but Oleh says: “Never. I don’t want to do it at all.”",a:"How does Oleh feel about bungee jumping?",t:"have no desire to (do something)",ua:"зовсім не мати бажання щось робити",ex:"I have no desire to swim with sharks.",h:"“But I really have no desire to do that one.”"},
+ {c:"Marta is shy, but she agreed to give a speech at her friend’s wedding. It was hard, but she did it.",a:"What did Marta do?",t:"step out of your comfort zone",ua:"вийти із зони комфорту",ex:"Moving abroad made me step out of my comfort zone.",h:"",bonus:true},
+ {c:"Andriy saw the northern lights in Norway. He knows he may never see them again.",a:"What kind of experience was it?",t:"a once-in-a-lifetime experience",ua:"унікальний досвід, що буває раз у житті",ex:"Seeing the northern lights was a once-in-a-lifetime experience.",h:"",bonus:true}
+];
+var LOCK='<svg class="lock" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg>';
+var unlocked=0;
+vocab.forEach(function(v,i){
+  var d=document.createElement("article");d.className="badge-card";
+  d.innerHTML='<div class="badge-top"><span class="medal">'+LOCK+'</span><span class="lbl">'+(v.bonus?"Bonus achievement":"Achievement "+(i+1))+'</span></div><p class="clue">'+esc(v.c)+'</p><p class="ask">'+esc(v.a)+'</p><button type="button" class="unlock" aria-expanded="false">Unlock</button><div class="back"><div class="term">'+esc(v.t)+'</div><div class="ua" lang="uk">'+esc(v.ua)+'</div><p class="ex">'+esc(v.ex)+'</p>'+(v.h?'<p class="heard"><b>IN THE VIDEO</b>'+esc(v.h)+'</p>':'<p class="heard"><b>BONUS</b>Not in the video, but great for your list.</p>')+'</div>';
+  var u=$(".unlock",d);
+  u.addEventListener("click",function(){if(d.classList.contains("open"))return;d.classList.add("open");u.setAttribute("aria-expanded","true");$(".lbl",d).textContent="Achievement unlocked";unlocked++;$("#vcount").textContent=unlocked+" of 8 unlocked"+(unlocked===8?". All done!":"");});
+  d._u=u;$("#badges").appendChild(d);
+});
+$("#unlockAll").addEventListener("click",function(){$$(".badge-card").forEach(function(d){d._u.click();});});
+
+/* 4 homework: reading */
+var TF=[["Lisa’s old bucket lists made her happy in December.", false, "“every December I felt a little sad, because the list was still so long.”"], ["The idea of a ta-da list came from a friend.", true, "“my friend Marta gave me a different idea.”"], ["Lisa learned to swim when she was a child.", false, "“I’ve learned to swim (at the age of 30!).”"], ["Lisa was nervous when she gave the speech.", true, "“I was so nervous that my hands were shaking.”"], ["Lisa saw the northern lights in Norway.", true, "“It happened in Norway in 2021.”"], ["Lisa would like to try skydiving one day.", false, "“I have no desire to try it.”"]];
+TF.forEach(function(t,i){
+  var r=document.createElement("div");r.className="tfrow";
+  r.innerHTML='<span class="n">'+(i+1)+'</span><p style="margin:0">'+esc(t[0])+'</p><div class="tfb" role="group" aria-label="True or false"><button type="button">True</button><button type="button">False</button></div><p class="why">'+esc(t[2])+'</p>';
+  $$("button",r).forEach(function(b,k){b.addEventListener("click",function(){var ok=(k===0)===t[1];if(ok){$$("button",r).forEach(function(x){x.disabled=true;});b.classList.add("right");r.classList.add("solved");}else{b.classList.add("wrong");b.disabled=true;}});});
+  $("#tf").appendChild(r);
+});
+$("#printHw").addEventListener("click",function(){document.body.classList.add("print-hw");window.print();setTimeout(function(){document.body.classList.remove("print-hw");},500);});
+$("#copyHw").addEventListener("click",function(){
+  var b=this,t="Homework\n\n1. Read Lisa’s blog post.\n\nI stopped writing bucket lists. Here’s why.\n\nEvery January I used to write a bucket list: learn Spanish, run a marathon, see Japan. And every December I felt a little sad, because the list was still so long. Last year my friend Marta gave me a different idea. “Stop looking at what you haven’t done,” she said. “Write down everything you’ve already accomplished.” She called it a ta-da list.\n\nSo I made a cup of tea and started writing. At first it was hard, but then I remembered more and more.\n\nI’ve lived in three different cities. I’ve learned to swim (at the age of 30!). I’ve been to Georgia twice, and I’ve tried some really exotic food there. I’ve also given a speech at my sister’s wedding. I’m quite shy, so I really had to step out of my comfort zone. I was so nervous that my hands were shaking, but everyone laughed at my jokes.\n\nI’ve seen the northern lights, too. It happened in Norway in 2021. We waited outside in the cold for four hours, and then the sky turned green. It was a once-in-a-lifetime experience.\n\nOf course, there are things I’ve never done. I’ve never been skydiving, and to be honest, I have no desire to try it. I like my feet on the ground!\n\nThe list didn’t change my life, but it changed how I see it. Now I try to live in the now, not only in my plans. I still have dreams, of course. I’m really looking forward to my trip to Portugal in May. I want to explore small towns by the sea and maybe learn to surf. But December doesn’t make me sad anymore. I just open my ta-da list and smile.\n\nLisa\n\n2. True or false?\n1) Lisa’s old bucket lists made her happy in December.\n2) The idea of a ta-da list came from a friend.\n3) Lisa learned to swim when she was a child.\n4) Lisa was nervous when she gave the speech.\n5) Lisa saw the northern lights in Norway.\n6) Lisa would like to try skydiving one day.\n\n3. Small task: start your own ta-da list. Write five things you’ve already done and you’re proud of. Short notes only (lived in Lviv, learned to drive). Bring your list to the next lesson.";
+  function ok(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy the homework text";},1800);}
+  function fb(){var ta=document.createElement("textarea");ta.value=t;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");ok();}catch(e){b.textContent="Copy failed";}document.body.removeChild(ta);}
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb);}else{fb();}
+});
+
+/* clean start */
+$$("input,textarea").forEach(function(f){f.setAttribute("autocomplete","off");if(f.type==="checkbox")f.checked=false;else f.value="";});
+$$("select").forEach(function(s){s.value="";});
+window.addEventListener("pageshow",function(e){if(e.persisted)location.reload();});
+})();
+</script>
+<script type="application/json" id="lesson-meta">{"title": "Ta-da! The Reverse Bucket List · Part 1", "topic": "Зворотний бакет-ліст: розповідь про свій досвід, Never have I ever, блог Лізи", "grammar": "Present Perfect для досвіду (I’ve been…) і Past Simple для подробиць", "tags": ["Розмова", "Лексика", "Граматика", "Читання"], "words": [{"en": "live in the now", "uk": "жити сьогоднішнім днем", "ex": "I try to live in the now and not worry about the future."}, {"en": "look forward to (something)", "uk": "з нетерпінням чекати чогось", "ex": "I’m looking forward to the weekend."}, {"en": "explore", "uk": "досліджувати, відкривати для себе", "ex": "I love exploring new cities on foot."}, {"en": "accomplish (something)", "uk": "досягти, здійснити щось", "ex": "I’ve accomplished a lot this year."}, {"en": "exotic", "uk": "екзотичний, незвичний", "ex": "Have you ever eaten anything exotic?"}, {"en": "have no desire to (do something)", "uk": "зовсім не мати бажання щось робити", "ex": "I have no desire to swim with sharks."}, {"en": "step out of your comfort zone", "uk": "вийти із зони комфорту", "ex": "Moving abroad made me step out of my comfort zone."}, {"en": "a once-in-a-lifetime experience", "uk": "унікальний досвід, що буває раз у житті", "ex": "Seeing the northern lights was a once-in-a-lifetime experience."}, {"en": "spontaneous", "uk": "без планування, «на емоціях»", "ex": "I’ve gone on a spontaneous trip."}, {"en": "binge-watch", "uk": "дивитися серію за серією без зупинки", "ex": "I’ve binge-watched a whole series in one weekend."}, {"en": "pull an all-nighter", "uk": "не спати всю ніч", "ex": "I’ve pulled an all-nighter."}]}</script>
+</body>
+</html>
