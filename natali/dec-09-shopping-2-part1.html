@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shopping 2 · Part 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F2F6FB; --card:#FFFFFF; --ink:#16263F; --muted:#5E6E85; --line:#DAE4F0;
+  --teal:#2F5D9B; --teal-soft:#E1ECFA; --peach:#FFB547; --peach-soft:#FFF1D6; --rose:#E4572E; --rose-soft:#FCE1D8;
+  --ok:#2F7D4F; --ok-soft:#DDF0E3; --bad:#C0392B; --bad-soft:#FBE0DC; --skin:#F7D9C4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Nunito',system-ui,sans-serif;font-size:17px;line-height:1.55}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;color:var(--ink);line-height:1.15;margin:0}
+.wrap{max-width:940px;margin:0 auto;padding:0 18px}
+button{font-family:inherit}
+
+.hero{background:linear-gradient(135deg,#2F5D9B 0%,#1B3A66 100%);color:#fff;padding:36px 0 30px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:repeating-linear-gradient(90deg,var(--peach) 0 40px,#fff 40px 80px,var(--rose) 80px 120px)}
+.hero .tag{display:inline-block;background:var(--peach);color:var(--ink);font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:4px 12px;border-radius:99px}
+.hero h1{color:#fff;font-size:clamp(32px,6vw,52px);margin:14px 0 8px;font-weight:800}
+.hero p{margin:0;max-width:650px;opacity:.95;font-size:18px}
+.hero .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.chip{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);padding:5px 12px;border-radius:99px;font-size:14px;font-weight:700}
+.hero .sign{position:absolute;right:24px;top:20px;font-size:50px;opacity:.9}
+@media(max-width:600px){.hero .sign{display:none}}
+
+.audiobar{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:20px 0 0}
+.audiobar summary{cursor:pointer;padding:12px 18px;font-weight:800}
+.audiobar .in{padding:4px 18px 16px;display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}
+@media(max-width:640px){.audiobar .in{grid-template-columns:1fr}}
+.audiobar label{display:block;font-weight:800;font-size:14px;margin-bottom:4px}
+.audiobar select{width:100%;padding:8px 10px;border:2px solid var(--line);border-radius:10px;font-family:inherit;font-size:15px;background:#fff}
+.audiobar .row{display:flex;gap:8px;align-items:center;margin-top:6px}
+.audiobar .full{grid-column:1/-1}
+.audiobar .tip{font-size:14px;color:var(--muted)}
+.audiobar input[type=range]{width:100%;accent-color:var(--teal)}
+
+.line{position:sticky;top:0;z-index:50;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 2px 10px rgba(20,52,59,.06);margin-top:20px}
+.line-inner{display:flex;align-items:center;gap:10px;padding:10px 18px;max-width:940px;margin:0 auto}
+.stops{flex:1;display:flex;justify-content:space-between;position:relative;overflow-x:auto;padding:4px 2px;scrollbar-width:none}
+.stops::-webkit-scrollbar{display:none}
+.stops:before{content:"";position:absolute;left:14px;right:14px;top:17px;height:3px;background:var(--line);z-index:0}
+.stops .fill{position:absolute;left:14px;top:17px;height:3px;background:var(--teal);z-index:0;width:0;transition:width .4s}
+.stop{position:relative;z-index:1;background:none;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:62px;color:var(--muted);font-size:11px;font-weight:700}
+.stop i{width:28px;height:28px;border-radius:50%;background:var(--card);border:3px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:12px;color:var(--muted);transition:.25s}
+.stop.on i{border-color:var(--teal);background:var(--teal);color:#fff;transform:scale(1.1)}
+.stop.done i{border-color:var(--teal);color:var(--teal)}
+.stop.on{color:var(--teal)}
+.ua-btn{border:2px solid var(--teal);background:var(--card);color:var(--teal);font-weight:800;border-radius:99px;padding:6px 12px;cursor:pointer;font-size:13px;white-space:nowrap}
+body.ua-on .ua-btn{background:var(--teal);color:#fff}
+
+.ua{display:none;color:#B5502F;font-size:.88em;font-weight:600}
+body.ua-on .ua{display:block;margin-top:2px}
+.always-ua{display:block !important;color:#B5502F;font-weight:700}
+
+.step{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px 24px;margin:26px 0;box-shadow:0 6px 22px rgba(20,52,59,.06)}
+.step-head{display:flex;align-items:center;gap:14px;margin-bottom:6px;flex-wrap:wrap}
+.num{width:42px;height:42px;border-radius:50%;background:var(--peach);color:var(--ink);display:grid;place-items:center;font-family:'Fraunces',serif;font-weight:800;font-size:20px;flex:none}
+.step h2{font-size:clamp(24px,4vw,32px)}
+.time{margin-left:auto;background:var(--peach-soft);color:var(--ink);font-weight:800;font-size:13px;padding:4px 12px;border-radius:99px}
+.goal{color:var(--muted);margin:2px 0 14px}
+.task{background:var(--teal-soft);border-left:5px solid var(--teal);border-radius:10px;padding:10px 14px;margin:20px 0 12px;font-weight:700}
+.task small{display:block;font-weight:600;color:var(--muted)}
+.how{background:var(--peach-soft);border-radius:14px;padding:12px 16px;margin:10px 0;font-weight:700}
+.how ol{margin:6px 0 0 20px;padding:0}
+.how li{margin:3px 0}
+
+.btn{background:var(--teal);color:#fff;border:0;border-radius:99px;padding:10px 20px;font-weight:800;font-size:15px;cursor:pointer;transition:transform .12s,background .2s;text-decoration:none;display:inline-block}
+.btn:hover{background:#234A7D;transform:translateY(-1px)}
+.btn.alt{background:var(--card);color:var(--teal);border:2px solid var(--teal)}
+.btn.peach{background:var(--peach);color:var(--ink)}
+.btn.rose{background:var(--rose)}
+.btn.sm{padding:6px 14px;font-size:14px}
+.btn.on{background:var(--rose);border-color:var(--rose);color:#fff}
+.play{width:36px;height:36px;border-radius:50%;border:0;background:var(--teal);color:#fff;cursor:pointer;font-size:14px;flex:none;display:inline-grid;place-items:center}
+.play:hover{background:#234A7D}
+.play.on{background:var(--rose)}
+
+.qgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.qcard{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-weight:700}
+.qcard b{font-family:'Fraunces',serif;color:var(--rose);margin-right:6px}
+.qcard.y{background:var(--peach-soft);border-color:var(--peach)}
+
+.moods{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.mood{border:2px solid var(--line);background:#fff;border-radius:16px;padding:10px 16px;font-size:16px;font-weight:800;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:92px}
+.mood span{font-size:30px}
+.mood.sel{border-color:var(--teal);background:var(--teal-soft)}
+
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.fcard{position:relative;background:var(--bg);border:2px solid var(--line);border-radius:16px;min-height:150px;padding:14px;cursor:pointer;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;transition:.2s}
+.fcard:hover{border-color:var(--teal)}
+.fcard .emo{font-size:34px;line-height:1}
+.fcard .en{font-family:'Fraunces',serif;font-weight:800;font-size:21px;color:var(--ink);margin-top:6px}
+.fcard .back{display:none;flex-direction:column;gap:4px}
+.fcard.flip{background:var(--peach-soft);border-color:var(--peach)}
+.fcard.flip .front{display:none}
+.fcard.flip .back{display:flex}
+.fcard .back .u{font-weight:800;color:#B5502F;font-size:18px}
+.fcard .back .ex{font-size:14px}
+.fcard .mini{position:absolute;right:8px;top:8px;width:28px;height:28px;font-size:11px}
+
+.bodybox{display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:18px;align-items:start;margin:10px 0}
+@media(max-width:700px){.bodybox{grid-template-columns:1fr}}
+.bodysvg{background:#fff;border:2px solid var(--teal);border-radius:20px;padding:6px;max-width:300px;margin:0 auto;width:100%}
+.bodysvg svg{width:100%;height:auto;display:block}
+.part{cursor:pointer;fill:rgba(244,162,97,0);stroke:none;transition:fill .15s}
+.part:hover{fill:rgba(244,162,97,.35)}
+.part.sel{fill:rgba(244,162,97,.6)}
+.part.good{fill:rgba(47,170,100,.6)}
+.part.bad{fill:rgba(231,76,60,.55)}
+.scene{display:grid;grid-template-columns:200px 1fr;gap:16px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0}
+@media(max-width:640px){.scene{grid-template-columns:1fr}}
+.ph{position:relative;border-radius:12px;overflow:hidden;min-height:150px;background:linear-gradient(135deg,var(--teal-soft),var(--peach-soft));display:grid;place-items:center;font-size:60px}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph label{position:absolute;left:6px;bottom:6px;font-size:12px;font-weight:800;background:rgba(255,255,255,.85);border-radius:99px;padding:2px 10px;cursor:pointer;color:var(--teal)}
+.ph input{display:none}
+.scene h3{font-size:20px;margin-bottom:4px}
+.sline{margin:3px 0;font-weight:600}
+.sline b{color:var(--rose)}
+.wchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.wchip{border:2px solid var(--teal);background:#fff;color:var(--teal);border-radius:99px;padding:4px 12px;font-weight:800;cursor:pointer;font-size:15px}
+.wchip.open{background:var(--teal);color:#fff}
+.wtr{margin-top:6px;font-weight:800;color:#B5502F;min-height:1.4em}
+.bodyinfo{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:16px 18px;min-height:150px}
+.bodyinfo .big{font-family:'Fraunces',serif;font-size:34px;font-weight:800;color:var(--teal)}
+.bodyinfo .sent{font-size:20px;font-weight:800;margin-top:4px}
+.bodymodes{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.bodyfb{font-weight:800;margin-top:8px;min-height:1.4em}
+.bodyfb.ok{color:var(--ok)} .bodyfb.no{color:var(--bad)}
+
+.audiobox{background:var(--bg);border:2px dashed var(--teal);border-radius:16px;padding:16px;margin:12px 0}
+.audiobox .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:6px 0}
+.audiobox audio{width:100%;margin-top:8px}
+.audiobox .note{font-size:14px;color:var(--muted)}
+.own{margin-top:10px;font-size:14px;color:var(--muted);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.own input{display:none}
+
+.video{position:relative;padding-top:56.25%;border-radius:16px;overflow:hidden;background:#000;margin:10px 0}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.credit{font-size:14px;color:var(--muted)}
+.credit a{color:var(--teal);font-weight:800}
+
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.pcard{border:2px solid var(--line);border-radius:16px;padding:14px;background:#fff;display:flex;flex-direction:column;gap:8px}
+.pcard.fav{border-color:var(--peach);background:var(--peach-soft)}
+.pcard .sit{font-weight:700;color:#B5502F}
+.pcard .eng{display:none;font-family:'Fraunces',serif;font-weight:800;font-size:19px;color:var(--ink)}
+.pcard.show .eng{display:block}
+.pcard .row{display:flex;gap:8px;align-items:center}
+.pcard .star{margin-left:auto;background:none;border:0;font-size:24px;cursor:pointer;color:#d8c7a8}
+.pcard.fav .star{color:var(--peach)}
+.favcount{font-weight:800;margin:8px 0}
+.formula{background:var(--ink);color:#fff;border-radius:16px;padding:16px 20px;margin:14px 0;font-weight:700}
+.formula .f{font-family:'Fraunces',serif;font-size:clamp(18px,3.2vw,24px);margin:4px 0}
+.formula em{font-style:normal;color:var(--peach)}
+.contrast{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+@media(max-width:640px){.contrast{grid-template-columns:1fr}}
+.contrast div{border-radius:14px;padding:12px 16px;font-weight:700}
+.contrast .c1{background:var(--teal-soft);border:2px solid var(--teal)}
+.contrast .c2{background:var(--rose-soft);border:2px solid var(--rose)}
+.contrast b{display:block;font-family:'Fraunces',serif;font-size:19px;margin-bottom:4px}
+
+.qblock{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:10px 0;background:#fff}
+.qblock .q{font-weight:800;margin-bottom:8px;display:flex;gap:10px;align-items:center}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{border:2px solid var(--line);background:var(--card);border-radius:12px;padding:8px 14px;font-weight:700;cursor:pointer;font-size:16px;color:var(--ink);text-align:left}
+.opt:hover{border-color:var(--teal)}
+.opt.right{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.opt.locked{cursor:default}
+.score{margin-top:10px;font-weight:800}
+.fb{font-weight:800;margin-top:8px;min-height:1.2em}
+.fb.ok{color:var(--ok)} .fb.no{color:var(--bad)}
+.check{display:flex;gap:10px;align-items:center;padding:8px 12px;border:2px solid var(--line);border-radius:12px;margin:6px 0;cursor:pointer;background:#fff;font-weight:700}
+.check input{width:20px;height:20px;accent-color:var(--teal)}
+.check.right{background:var(--ok-soft);border-color:var(--ok)}
+.check.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.order{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.ochip{border:2px solid var(--line);background:#fff;border-radius:12px;padding:8px 14px;font-weight:700;cursor:pointer;font-size:16px}
+.ochip.used{opacity:.35;pointer-events:none}
+.answerline{min-height:46px;border:2px dashed var(--line);border-radius:12px;padding:8px 10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.answerline .ochip{background:var(--teal-soft);border-color:var(--teal)}
+
+.advcard{background:var(--ink);color:#fff;border-radius:18px;padding:18px 22px;margin:12px 0;min-height:130px}
+.advcard .tag{display:inline-block;background:var(--peach);color:var(--ink);font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:3px 10px;border-radius:99px}
+.advcard .big{font-family:'Fraunces',serif;font-size:26px;color:var(--peach);margin-top:8px}
+.advcard .ua{color:#FCD5BE}
+.advcard .hint{display:none;margin-top:10px;background:rgba(255,255,255,.1);border-radius:10px;padding:10px 14px;font-weight:700}
+.advcard .hint.show{display:block}
+.advcard .play{margin-top:8px}
+.advcard .act{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+
+.sim{border:3px solid var(--teal);border-radius:20px;background:#F8FCFA;padding:14px}
+.simtop{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.simtop .grow{flex:1;min-width:120px;font-weight:800;color:var(--teal)}
+.chat{display:flex;flex-direction:column;gap:10px;max-height:420px;overflow-y:auto;padding:6px 4px}
+.msg{display:flex;gap:8px;align-items:flex-start;max-width:92%}
+.msg .av{font-size:26px;flex:none}
+.bub{border-radius:16px;padding:10px 14px;font-weight:700;line-height:1.4}
+.msg.doc .bub{background:#fff;border:2px solid var(--teal)}
+.msg.me{align-self:flex-end;flex-direction:row-reverse}
+.msg.me .bub{background:var(--teal-soft);border:2px solid var(--teal)}
+.hidetext .msg.doc .bub .tx{filter:blur(6px);user-select:none}
+.msg .play{width:30px;height:30px;font-size:12px}
+.choices{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.choice{display:flex;gap:8px;align-items:center}
+.choice .pick{flex:1;text-align:left;border:2px solid var(--teal);background:#fff;border-radius:14px;padding:10px 14px;font-weight:800;font-size:17px;cursor:pointer;color:var(--ink)}
+.choice .pick:hover{background:var(--teal-soft)}
+.choice .pick.own{border-style:dashed;color:var(--muted)}
+.choice .play{width:30px;height:30px;font-size:12px}
+.simhelp{font-weight:700;color:var(--muted);margin:6px 0}
+.endbox{background:var(--peach-soft);border:2px solid var(--peach);border-radius:14px;padding:12px 16px;margin-top:10px;font-weight:700}
+.endbox ul{margin:6px 0 6px 18px;padding:0}
+.controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.timer{font-family:'Fraunces',serif;font-size:34px;min-width:110px}
+.timer.low{color:var(--rose)}
+
+.ticks label{display:flex;gap:10px;align-items:center;padding:8px 0;font-weight:700;cursor:pointer}
+.ticks input{width:20px;height:20px;accent-color:var(--teal)}
+.card{background:var(--bg);border:2px dashed var(--teal);border-radius:16px;padding:16px 20px;font-size:19px;font-weight:700;line-height:2}
+.blank{display:inline-block;min-width:110px;border-bottom:3px dotted var(--teal);height:1.1em;vertical-align:baseline}
+.recbox{background:var(--bg);border:2px dashed var(--teal);border-radius:16px;padding:14px 16px;margin:12px 0}
+.recbox .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.recbox audio{width:100%;margin-top:8px}
+.recmsg{font-size:14px;color:var(--muted);margin-top:6px}
+
+
+.finish{text-align:center;padding:30px 24px}
+.stamp{display:none;margin:20px auto;width:210px;height:210px;border-radius:50%;border:6px double var(--teal);color:var(--teal);place-items:center;text-align:center;transform:rotate(-8deg);font-family:'Fraunces',serif;font-weight:800;font-size:22px;line-height:1.1}
+.stamp.show{display:grid;animation:pop .6s cubic-bezier(.2,1.6,.4,1)}
+.stamp small{display:block;font-family:'Nunito',sans-serif;font-size:13px;letter-spacing:.1em;font-weight:800;margin-top:6px}
+@keyframes pop{0%{transform:scale(.2) rotate(-40deg);opacity:0}100%{transform:scale(1) rotate(-8deg);opacity:1}}
+.confetti{position:fixed;top:-20px;width:10px;height:14px;z-index:999;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.9}}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:10px 0 50px}
+.hidetext .msg.doc .bub.reveal .tx{filter:none}
+.dlg.hidetext .msg .bub .tx{filter:blur(6px);user-select:none}
+.dlg{display:flex;flex-direction:column;gap:10px;margin:8px 0}
+.bub small{font-weight:800;color:var(--muted);font-size:12px}
+.phonebtns{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+.scbar{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.scsit{margin-bottom:8px}
+.phoneout{background:var(--bg);border:2px dashed var(--teal);border-radius:16px;padding:12px 16px;margin:10px 0}
+.sline.blur{filter:blur(6px);user-select:none}
+.choice{flex-wrap:wrap}
+.choice input{min-width:0;width:100%;flex:1 1 180px}
+.scene{grid-template-columns:140px 1fr}
+.ph{font-size:44px}
+@media(max-width:640px){.scene{grid-template-columns:1fr}}
+.phrasebank{margin:10px 0}
+.phrasebank .choice{align-items:center}
+.cmpcard{background:var(--bg);border:2px solid var(--teal);border-radius:18px;padding:18px;margin:12px 0;text-align:center}
+.cmpvs{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;font-family:'Fraunces',serif;font-size:26px;font-weight:700;color:var(--ink)}
+.cmpvs b{font-size:16px;color:var(--rose)}
+.cmpw{margin-top:12px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+
+.pic{position:relative;width:100%;aspect-ratio:16/10;background:linear-gradient(135deg,#DCE8F7,#F7E7C9);border-radius:12px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.pic .emo{font-size:48px;line-height:1}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cmpside{display:flex;flex-direction:column;gap:6px;align-items:center;width:200px;max-width:42%}
+.cmpside span{font-size:22px}
+.chask{background:#FFF4DD;border:2px solid var(--peach);border-radius:14px;padding:10px 14px;font-weight:800;margin:8px 0}
+.chgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0}
+.chcard{position:relative;background:#fff;border:2px solid #D6E1F0;border-radius:18px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.chcard.sel{border-color:var(--teal);box-shadow:0 0 0 4px rgba(47,93,155,.18);background:#F4F8FE}
+.chtag{position:absolute;top:16px;left:16px;z-index:2;background:var(--teal);color:#fff;font-weight:900;border-radius:50%;width:30px;height:30px;display:flex;align-items:center;justify-content:center}
+.chbody h3{margin:2px 0 2px;font-family:'Fraunces',serif;font-size:21px}
+.chprice{font-family:'Fraunces',serif;font-size:26px;font-weight:800;color:var(--rose)}
+.chprice small{font-family:'Nunito',sans-serif;font-size:13px;color:#5a6b85;font-weight:700}
+.chbody ul{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:4px}
+.chbody li{display:grid;grid-template-columns:24px 1fr;grid-template-areas:"i l" "i v";font-size:14px;line-height:1.25}
+.chbody li span{grid-area:i;font-size:17px}
+.chbody li i{grid-area:l;font-style:normal;color:#5a6b85;font-size:12px}
+.chbody li b{grid-area:v}
+.chpick{margin-top:auto;align-self:stretch}
+.chwords{margin:6px 0 10px;line-height:2.1}
+.chex{margin:8px 0}
+.chresbox{background:#EAF5EC;border:2px solid #4CAF73;border-radius:14px;padding:10px 14px;margin:8px 0}
+.chwhy{background:#FFF4DD;border:2px solid var(--peach);border-radius:14px;padding:10px 14px;font-weight:800;font-size:18px;margin:6px 0}
+@media(max-width:760px){.chgrid{grid-template-columns:1fr}.wstrip{grid-template-columns:repeat(2,1fr)}.cmpside{width:42%}}
+
+.scale{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin:12px 0 8px}
+.sc{border:2px solid transparent;border-radius:16px;padding:10px 4px;font:inherit;font-weight:800;font-size:13px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;color:#16263F}
+.sc span{font-size:32px;line-height:1}
+.sc0{background:#BFE8CC}.sc1{background:#D3EEC0}.sc2{background:#E6F3B8}.sc3{background:#FFF1B0}.sc4{background:#FFDDA6}.sc5{background:#FFC4A0}.sc6{background:#FFA99A}
+.sc.sel{border-color:var(--teal);box-shadow:0 0 0 4px rgba(47,93,155,.25);transform:translateY(-3px)}
+.scalefb{background:#fff;border:2px dashed #C9D6EA;border-radius:14px;padding:10px 14px;margin:4px 0 12px;min-height:24px}
+.sayq{color:var(--rose);font-weight:800;margin-left:8px}
+.pat{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0}
+.pc{background:#fff;border:2px solid #D6E1F0;border-radius:16px;padding:12px 14px}
+.pt{font-weight:900;font-size:15px;margin-bottom:6px}.pt .ua{display:block;font-weight:600;font-size:12px}
+.pf{font-family:'Fraunces',serif;font-size:22px;font-weight:800;color:var(--teal);background:var(--bg);border-radius:10px;padding:4px 10px;display:inline-block;margin-bottom:8px}
+.pe{font-size:17px;font-weight:700;padding:2px 0}
+.pe em,.pf em{font-style:normal;color:var(--rose);font-weight:900}
+.pc.long{border-color:var(--peach)}.pc.irr{border-color:#7AB892}
+.pc.than{grid-column:1/-1;background:#FFF4DD;border-color:var(--peach)}
+.pe.big{font-size:21px;padding:4px 0}.pe em.th{background:var(--peach);padding:0 8px;border-radius:8px;color:var(--ink)}
+@media(max-width:760px){.scale{grid-template-columns:repeat(4,1fr)}.pat{grid-template-columns:1fr}}
+
+.vgt{font-family:'Fraunces',serif;font-size:20px;margin:16px 0 6px;color:var(--ink)}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+.vw{position:relative;display:grid;grid-template-columns:1fr 36px;grid-template-areas:"t p" "u p";align-items:center;gap:0 8px;background:#fff;border:2px solid #D6E1F0;border-radius:14px;padding:8px 10px}
+.vw .vtxt{grid-area:t;background:none;border:0;text-align:left;font:800 16px 'Nunito',sans-serif;color:var(--ink);cursor:pointer;padding:0}
+.vw .vua{grid-area:u;display:none;font-size:13px;color:#5a6b85;font-weight:700}
+.vw.open{border-color:var(--teal);background:#F4F8FE}
+.vw.open .vua{display:block}
+.vw .play{grid-area:p}
+.lbg{margin:14px 0;padding:12px;border:2px solid #D6E1F0;border-radius:18px;background:var(--bg)}
+.lbrow{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:8px 0}
+.pcard{display:flex;flex-direction:column;gap:4px;align-items:flex-start;text-align:left;background:#fff;border:2px solid #D6E1F0;border-radius:16px;padding:12px;font-family:inherit;color:var(--ink);cursor:pointer}
+.pcard.shopcard{cursor:default}
+.pcard:hover{border-color:var(--teal)}
+.pcard.right{border-color:#4CAF73;background:#EAF5EC}
+.pcard.wrong{border-color:#D9534F;background:#FDECEA}
+.pcard.sel{border-color:var(--teal);box-shadow:0 0 0 4px rgba(47,93,155,.18)}
+.pcard.hint{border-color:var(--peach);background:#FFF4DD}
+.pcard .pemo{font-size:42px;line-height:1}
+.pcard h4{margin:2px 0;font-family:'Fraunces',serif;font-size:18px}
+.plist{list-style:none;margin:2px 0 0;padding:0;font-size:14px;line-height:1.5}
+.pcard .btn{margin-top:auto;align-self:stretch}
+.lbq{font-weight:800;margin:4px 0}
+.lbqn{background:var(--teal);color:#fff;border-radius:99px;padding:2px 10px;margin-right:6px;font-size:13px}
+.ok{color:#2E8B57;font-weight:900}
+.no{color:#C0392B;font-weight:900}
+.shopgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.slrow{display:flex;align-items:center;gap:8px;width:100%;margin:4px 0;background:#fff;border:2px solid #D6E1F0;border-radius:12px;padding:8px 12px;font:800 16px 'Nunito',sans-serif;color:var(--ink);cursor:pointer;text-align:left}
+.slrow em{margin-left:auto;font-style:normal;color:var(--rose);font-size:14px}
+.slrow.cur{border-color:var(--teal);background:#F4F8FE}
+.slrow.done{background:#EAF5EC;border-color:#4CAF73}
+.basket{background:#fff;border:2px dashed var(--teal);border-radius:14px;padding:10px 14px;min-height:60px}
+.basket .empty{color:#5a6b85;font-weight:700}
+.brow{display:flex;justify-content:space-between;padding:4px 0;font-weight:700}
+.brow.total{border-top:2px solid var(--teal);margin-top:4px;font-size:18px}
+.shelf{margin:14px 0}
+.shintro,.shq,.shans{margin:8px 0;font-weight:700}
+.shans{background:#FFF4DD;border:2px solid var(--peach);border-radius:14px;padding:10px 14px}
+.shq{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.who{font-weight:900;color:var(--teal)}
+.receipt{background:#fff;border:2px solid #333;border-radius:6px;max-width:420px;margin:14px 0;padding:14px 18px;font-family:'Courier New',monospace}
+.receipt .rh{text-align:center;font-weight:900;margin-bottom:6px}
+.receipt .rl{display:flex;justify-content:space-between}
+.receipt .rt{border-top:2px dashed #333;margin-top:6px;padding-top:6px;font-size:18px}
+.receipt .cashier,.receipt .youans{font-family:'Nunito',sans-serif;margin-top:10px;font-weight:700}
+@media(max-width:760px){.lbrow{grid-template-columns:1fr}.shopgrid{grid-template-columns:1fr}}
+
+.paper{background:#FFFDF2;border:2px solid #E5D9A8;border-radius:14px;padding:16px 20px;background-image:repeating-linear-gradient(transparent,transparent 33px,#EADFB4 34px)}
+.ptitle{font-family:'Fraunces',serif;font-weight:900;letter-spacing:2px;text-align:center;font-size:20px;margin-bottom:6px;color:var(--ink)}
+.pcols{display:grid;grid-template-columns:1fr 1fr;gap:4px 28px}
+.psh{font-weight:900;color:var(--rose);margin:10px 0 2px}
+.pline{padding:2px 0}
+.ptop{display:flex;align-items:center;gap:8px;min-height:34px}
+.pchk{font-size:22px;cursor:pointer;line-height:1;color:var(--teal)}
+.ptxt{flex:1;background:none;border:0;text-align:left;font:800 17px 'Nunito',sans-serif;color:var(--ink);cursor:pointer;padding:0}
+.pline .play{width:30px;height:30px;font-size:12px}
+.pdet{display:none;padding:2px 0 8px 30px;font-size:15px;line-height:1.35}
+.pdet .pua{display:block;color:#5a6b85;font-weight:700;margin-bottom:2px}
+.pline.open .pdet{display:block}
+.pline.open .ptxt{color:var(--teal)}
+.chat{display:flex;flex-direction:column;gap:10px;margin:10px 0}
+.msg{max-width:560px;background:#fff;border:2px solid #D6E1F0;border-radius:18px 18px 18px 4px;padding:8px 14px}
+.msg .from{font-size:12px;font-weight:900;color:var(--rose);text-transform:uppercase}
+.msg p{margin:2px 0;font-size:17px;line-height:1.45}
+.sup{color:var(--teal);background:#E3EEFB;border-radius:6px;padding:0 4px}
+.bridge{background:#FFF4DD;border:2px solid var(--peach);border-radius:14px;padding:10px 14px;margin:12px 0;font-weight:700}
+.shpanel{background:#fff;border:2px solid #D6E1F0;border-radius:18px;padding:6px 16px}
+.shrow{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #E5ECF6}
+.shrow:last-child{border-bottom:0}
+.shn{flex:none;width:30px;height:30px;border-radius:50%;background:var(--teal);color:#fff;font-weight:900;display:grid;place-items:center}
+.shc{flex:1;min-width:0}
+.shl{font-size:13px;font-weight:900;color:#5a6b85;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.shq{display:flex;flex-wrap:wrap;gap:6px}
+.shans{margin:2px 0 8px}
+.shrow .lbrow{margin:4px 0 0}
+@media(max-width:760px){.pcols{grid-template-columns:1fr}}
+
+.chat{background:#F3F6FB;border-radius:18px;padding:12px;max-width:620px}
+.chathead{font-weight:900;color:var(--ink);border-bottom:1px solid #D6E1F0;padding-bottom:6px}
+.pline small{font-weight:600;color:#5a6b85;font-size:13px}
+.ptxt{line-height:1.25}
+.pdet .pvu{display:block;color:#5a6b85;font-size:13px;margin-bottom:2px}
+.hide{display:none}
+.shnote{flex-basis:100%;font-size:13px;color:#5a6b85;font-weight:700;margin-top:2px}
+.wchip.main{border-width:3px}
+
+/* ---- shop theme ---- */
+:root{--bg:#F5F8F1;--teal:#1F7A4D;--teal-soft:#DDF3E6;--line:#DCE8DC;--peach-soft:#FFF1D6}
+.hero{background:linear-gradient(135deg,#1F7A4D 0%,#14543A 100%);padding-top:0}
+.hero:before{content:"";display:block;height:14px;background:repeating-linear-gradient(90deg,#fff 0 36px,#E4572E 36px 72px)}
+.storebar{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.25);margin-bottom:6px}
+.storebar .logo{font-family:'Fraunces',serif;font-weight:900;font-size:22px;white-space:nowrap}
+.storebar .search{flex:1;background:#fff;color:#5E6E85;border-radius:99px;padding:8px 16px;font-size:14px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.storebar .cart{background:var(--peach);color:var(--ink);border-radius:99px;padding:8px 14px;font-weight:900;white-space:nowrap}
+.step{position:relative}
+.step-head:before{content:"AISLE";background:var(--teal);color:#fff;font-weight:900;font-size:11px;letter-spacing:.12em;padding:3px 9px;border-radius:6px;order:-2;align-self:center}
+.step-head .num{border-radius:10px;background:#fff;border:3px solid var(--teal);color:var(--teal)}
+.time{position:relative;background:var(--peach);padding:4px 12px 4px 20px;clip-path:polygon(10px 0,100% 0,100% 100%,10px 100%,0 50%)}
+.tiles .qcard{position:relative;background:#fff;border:2px solid var(--line);border-radius:16px;padding:16px 16px 14px;box-shadow:0 3px 0 var(--line)}
+.tiles .qcard .temo{display:block;font-size:34px;margin-bottom:4px}
+.tiles .qcard.y{background:#fff;border-color:var(--line)}
+.tiles .qcard b{position:absolute;top:10px;right:12px;background:var(--peach);color:var(--ink);border-radius:8px;padding:0 8px;margin:0;font-size:14px}
+footer{background:#14543A;color:#fff}
+.mission{background:#fff;border:2px dashed var(--teal);border-radius:14px;padding:12px 16px;margin:12px 0}
+.mission .mh{font-weight:900;margin-bottom:4px;color:var(--teal)}
+.ptypes{list-style:none;margin:0 0 4px 30px;padding:0;font-size:14px;line-height:1.5}
+.ptypes .pen{font-weight:700;color:var(--ink)}
+.ptypes .pun{display:none;color:#5a6b85}
+.pline.open .ptypes .pun{display:inline}
+.pw{font-weight:800}
+.pdet{margin-top:0}
+@media(max-width:600px){.storebar .search{display:none}.storebar{justify-content:space-between}}
+.pcols{display:block;column-count:2;column-gap:28px}
+.pline{break-inside:avoid}
+.psh{break-after:avoid}
+@media(max-width:760px){.pcols{column-count:1}}
+
+.pq{display:block;margin-top:4px;color:var(--teal);font-weight:800;font-size:14px}
+.modes{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 8px}
+.addq,.writeq{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.addq input,.writeq input{flex:1;min-width:180px;font:700 15px 'Nunito',sans-serif;padding:8px 12px;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.fillin{display:inline-block;font:700 16px 'Nunito',sans-serif;padding:2px 8px;border:0;border-bottom:3px dotted var(--teal);background:transparent;color:var(--ink);max-width:100%}
+.writeq input{font-size:17px}
+.wqfb{margin-top:6px;font-weight:800}
+.mission.win{border-style:solid;background:#EAF7EE;animation:pop2 .6s cubic-bezier(.2,1.6,.4,1);text-align:center}
+.mission.win .sline{text-align:left;max-width:520px;margin:2px auto}
+.trophy{font-size:56px;animation:bob 1.2s ease-in-out infinite}
+.winh{font-family:'Fraunces',serif;font-weight:800;font-size:22px;color:var(--teal);margin-bottom:8px}
+@keyframes pop2{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-8px) rotate(6deg)}}
+.fallemo{position:fixed;top:-40px;z-index:999;pointer-events:none;animation:fall linear forwards}
+
+.plist .tl{font-size:13px;color:var(--ink)}
+.dots{letter-spacing:2px;color:var(--rose);font-size:12px}
+.acard{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:2px solid var(--line,#d8e6dc);border-radius:14px;padding:12px 14px;margin:8px 0;cursor:pointer;font:inherit}
+.acard .aemo{font-size:28px}.acard .atxt{flex:1;display:flex;flex-direction:column;gap:2px}.acard small{color:#6a7a70}
+.acard .achk{font-size:22px}.acard.done{background:#eaf6ee;border-color:#1F7A4D}
+.dl{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;margin:8px 0;max-width:92%}
+.dl.cash{background:#eaf6ee;border:2px solid #b9dcc6}.dl.cust{background:#fff4e6;border:2px solid #f0d3ae;margin-left:auto}
+.dwho{font-weight:900;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#1F7A4D;min-width:64px}
+.dtx{flex:1;font-weight:700}
+.chkrow{display:flex;align-items:center;gap:10px;background:#eaf6ee;border:2px solid #b9dcc6;border-radius:14px;padding:10px 14px;margin:10px 0 4px}
+.chkans{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0}.chkans input{flex:1;min-width:180px;padding:10px 12px;border:2px solid #b9dcc6;border-radius:10px;font:inherit}
+.hintbar{background:#fff4e6;border-radius:10px;padding:8px 12px;margin:8px 0;font-weight:700}
+.receipt .rl{width:100%;background:none;border:0;border-bottom:1px dotted #999;padding:6px 2px;font:inherit;cursor:pointer;text-align:left}
+.receipt .rl:hover{background:#f3f7f4}.receipt .rl.err{background:#d9f2e1;font-weight:900}.receipt .rl.wrong{background:#fde2e2}
+.receipt .rt{display:flex;justify-content:space-between}
+.chkfin,.chkdone{background:#fff;border:2px dashed #1F7A4D;border-radius:14px;padding:12px 14px;margin:12px 0}
+.chkdone{background:#eaf6ee;font-weight:800}
+
+.ladtab{border-collapse:collapse;width:100%;max-width:640px;table-layout:fixed}.ladtab th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:#6a7a70;padding:4px 6px}
+.ladtab td{padding:4px 6px}.ladin{width:100%;padding:8px 10px;border:2px solid #b9dcc6;border-radius:10px;font:inherit;min-width:0;box-sizing:border-box}
+.ladin.good{background:#d9f2e1;border-color:#1F7A4D}.ladin.bad{background:#fde2e2;border-color:#d66}.ladin.ex{background:#eef3ef;color:#555}
+.wqfb.good{color:#1F7A4D}.wqfb.bad{color:#c0392b}
+.flipgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:8px 0}
+.flip{position:relative;min-height:110px;background:#fff;border:2px solid #b9dcc6;border-radius:14px;padding:10px;cursor:pointer;font:inherit;text-align:center}
+.flip .fe{font-size:40px;display:block}.flip .fq{font-weight:900;color:#1F7A4D}.flip .fb{display:none}
+.flip.open{background:#eaf6ee;border-color:#1F7A4D}.flip.open .fe,.flip.open .fq{display:none}.flip.open .fb{display:block}.flip .fb small{display:block;color:#555;margin-top:4px;line-height:1.35}
+.cardrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:8px 0}
+.smtask{display:flex;gap:8px;align-items:center;padding:8px 10px;border-radius:10px;border:2px solid #d8e6dc;margin:6px 0;background:#fff}
+.smtask em{margin-left:auto;color:#d9622b;font-weight:900;font-style:normal}.smtask.done{background:#eaf6ee;border-color:#1F7A4D}
+.brow{display:flex;justify-content:space-between;padding:6px 2px;border-bottom:1px dotted #bbb}.brow.tot{font-weight:900;border-bottom:0}
+.empty{color:#6a7a70;padding:8px}
+.aisletabs{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.aisletab{padding:9px 14px;border:2px solid #b9dcc6;border-radius:999px;background:#fff;font:inherit;font-weight:800;cursor:pointer}.aisletab.on{background:#1F7A4D;color:#fff;border-color:#1F7A4D}
+.shelf{background:#f3f7f4;border-radius:14px;border-bottom:10px solid #c9a46b;padding:10px 12px;margin:12px 0}
+.shname{font-weight:900;text-transform:capitalize;font-size:18px;margin-bottom:4px}
+.smmsg{margin:10px 0;font-weight:800;min-height:24px}.smmsg.good{color:#1F7A4D}.smmsg.bad{color:#c0392b}
+.cq{background:#fff;border:2px solid #b9dcc6;border-radius:14px;padding:10px 12px;margin:10px 0}.cq.done{background:#eaf6ee}
+.cqtop{display:flex;align-items:center;gap:10px}.cqtick{background:none;border:0;font-size:24px;cursor:pointer}.cqm{margin-top:6px;font-weight:800;color:#1F7A4D}
+
+.hwcard{background:#fff;border:2px solid #b9dcc6;border-radius:16px;padding:12px 14px;margin:14px 0}
+.hwhead{display:flex;gap:12px;align-items:center;margin-bottom:8px}.hwe{font-size:34px}
+.hwphoto{position:relative;margin:8px 0}.hwphoto img{width:100%;max-height:320px;object-fit:cover;border-radius:12px}
+.hwph{background:#f3f7f4;border:2px dashed #b9dcc6;border-radius:12px;padding:30px 10px;text-align:center;color:#6a7a70;font-weight:700}
+.hwup{position:absolute;right:8px;bottom:8px;cursor:pointer}
+.hwq{margin:8px 0 4px}.hwf label{display:block;padding:3px 0}.hwdone{display:block;margin-top:8px;font-weight:800;color:#1F7A4D}
+
+.hwneed{margin:6px 0}.hwchip{display:inline-block;background:#eaf6ee;border:2px solid #b9dcc6;border-radius:999px;padding:3px 10px;margin:3px 4px 3px 0;font-weight:700}
+.hwex{margin:8px 0;background:#fff4e6;border-radius:12px;padding:10px 12px;line-height:1.5}.hwwrite{line-height:2.4}
+
+.hwbank{background:#fff4e6;border-radius:12px;padding:10px 12px;margin:8px 0;line-height:2}
+.hwchip.c{background:#fff;border-color:#f0d3ae}.hwchip.s{background:#fff;border-color:#c8d9f0}
+.hwta{width:100%;box-sizing:border-box;border:2px solid #b9dcc6;border-radius:10px;padding:10px;font:inherit;margin:6px 0}
+.mwrap{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;margin:8px 0;max-width:720px}.mcol{display:flex;flex-direction:column;gap:8px}
+.mbtn{padding:10px 12px;border:2px solid #b9dcc6;border-radius:12px;background:#fff;font:inherit;font-weight:700;cursor:pointer;text-align:left}
+.mbtn.sel{border-color:#d9622b;background:#fff4e6}.mbtn.ok{background:#d9f2e1;border-color:#1F7A4D;cursor:default}.mbtn.no{background:#fde2e2;border-color:#d66}
+.fillrow{padding:6px 0;line-height:2.3}.fillrow .fn{font-weight:900;color:#1F7A4D;margin-right:6px}
+.links{display:flex;flex-direction:column;gap:10px;margin:8px 0}.lk{display:block;background:#fff;border:2px solid #b9dcc6;border-radius:14px;padding:12px 14px;text-decoration:none;color:inherit}
+.lk:hover{background:#eaf6ee}.lk b{display:block;color:#1F7A4D}.lk small{display:block;color:#555;margin-top:2px}
+.hwh{margin:26px 0 6px;font-size:22px}
+@media(max-width:560px){.mwrap{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="storebar wrap">
+    <span class="logo">🛒 Fresh Market</span>
+    <span class="search">🔍 <i>Search: the cheapest milk, the freshest cheese…</i></span>
+  </div>
+  <div class="wrap">
+    <span class="tag">Vocabulary &amp; Speaking · A1+ → A2</span>
+    <h1>Shopping 2 · Part 1: Better, the Best &amp; How Much</h1>
+    <p>Part 1 of 2. Recall the shop words, practise better and the best, and learn how to ask for quantities: a bottle of, a packet of, a loaf of.</p>
+    <div class="meta">
+      <span class="chip">50 minutes</span>
+      <span class="chip">the -est / the most</span>
+      <span class="chip">a bottle of…</span>
+      <span class="chip">homework included</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <details class="audiobar" id="audiobar">
+    <summary>🔊 Audio settings — choose the best voices on this computer</summary>
+    <div class="in">
+      <div>
+        <label for="voiceA">Voice 1 (woman, Natali)</label>
+        <select id="voiceA"></select>
+        <div class="row"><button class="btn sm alt" id="testA" type="button">Test voice 1</button></div>
+      </div>
+      <div>
+        <label for="voiceB">Voice 2 (man, the other person)</label>
+        <select id="voiceB"></select>
+        <div class="row"><button class="btn sm alt" id="testB" type="button">Test voice 2</button></div>
+      </div>
+      <div class="full">
+        <label for="speed">Speed: <span id="speedVal">0.90</span></label>
+        <input type="range" id="speed" min="0.6" max="1.1" step="0.05" value="0.9">
+      </div>
+      <div class="full tip">
+        Default voices: <b>Google US English</b> (woman) and <b>Google UK English Male</b> (man), in Chrome. If they are not there, the lesson uses <b>Microsoft Mark</b> or the best voice it can find.
+      </div>
+    </div>
+  </details>
+</div>
+
+<nav class="line" aria-label="Lesson progress">
+  <div class="line-inner">
+    <div class="stops" id="stops"><div class="fill" id="fill"></div></div>
+    <button class="ua-btn" id="uaBtn" type="button">UA: off</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<section class="step" id="s1" data-label="Word recall">
+  <div class="step-head"><div class="num">1</div><h2>Warm-up: Do You Remember?</h2><span class="time">10 min</span></div>
+  <p class="goal">Homework check (2 min): <b>Which three types did you find? Which is the cheapest, the most expensive?</b> Then recall the shop words from the last lesson.</p>
+  <div class="task">A. Click a card. Say the word and the three types. Then check.<span class="ua">Клікни картку. Назви слово й три види, потім перевір</span></div>
+  <div class="flipgrid" id="flipGrid"></div>
+  <div class="task">B. Quick quiz: words from the last lesson<span class="ua">Швидкий тест на слова минулого уроку</span></div>
+  <div id="recQuiz"></div>
+</section>
+<section class="step" id="s2" data-label="Practice">
+  <div class="step-head"><div class="num">2</div><h2>Practice: Better, The Best</h2><span class="time">16 min</span></div>
+  <p class="goal">All the forms together: better → the best, sweeter → the sweetest, more expensive → the most expensive. We use the same products as in the warm-up.</p>
+  <div class="task">A. The ladder: good → better → the best<span class="ua">Сходинки: звичайна → порівняльна → найвища. Впиши обидві форми</span></div>
+  <div id="ladder"></div>
+  <div class="task">B. Look at the shelf and answer.<span class="ua">Подивись на полицю й дай відповідь</span></div>
+  <div class="cardrow" id="lookCards"></div>
+  <div id="lookQuiz"></div>
+  <div class="task">C. Compare two products.<span class="ua">Порівняй два товари</span></div>
+  <div id="cmpQuiz"></div>
+  <div class="task">D. Fix the mistake.<span class="ua">Виправ помилку</span></div>
+  <div id="fixQuiz"></div>
+  <div class="task">E. Tell me about you.<span class="ua">Розкажи про себе (клікни, коли розповіла)</span></div>
+  <div class="about" id="aboutBox"></div>
+</section>
+<section class="step" id="s3" data-label="Quantities">
+  <div class="step-head"><div class="num">3</div><h2>How Much? A Bottle of, A Packet of</h2><span class="time">16 min</span></div>
+  <p class="goal">In a shop we say <b>a bottle of oil</b>, not just "oil". Click a line for the translation, an example and a question. Click ▶ to listen.</p>
+  <div id="vocQ" class="paper"></div>
+  <div class="bridge">👀 The pattern: <b>a + container + of + product</b>. One: a bottle of oil. Two: two bottle<b>s</b> of oil. <b>I'd like a bottle of olive oil, please.</b><span class="ua always-ua">Шаблон: a + ємність + of + продукт. Два: two bottles of oil. Ввічливо: I'd like … , please.</span></div>
+  <div class="task">Choose the word<span class="ua">Обери слово</span></div>
+  <div id="qtyQuiz"></div>
+  <div class="task">At the counter: say what you want.<span class="ua">На касі прилавка: скажи, що ти хочеш</span></div>
+  <div id="counterBox"></div>
+</section>
+<!-- 4 WRAP-UP + HOMEWORK -->
+<section class="step" id="s4" data-label="Wrap-up &amp; homework">
+  <div class="step-head"><div class="num">4</div><h2>Wrap-up &amp; Homework</h2><span class="time">8 min</span></div>
+  <div class="task">Self-check<span class="ua">Самоперевірка</span></div>
+  <div class="ticks">
+    <label><input type="checkbox"> I can say: better → the best, sweeter → the sweetest, more expensive → the most expensive.</label>
+    <label><input type="checkbox"> I can compare two products: Milk A is cheaper than Milk B.</label>
+    <label><input type="checkbox"> I can ask for things: I'd like a bottle of olive oil, please.</label>
+    <label><input type="checkbox"> I know: a carton, a bottle, a packet, a bag, a tub, a loaf.</label>
+  </div>
+  <div class="task">Teacher feedback: 3 phrases to improve<span class="ua">Фідбек від викладачки: 3 фрази, які покращуємо</span></div>
+  <div class="card" style="line-height:2.2">
+    1. I said: <span class="blank" style="min-width:160px"></span> → Better: <span class="blank" style="min-width:160px"></span><br>
+    2. I said: <span class="blank" style="min-width:160px"></span> → Better: <span class="blank" style="min-width:160px"></span><br>
+    3. I said: <span class="blank" style="min-width:160px"></span> → Better: <span class="blank" style="min-width:160px"></span>
+  </div>
+
+  <h3 class="hwh">📚 Homework (about 25 minutes)</h3>
+  <p class="goal">Three parts. A: better and the best. B: a bottle of, a packet of. C: extra practice on other websites. Do it in two or three short sessions, not all in one day.</p>
+
+  <div class="task">Part A1. Complete the table.<span class="ua">A1. Заповни таблицю</span></div>
+  <div id="hwLadder"></div>
+  <div class="task">Part A2. Write the correct form.<span class="ua">A2. Впиши правильну форму</span></div>
+  <div id="hwFill"></div>
+  <div class="task">Part A3. Match.<span class="ua">A3. Поєднай. Клікни ліве слово, потім праве</span></div>
+  <div id="hwMatch1"></div>
+  <div class="task">Part A4. Comparative and superlative together.<span class="ua">A4. Порівняльна і найвища разом</span></div>
+  <div id="hwFill2"></div>
+
+  <div class="task">Part B1. Write the container.<span class="ua">B1. Впиши слово</span></div>
+  <div id="hwQty"></div>
+  <div class="task">Part B2. Match the product and the container.<span class="ua">B2. Поєднай продукт і ємність</span></div>
+  <div id="hwMatch2"></div>
+  <div class="task">Part B3. Choose the right words.<span class="ua">B3. Обери правильні слова</span></div>
+  <div id="hwQtyQuiz"></div>
+  <div class="task">Part B4. Write 3 sentences.<span class="ua">B4. Напиши 3 речення</span>
+    <small>What do you buy in a bag, in a bottle and in a loaf? Example: <i>I buy a bag of apples every week.</i></small></div>
+  <textarea class="hwta" rows="4" placeholder="Write here, then copy your sentences and send them to your teacher."></textarea>
+
+  <div class="task">Part C. Extra practice (free websites)<span class="ua">C. Додатково: безкоштовні сайти</span></div>
+  <div class="links">
+    <a class="lk" href="https://learnenglish.britishcouncil.org/free-resources/grammar/english-grammar-reference/comparative-superlative-adjectives" target="_blank" rel="noopener"><b>British Council: comparative and superlative adjectives</b><small>5 short exercises: matching, gap fill. Level: beginner. Do exercises 1–5.</small></a>
+    <a class="lk" href="https://test-english.com/grammar-points/a2/comparative-superlative-adjectives-adverbs/" target="_blank" rel="noopener"><b>Test-English A2: comparatives and superlatives</b><small>Choose the answer, 4 exercises. Do 1–2 exercises.</small></a>
+    <a class="lk" href="https://english4real.com/practice/a2_g-comparatives-n-superlatives.html" target="_blank" rel="noopener"><b>English4Real A2: comparatives and superlatives</b><small>Table and sentences to complete.</small></a>
+    <a class="lk" href="https://test-english.com/vocabulary/a2/containers-and-quantities-a2-english-vocabulary/" target="_blank" rel="noopener"><b>Test-English A2: containers and quantities</b><small>Choose, complete, match. Our words: bottle, packet, loaf, tub, carton, bag. Other words (jar, slice) are extra.</small></a>
+    <a class="lk" href="https://agendaweb.org/exercises/grammar/containers/quantity-containers-write-1.htm" target="_blank" rel="noopener"><b>AgendaWeb: containers and quantities</b><small>Write the correct word: a ___ of bread. Click “Check”.</small></a>
+  </div>
+
+
+  <div class="finish">
+    <div class="stamp" id="stamp"><div>PART 1<br>COMPLETE<small>WELL DONE, NATALI</small></div></div>
+    <button class="btn peach" id="finishBtn" type="button">Finish lesson</button>
+  </div>
+</section>
+
+</main>
+<footer>Shopping 2 · Part 1 · A1+ → A2 · 1-to-1 lesson</footer>
+
+
+<script>
+/* ---------- HELPERS ---------- */
+function $(id){return document.getElementById(id)}
+function el(tag, cls, html){var e=document.createElement(tag); if(cls)e.className=cls; if(html!==undefined)e.innerHTML=html; return e}
+function shuffle(a){ for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t;} return a; }
+$("uaBtn").onclick=function(){ var on=document.body.classList.toggle("ua-on"); this.textContent = on ? "UA: on" : "UA: off"; };
+
+/* ---------- SPEECH ---------- */
+var VOICES=[], voiceA=null, voiceB=null, stopFlag=false, speedBase=0.9;
+var FEM=/female|samantha|karen|moira|zira|susan|serena|tessa|fiona|victoria|hazel|libby|maisie|sonia|jenny|aria|ava|emma|nova|joanna|kendra|salli|ivy/i;
+var MAL=/\bmale\b|daniel|alex|david|george|mark|oliver|ryan|thomas|guy|james|fred|davis|brian|eric|roger|arthur/i;
+var PREF_A=[/^Google US English$/i,/Google US English/i,/Google UK English Female/i];
+var PREF_B=[/^Google UK English Male$/i,/Google UK English Male/i,/Microsoft Mark/i,/\bMark\b/i];
+function vscore(v,wantFem){
+  var s=0, n=v.name, pref=wantFem?PREF_A:PREF_B;
+  for(var i=0;i<pref.length;i++){ if(pref[i].test(n)){ s+=100-i*10; break; } }
+  if(/natural|online/i.test(n)) s+=20;
+  if(/enhanced|premium/i.test(n)) s+=12;
+  if(/^en-GB/i.test(v.lang)) s+=3; else if(/^en-US/i.test(v.lang)) s+=2;
+  var isF=FEM.test(n) && !/\bmale\b/i.test(n.replace(/female/i,""));
+  var isM=MAL.test(n) && !isF;
+  if(wantFem && isF) s+=10; if(!wantFem && isM) s+=10;
+  if(wantFem && isM) s-=10; if(!wantFem && isF) s-=10;
+  return s;
+}
+function fillSelect(sel, wantFem, current){
+  sel.innerHTML="";
+  var sorted=VOICES.slice().sort(function(a,b){return vscore(b,wantFem)-vscore(a,wantFem)});
+  sorted.forEach(function(v){ var o=document.createElement("option"); o.value=v.voiceURI; o.textContent=v.name+" ("+v.lang+")"; sel.appendChild(o); });
+  if(current && sorted.some(function(v){return v.voiceURI===current})) sel.value=current;
+  else if(sorted[0]) sel.value=sorted[0].voiceURI;
+}
+function byURI(u){ return VOICES.find(function(v){return v.voiceURI===u}) || null; }
+function pickVoices(){
+  var all=(window.speechSynthesis && speechSynthesis.getVoices())||[];
+  VOICES=all.filter(function(v){return /^en/i.test(v.lang)});
+  var curA=$("voiceA").value, curB=$("voiceB").value;
+  fillSelect($("voiceA"),true,curA); fillSelect($("voiceB"),false,curB);
+  if(VOICES.length>1 && $("voiceA").value===$("voiceB").value){
+    var other=Array.prototype.find.call($("voiceB").options,function(o){return o.value!==$("voiceA").value});
+    if(other) $("voiceB").value=other.value;
+  }
+  voiceA=byURI($("voiceA").value); voiceB=byURI($("voiceB").value);
+}
+if(window.speechSynthesis){ pickVoices(); speechSynthesis.onvoiceschanged=pickVoices; }
+$("voiceA").onchange=function(){ voiceA=byURI(this.value); };
+$("voiceB").onchange=function(){ voiceB=byURI(this.value); };
+$("speed").oninput=function(){ speedBase=parseFloat(this.value); $("speedVal").textContent=speedBase.toFixed(2); };
+$("testA").onclick=function(){ stopSpeech(); stopFlag=false; speakOne("Hello, this is Natali.","A",false); };
+$("testB").onclick=function(){ stopSpeech(); stopFlag=false; speakOne("Hello, this is Mark.","B",false); };
+
+function speakOne(text, key, slow, done){
+  if(!window.speechSynthesis){ if(done)done(); return; }
+  var u=new SpeechSynthesisUtterance(text);
+  var v = key==="A" ? voiceA : voiceB;
+  if(v){u.voice=v; u.lang=v.lang;} else {u.lang="en-GB";}
+  u.rate = slow ? speedBase*0.75 : speedBase;
+  u.pitch = (!v || voiceA===voiceB) ? (key==="A"?1.2:0.8) : 1;
+  u.onend=function(){ if(done)done(); };
+  u.onerror=function(){ if(done)done(); };
+  speechSynthesis.speak(u);
+}
+function stopSpeech(){
+  stopFlag=true;
+  if(window.speechSynthesis) speechSynthesis.cancel();
+  document.querySelectorAll(".play.on").forEach(function(b){b.classList.remove("on"); b.textContent="▶";});
+}
+function playBtn(btn, text, key){
+  btn.onclick=function(e){
+    if(e) e.stopPropagation();
+    var wasOn=btn.classList.contains("on");
+    stopSpeech(); if(wasOn) return;
+    stopFlag=false; btn.classList.add("on"); btn.textContent="■";
+    var t = typeof text==="function" ? text() : text;
+    speakOne(t,key,false,function(){ btn.classList.remove("on"); btn.textContent="▶"; });
+  };
+}
+
+/* ---------- QUIZ ---------- */
+function renderQuiz(id, items){
+  var box=$(id), count=0, ok=0, sc=el("div","score","");
+  items.forEach(function(it){
+    var blk=el("div","qblock"); var q=el("div","q"); q.appendChild(document.createTextNode(it.q)); blk.appendChild(q);
+    var opts=el("div","opts"), touched=false, done=false;
+    var order=it.o.map(function(_,i){return i;}); if(!(it.o[0]==="True"&&it.o[1]==="False")) shuffle(order);
+    order.forEach(function(idx){
+      var txt=it.o[idx]; var btn=el("button","opt",txt); btn.type="button";
+      btn.onclick=function(){
+        if(done) return;
+        if(idx===it.a){
+          done=true; btn.classList.add("right");
+          opts.querySelectorAll(".opt").forEach(function(x){x.classList.add("locked")});
+          count++; if(!touched) ok++;
+          if(count===items.length) sc.textContent="First try: "+ok+" / "+items.length+(ok===items.length?"  Perfect!":"  Good work!");
+        } else { touched=true; btn.classList.add("wrong"); }
+      };
+      opts.appendChild(btn);
+    });
+    blk.appendChild(opts); box.appendChild(blk);
+  });
+  box.appendChild(sc);
+}
+function renderMulti(id, list){
+  var box=$(id), rows=[];
+  list.forEach(function(it){
+    var l=el("label","check"); var c=el("input"); c.type="checkbox";
+    l.appendChild(c); l.appendChild(document.createTextNode(it[0])); box.appendChild(l); rows.push({l:l,c:c,a:it[1]});
+  });
+  var b=el("button","btn sm","Check"); b.type="button"; var f=el("div","fb");
+  b.onclick=function(){
+    var ok=0;
+    rows.forEach(function(r){ r.l.classList.remove("right","wrong"); if(r.c.checked===r.a){ r.l.classList.add("right"); ok++; } else r.l.classList.add("wrong"); });
+    f.className="fb "+(ok===rows.length?"ok":"no");
+    f.textContent= ok===rows.length ? "All correct!" : ok+" / "+rows.length+". Try again and fix the red ones.";
+  };
+  box.appendChild(b); box.appendChild(f);
+}
+function renderOrder(id, correct){
+  var box=$(id), picked=[];
+  var line=el("div","answerline"); var pool=el("div","order"); var fb=el("div","fb");
+  var chips=shuffle(correct.map(function(t,i){return {t:t,i:i};}));
+  function redraw(){
+    line.innerHTML=""; pool.innerHTML="";
+    picked.forEach(function(c){ line.appendChild(el("span","ochip",c.t)); });
+    if(!picked.length) line.appendChild(el("span","","Click in order…"));
+    chips.forEach(function(c){
+      var b=el("button","ochip"+(picked.indexOf(c)>-1?" used":""),c.t); b.type="button";
+      b.onclick=function(){ if(picked.indexOf(c)>-1) return; picked.push(c); fb.textContent=""; redraw(); };
+      pool.appendChild(b);
+    });
+  }
+  var chk=el("button","btn sm","Check"); chk.type="button";
+  var rst=el("button","btn sm alt","Reset"); rst.type="button"; rst.style.marginLeft="8px";
+  chk.onclick=function(){
+    if(picked.length<correct.length){ fb.className="fb no"; fb.textContent="Use all the words."; return; }
+    var ok=picked.every(function(c,i){return c.t===correct[i]});
+    fb.className="fb "+(ok?"ok":"no"); fb.textContent= ok ? "Correct!" : "Not yet. Try again.";
+  };
+  rst.onclick=function(){ picked=[]; fb.textContent=""; redraw(); };
+  box.appendChild(line); box.appendChild(pool); box.appendChild(chk); box.appendChild(rst); box.appendChild(fb);
+  redraw();
+}
+/* ---------- DATA ---------- */
+var P={
+ "milk":{e:"🥛",ps:[{n:"Whole Milk",p:1.29,s:"1 litre",sv:1,bb:12,r:4.1},{n:"Organic Milk",p:1.89,s:"1 litre",sv:1,bb:18,r:4.5},{n:"Skimmed Milk",p:0.95,s:"1 litre",sv:1,bb:9,r:3.6}]},
+ "bread":{e:"🍞",ps:[{n:"White Bread",p:1.10,s:"800 g",sv:800,bb:8,r:3.8},{n:"Seed Bread",p:2.49,s:"600 g",sv:600,bb:10,r:4.7},{n:"Brown Bread",p:1.65,s:"1000 g",sv:1000,bb:9,r:4.0}]},
+ "chicken":{e:"🍗",ps:[{n:"Chicken Breast",p:6.50,s:"500 g",sv:500,bb:7,r:4.2},{n:"Chicken Legs",p:3.80,s:"1000 g",sv:1000,bb:6,r:3.9},{n:"Organic Chicken",p:9.90,s:"600 g",sv:600,bb:9,r:4.6}]},
+ "sour cream":{e:"🥣",ps:[{n:"Sour Cream 10%",p:0.99,s:"200 g",sv:200,bb:14,r:4.2},{n:"Low-fat Sour Cream",p:1.09,s:"200 g",sv:200,bb:10,r:3.7},{n:"Sour Cream 20%",p:2.29,s:"400 g",sv:400,bb:20,r:4.6}]},
+ "washing powder":{e:"🧺",ps:[{n:"Colour Powder",p:7.99,s:"2 kg",sv:2,bb:0,r:4.3},{n:"Sensitive Powder",p:9.49,s:"1.5 kg",sv:1.5,bb:0,r:4.6},{n:"White Powder",p:12.99,s:"4 kg",sv:4,bb:0,r:4.0}]},
+ "cottage cheese":{e:"🧀",ps:[{n:"Natural Cottage Cheese",p:1.75,s:"400 g",sv:400,bb:11,r:4.0},{n:"Herb Cottage Cheese",p:2.10,s:"500 g",sv:500,bb:16,r:4.4},{n:"Low-fat Cottage Cheese",p:1.49,s:"250 g",sv:250,bb:8,r:3.7}]},
+ "apples":{e:"🍎",ps:[{n:"Red Apples",p:2.49,s:"1 kg",sv:1,bb:0,r:4.0},{n:"Green Apples",p:1.99,s:"750 g",sv:0.75,bb:0,r:3.8},{n:"Sweet Apples",p:3.49,s:"2 kg",sv:2,bb:0,r:4.2}]},
+ "flour":{e:"🌾",ps:[{n:"White Flour",p:1.29,s:"1 kg",sv:1,bb:0,r:4.0},{n:"Wholemeal Flour",p:1.19,s:"500 g",sv:0.5,bb:0,r:4.5},{n:"Rye Flour",p:2.99,s:"2 kg",sv:2,bb:0,r:4.1}]},
+ "vegetable oil":{e:"🫒",ps:[{n:"Sunflower Oil",p:2.39,s:"1 litre",sv:1,bb:0,r:4.1},{n:"Olive Oil",p:5.49,s:"500 ml",sv:0.5,bb:0,r:4.7},{n:"Rapeseed Oil",p:2.99,s:"2 litres",sv:2,bb:0,r:3.5}]},
+ "minced meat":{e:"🥩",ps:[{n:"Beef Mince",p:5.20,s:"500 g",sv:500,bb:6,r:4.3},{n:"Pork Mince",p:3.60,s:"500 g",sv:500,bb:8,r:3.9},{n:"Mixed Mince",p:6.40,s:"1000 g",sv:1000,bb:7,r:4.1}]},
+ "bin bags":{e:"🗑️",ps:[{n:"Small Bin Bags",p:1.49,s:"20 litres",sv:20,bb:0,r:3.9},{n:"Medium Bin Bags",p:2.19,s:"35 litres",sv:35,bb:0,r:4.2},{n:"Large Bin Bags",p:3.29,s:"60 litres",sv:60,bb:0,r:4.0}]}
+};
+function isAre(n){ return /s$/i.test(n)?"are":"is"; }
+/* vocabulary: every product line shows its TYPES with translations; the same names are on the shelves */
+var CRIT={
+ "cheapest":{f:"p",dir:-1,say:"cheapest"},"heaviest":{f:"sv",dir:1,say:"heaviest"},"most expensive":{f:"p",dir:1,say:"most expensive"},
+ "freshest":{f:"bb",dir:1,say:"freshest"},"biggest":{f:"sv",dir:1,say:"biggest"},"best":{f:"r",dir:1,say:"best"},
+ "sweetest":{f:"sweet",dir:1,say:"sweetest"},"saltiest":{f:"salty",dir:1,say:"saltiest"},"juiciest":{f:"juicy",dir:1,say:"juiciest"},"fattiest":{f:"fatty",dir:1,say:"fattiest"},"healthiest":{f:"healthy",dir:1,say:"healthiest"},"tastiest":{f:"tasty",dir:1,say:"tastiest"},
+ "creamiest":{f:"creamy",dir:1,say:"creamiest"},"thickest":{f:"thick",dir:1,say:"thickest"},"softest":{f:"soft",dir:1,say:"softest"},"darkest":{f:"dark",dir:1,say:"darkest"},"reddest":{f:"red",dir:1,say:"reddest"},"greenest":{f:"green",dir:1,say:"greenest"}
+};
+var ATTRLAB={sweet:"🍬 sweet",salty:"🧂 salty",juicy:"💧 juicy",healthy:"💚 healthy",fatty:"🧈 fatty",tasty:"😋 tasty",creamy:"🥛 creamy",thick:"🥣 thick",soft:"☁️ soft",dark:"🌑 dark",red:"🔴 red",green:"🟢 green"};
+var ATTR={
+ "apples":[{sweet:3,juicy:4,red:5,green:0},{sweet:1,juicy:3,red:0,green:5},{sweet:5,juicy:3,red:2,green:1}],
+ "cottage cheese":[{salty:1,healthy:4,fatty:3},{salty:3,healthy:3,fatty:4},{salty:2,healthy:5,fatty:1}],
+ "bread":[{soft:5,dark:1,healthy:2},{soft:2,dark:4,healthy:5},{soft:3,dark:5,healthy:4}],
+ "sour cream":[{thick:3,healthy:3,fatty:3},{thick:2,healthy:5,fatty:1},{thick:5,healthy:1,fatty:5}],
+ "minced meat":[{healthy:4,tasty:4},{healthy:2,tasty:3},{healthy:3,tasty:5}],
+ "vegetable oil":[{healthy:3,tasty:3},{healthy:5,tasty:5},{healthy:4,tasty:2}],
+ "milk":[{creamy:5,healthy:3,fatty:4},{creamy:4,healthy:4,fatty:3},{creamy:1,healthy:5,fatty:1}],
+ "chicken":[{juicy:2,healthy:5},{juicy:5,healthy:2},{juicy:4,healthy:4}]
+};
+Object.keys(ATTR).forEach(function(k){ ATTR[k].forEach(function(o,i){ var x=P[k].ps[i]; Object.keys(o).forEach(function(f){ x[f]=o[f]; }); }); });
+function dots(v){ return new Array(v+1).join("●")+new Array(6-v).join("○"); }
+function winner(items,crit){
+  var c=CRIT[crit], bi=0;
+  items.forEach(function(x,i){ if((x[c.f]-items[bi][c.f])*c.dir>0) bi=i; });
+  return bi;
+}
+function money(p){ return "€"+p.toFixed(2); }
+function priceSay(p){ var e=Math.floor(p+1e-9), c=Math.round((p-e)*100); return e+" euro"+(c?" "+c:""); }
+function starsHTML(r){ return "⭐ "+r.toFixed(1); }
+function cardHTML(x,e,taste){
+  var tl="";
+  if(taste) Object.keys(ATTRLAB).forEach(function(f){ if(x[f]!==undefined) tl+='<li class="tl">'+ATTRLAB[f]+' <span class="dots">'+dots(x[f])+'</span></li>'; });
+  return '<div class="pemo">'+e+'</div><h4>'+x.n+'</h4><div class="chprice">'+money(x.p)+'</div><ul class="plist">'+
+   '<li>📏 <b>'+x.s+'</b></li>'+(x.bb?'<li>📅 best before <b>'+x.bb+' Dec</b></li>':'<li>📅 no date</li>')+'<li>'+starsHTML(x.r)+'</li>'+tl+'</ul>';
+}
+function canAsk(it,crit){ var f=CRIT[crit].f; return f==="bb"?!!it.ps[0].bb:it.ps[0][f]!==undefined; }
+
+
+/* paper-style list (same look as lesson 1) */
+function paper(boxId,title,words){
+  var box=$(boxId);
+  box.appendChild(el("div","ptitle",title));
+  var sec=el("div","psec");
+  words.forEach(function(w){
+    var d=el("div","pline"), top=el("div","ptop");
+    var chk=el("span","pchk","☐");
+    var b=el("button","ptxt","<span class='pw'>"+w.e+" "+w.w+"</span>"); b.type="button";
+    var p=el("button","play","▶"); p.type="button";
+    playBtn(p,w.say||(w.w+". "+w.ex),"A");
+    top.appendChild(chk); top.appendChild(b); top.appendChild(p); d.appendChild(top);
+    d.appendChild(el("div","pdet",'<span class="pua">'+w.ua+'</span><i>'+w.ex+'</i><span class="pq">💬 '+w.q+'</span>'));
+    function tog(){ var on=d.classList.toggle("open"); chk.textContent=on?"☑":"☐"; }
+    b.onclick=tog; chk.onclick=tog;
+    sec.appendChild(d);
+  });
+  box.appendChild(sec);
+}
+
+/* ---------- NEW CONTENT: lesson 2 ---------- */
+var SUPQ=[
+ {q:"These apples are ___ in the shop. (sweet)", o:["the sweetest","the most sweet","the sweeter"], a:0},
+ {q:"This cheese is ___. (salty)", o:["the saltiest","the most salty","the saltyest"], a:0},
+ {q:"I like ___ apples. (juicy)", o:["the juiciest","the most juicy","the juicyest"], a:0},
+ {q:"This bread is ___ of all. (soft)", o:["the softest","the most soft","the softer"], a:0},
+ {q:"These are ___ apples. (red)", o:["the reddest","the redest","the most red"], a:0},
+ {q:"This is ___ cheese. (tasty)", o:["the tastiest","the most tasty","the tastyest"], a:0}
+];
+var FIXQ=[
+ {q:"Which sentence is correct?", o:["This is the sweetest apple.","This is the most sweet apple.","This is the sweet apple."], a:0},
+ {q:"Which sentence is correct?", o:["Which cheese is the saltiest?","Which cheese is the most salty?","Which cheese is saltiest?"], a:0},
+ {q:"Which sentence is correct?", o:["It is the cheapest oil in the shop.","It is the cheapest oil on the shop.","It is cheapest oil in the shop."], a:0},
+ {q:"Which sentence is correct?", o:["It is the best bread in the shop.","It is the goodest bread in the shop.","It is the most good bread in the shop."], a:0},
+ {q:"Which sentence is correct?", o:["The brown bread is the healthiest.","The brown bread is the most healthy.","The brown bread is healthiest."], a:0}
+];
+var SUPO=["The","Sweet","Apples","are","the","sweetest","apples","in","the","shop."];
+var ABOUT=[
+ ["🏪","The best shop near me is …","Why?"],
+ ["💶","The most expensive thing I bought this month was …","Why did you buy it?"],
+ ["🥖","The tastiest food in my fridge is …","What do you make with it?"],
+ ["🛒","The cheapest shop in my town is …","Is the quality good?"],
+ ["🍎","The sweetest fruit I know is …","When do you eat it?"]
+];
+(function(){
+  var b=$("aboutBox");
+  ABOUT.forEach(function(a){
+    var c=el("button","acard","<span class='aemo'>"+a[0]+"</span><span class='atxt'><b>"+a[1]+"</b><small>Teacher asks: "+a[2]+"</small></span><span class='achk'>☐</span>");
+    c.type="button"; c.onclick=function(){ var on=c.classList.toggle("done"); c.querySelector(".achk").textContent=on?"☑":"☐"; };
+    b.appendChild(c);
+  });
+})();
+
+paper("vocQ","🛒 HOW MUCH? (6 words)",[
+ {e:"🥛",w:"a carton of",ua:"пачка (молока, соку)",ex:"I need a carton of milk.",q:"How much milk do you drink a week?"},
+ {e:"🍾",w:"a bottle of",ua:"пляшка, пляшечка",ex:"I'd like a bottle of olive oil, please.",q:"What do you buy in a bottle?"},
+ {e:"📦",w:"a packet of",ua:"пачка, пакетик (борошно, фарш)",ex:"We need a packet of flour.",q:"Do you buy a packet of flour often?"},
+ {e:"🛍️",w:"a bag of",ua:"пакет, мішок (яблука)",ex:"I always buy a bag of apples.",q:"What do you buy in a bag?"},
+ {e:"🥣",w:"a tub of",ua:"стаканчик, відерце (сир, сметана)",ex:"Can I have a tub of cottage cheese?",q:"How often do you buy a tub of cottage cheese?"},
+ {e:"🍞",w:"a loaf of",ua:"буханка (хліба)",ex:"A loaf of brown bread, please.",q:"How much bread do you eat a day?"}
+]);
+var QTYQ=[
+ {q:"I need ___ milk for breakfast.", o:["a carton of","a loaf of","a tub of"], a:0},
+ {q:"Can I have ___ brown bread, please?", o:["a loaf of","a bottle of","a carton of"], a:0},
+ {q:"I'd like ___ olive oil, please.", o:["a bottle of","a bag of","a loaf of"], a:0},
+ {q:"We need ___ flour for pancakes.", o:["a packet of","a bottle of","a loaf of"], a:0},
+ {q:"I always buy ___ apples.", o:["a bag of","a loaf of","a carton of"], a:0},
+ {q:"A: Two ___ of oil, please.", o:["bottles","bottle","bottle of"], a:0}
+];
+var QTYO=["I'd","like","a","bottle","of","olive","oil,","please."];
+
+/* ladder */
+var LAD=[["good","better","the best"],["bad","worse","the worst"],["sweet","sweeter","the sweetest"],["cheap","cheaper","the cheapest"],["big","bigger","the biggest"],["healthy","healthier","the healthiest"],["fresh","fresher","the freshest"],["expensive","more expensive","the most expensive"]];
+(function(){
+  var box=$("ladder"), t=el("table","ladtab","<tr><th>adjective</th><th>comparative (…than)</th><th>superlative (the …)</th></tr>");
+  var ins=[];
+  LAD.forEach(function(r,i){
+    var tr=el("tr","",""); tr.appendChild(el("td","","<b>"+r[0]+"</b>"));
+    var a=el("input","ladin",""), c=el("input","ladin","");
+    [a,c].forEach(function(x){ x.type="text"; x.autocomplete="off"; x.spellcheck=false; });
+    if(i===0){ a.value=r[1]; c.value=r[2]; a.disabled=c.disabled=true; a.className+=" ex"; c.className+=" ex"; }
+    var td1=el("td",""), td2=el("td",""); td1.appendChild(a); td2.appendChild(c); tr.appendChild(td1); tr.appendChild(td2);
+    t.appendChild(tr); if(i>0) ins.push([a,c,r]);
+  });
+  box.appendChild(t);
+  var row=el("div","controls",""), ck=el("button","btn sm","Check"), sa=el("button","btn sm alt","Show answers");
+  ck.type=sa.type="button"; row.appendChild(ck); row.appendChild(sa);
+  var fb=el("div","wqfb",""); box.appendChild(row); box.appendChild(fb);
+  function n(s){ return s.toLowerCase().replace(/\s+/g," ").trim(); }
+  ck.onclick=function(){
+    var ok=0;
+    ins.forEach(function(p){
+      [0,1].forEach(function(k){ var g=n(p[k].value)===p[2][k+1]; p[k].classList.toggle("good",g); p[k].classList.toggle("bad",!g&&p[k].value.trim()!==""); if(g) ok++; });
+    });
+    fb.className="wqfb"+(ok===ins.length*2?" good":""); fb.textContent=ok+" / "+(ins.length*2)+(ok===ins.length*2?" ✅ Perfect!":". Red = try again. Remember: the + -est, and the most for long words.");
+  };
+  sa.onclick=function(){ ins.forEach(function(p){ p[0].value=p[2][1]; p[1].value=p[2][2]; p[0].className="ladin good"; p[1].className="ladin good"; }); fb.className="wqfb"; fb.textContent=""; };
+})();
+
+
+/* ---------- warm-up recall ---------- */
+var UAW={"milk":"молоко","bread":"хліб","chicken":"курка","sour cream":"сметана","washing powder":"пральний порошок","cottage cheese":"сир кисломолочний","apples":"яблука","flour":"борошно","vegetable oil":"олія","minced meat":"фарш","bin bags":"пакети для сміття"};
+(function(){
+  var g=$("flipGrid");
+  Object.keys(P).forEach(function(k){
+    var c=el("button","flip",'<span class="fe">'+P[k].e+'</span><span class="fq">?</span><span class="fb"><b>'+k+'</b><small>'+P[k].ps.map(function(x){return x.n;}).join(" · ")+'</small><span class="ua">'+UAW[k]+'</span></span>');
+    c.type="button"; c.onclick=function(){ c.classList.toggle("open"); };
+    g.appendChild(c);
+  });
+})();
+var RECQ2=[
+ {q:"We have three ___ of cottage cheese.", o:["types","shelves","baskets"], a:0},
+ {q:"Put the milk in the ___.", o:["basket","type","shop assistant"], a:0},
+ {q:"Ask the ___ for help.", o:["shop assistant","shelf","basket"], a:0},
+ {q:"These apples are very ___.", o:["sweet","salty","dark"], a:0},
+ {q:"This cheese is too ___.", o:["salty","sweet","juicy"], a:0},
+ {q:"Which one is NOT a type of flour?", o:["Olive Oil","Rye Flour","White Flour"], a:0}
+];
+renderQuiz("recQuiz",RECQ2);
+
+/* ---------- look at the shelf ---------- */
+(function(){
+  var row=$("lookCards");
+  ["cottage cheese","sour cream"].forEach(function(k){
+    P[k].ps.forEach(function(x){ var c=el("div","pcard shopcard",cardHTML(x,P[k].e,true)); row.appendChild(c); });
+  });
+  var qs=[["cottage cheese","saltiest"],["cottage cheese","healthiest"],["cottage cheese","cheapest"],["sour cream","fattiest"],["sour cream","thickest"],["sour cream","most expensive"]];
+  var items=qs.map(function(q){
+    var ps=P[q[0]].ps, w=winner(ps,q[1]), names=ps.map(function(x){return x.n;});
+    var o=[names[w]].concat(names.filter(function(_,i){return i!==w;}));
+    return {q:"Which "+q[0]+" is the "+q[1]+"?", o:o, a:0};
+  });
+  renderQuiz("lookQuiz",items);
+})();
+
+
+/* ---------- engines ---------- */
+function norm(s){ return s.toLowerCase().replace(/[.,!?]/g,"").replace(/\s+/g," ").trim(); }
+function renderMatch(id,pairs){
+  var box=$(id), L=el("div","mcol",""), R=el("div","mcol",""), wrap=el("div","mwrap",""), sel=null, left=pairs.length, miss=0;
+  var msg=el("div","wqfb","");
+  var rs=shuffle(pairs.map(function(p,i){return {t:p[1],i:i};}));
+  var lb=[], rb=[];
+  pairs.forEach(function(p,i){ var b=el("button","mbtn",p[0]); b.type="button"; b.dataset.i=i; L.appendChild(b); lb.push(b);
+    b.onclick=function(){ if(b.classList.contains("ok")) return; lb.forEach(function(x){x.classList.remove("sel");}); b.classList.add("sel"); sel=b; }; });
+  rs.forEach(function(r){ var b=el("button","mbtn",r.t); b.type="button"; b.dataset.i=r.i; R.appendChild(b); rb.push(b);
+    b.onclick=function(){
+      if(b.classList.contains("ok")||!sel) return;
+      if(sel.dataset.i===b.dataset.i){ sel.classList.remove("sel"); sel.classList.add("ok"); b.classList.add("ok"); sel=null; left--;
+        if(!left){ msg.className="wqfb good"; msg.textContent="✅ All matched! Mistakes: "+miss; } }
+      else { miss++; b.classList.add("no"); setTimeout(function(){ b.classList.remove("no"); },500); }
+    }; });
+  wrap.appendChild(L); wrap.appendChild(R); box.appendChild(wrap); box.appendChild(msg);
+}
+function renderFill(id,items){
+  var box=$(id), ins=[];
+  items.forEach(function(it,n){
+    var row=el("div","fillrow",""), parts=it.t.split("___"); row.appendChild(el("span","fn",(n+1)+"."));
+    var k=0;
+    parts.forEach(function(p,i){
+      row.appendChild(document.createTextNode(p));
+      if(i<parts.length-1){ var inp=el("input","fillin",""); inp.type="text"; inp.autocomplete="off"; inp.spellcheck=false; inp.style.minWidth="130px"; row.appendChild(inp); ins.push([inp,it.a[k]]); k++; }
+    });
+    box.appendChild(row);
+  });
+  var c=el("div","controls",""), ck=el("button","btn sm","Check"), sa=el("button","btn sm alt","Show answers"), fb=el("div","wqfb","");
+  ck.type=sa.type="button"; c.appendChild(ck); c.appendChild(sa); box.appendChild(c); box.appendChild(fb);
+  ck.onclick=function(){ var ok=0; ins.forEach(function(p){ var g=p[1].indexOf(norm(p[0].value))>=0; p[0].classList.toggle("good",g); p[0].classList.toggle("bad",!g&&p[0].value.trim()!==""); if(g) ok++; });
+    fb.className="wqfb"+(ok===ins.length?" good":""); fb.textContent=ok+" / "+ins.length+(ok===ins.length?" ✅ Perfect!":". Red = try again."); };
+  sa.onclick=function(){ ins.forEach(function(p){ p[0].value=p[1][0]; p[0].className="fillin good"; }); fb.textContent=""; };
+}
+function makeLadder(boxId,rows,example){
+  var box=$(boxId), t=el("table","ladtab","<tr><th>adjective</th><th>comparative (…than)</th><th>superlative (the …)</th></tr>"), ins=[];
+  rows.forEach(function(r,i){
+    var tr=el("tr","",""); tr.appendChild(el("td","","<b>"+r[0]+"</b>"));
+    var a=el("input","ladin",""), c=el("input","ladin","");
+    [a,c].forEach(function(x){ x.type="text"; x.autocomplete="off"; x.spellcheck=false; });
+    if(example&&i===0){ a.value=r[1]; c.value=r[2]; a.disabled=c.disabled=true; a.className+=" ex"; c.className+=" ex"; } else ins.push([a,c,r]);
+    var t1=el("td",""), t2=el("td",""); t1.appendChild(a); t2.appendChild(c); tr.appendChild(t1); tr.appendChild(t2); t.appendChild(tr);
+  });
+  box.appendChild(t);
+  var row=el("div","controls",""), ck=el("button","btn sm","Check"), sa=el("button","btn sm alt","Show answers"), fb=el("div","wqfb","");
+  ck.type=sa.type="button"; row.appendChild(ck); row.appendChild(sa); box.appendChild(row); box.appendChild(fb);
+  ck.onclick=function(){ var ok=0; ins.forEach(function(p){ [0,1].forEach(function(k){ var g=norm(p[k].value)===p[2][k+1]; p[k].classList.toggle("good",g); p[k].classList.toggle("bad",!g&&p[k].value.trim()!==""); if(g) ok++; }); });
+    fb.className="wqfb"+(ok===ins.length*2?" good":""); fb.textContent=ok+" / "+(ins.length*2)+(ok===ins.length*2?" ✅ Perfect!":". Red = try again."); };
+  sa.onclick=function(){ ins.forEach(function(p){ p[0].value=p[2][1]; p[1].value=p[2][2]; p[0].className="ladin good"; p[1].className="ladin good"; }); fb.textContent=""; };
+}
+
+/* ---------- practice: compare two products ---------- */
+(function(){
+  var items=[], g=["cottage cheese","flour","bread","milk","apples"];
+  g.forEach(function(k,j){
+    var ps=P[k].ps, a=ps[0], b=ps[(j%2)+1]; if(a.p===b.p) b=ps[2];
+    var cheap=a.p<b.p;
+    items.push({q:a.n+" is "+money(a.p)+". "+b.n+" "+isAre(b.n)+" "+money(b.p)+". "+a.n+" "+isAre(a.n)+" ___ than "+b.n+".",
+      o:cheap?["cheaper","more cheap","the cheapest"]:["more expensive","expensiver","the most expensive"], a:0});
+  });
+  renderQuiz("cmpQuiz",items);
+})();
+
+/* ---------- quantities: at the counter (speaking) ---------- */
+(function(){
+  var C=[["🥛","2","milk","Two cartons of milk, please."],["🍞","1","brown bread","A loaf of brown bread, please."],["🍾","1","olive oil","I'd like a bottle of olive oil, please."],["🍎","3","apples","Three bags of apples, please."],["🥣","1","cottage cheese","A tub of cottage cheese, please."],["📦","2","flour","Two packets of flour, please."]];
+  var box=$("counterBox");
+  C.forEach(function(c){
+    var b=el("button","acard","<span class='aemo'>"+c[0]+"</span><span class='atxt'><b>"+c[1]+" × "+c[2]+"</b><small>Say what you want. Click to check.</small></span><span class='achk'>☐</span>");
+    b.type="button"; var m=el("div","cqm","");
+    b.onclick=function(){ var on=b.classList.toggle("done"); b.querySelector(".achk").textContent=on?"☑":"☐"; m.innerHTML="<i>"+c[3]+"</i>"; };
+    box.appendChild(b); box.appendChild(m);
+  });
+})();
+
+/* ---------- homework part A: comparatives & superlatives ---------- */
+makeLadder("hwLadder",[["fat","fatter","the fattest"],["salty","saltier","the saltiest"],["juicy","juicier","the juiciest"],["tasty","tastier","the tastiest"],["thick","thicker","the thickest"],["dark","darker","the darkest"],["red","redder","the reddest"],["soft","softer","the softest"]],false);
+renderFill("hwFill",[
+ {t:"This bread is ___ than that bread. (fresh)",a:[["fresher"]]},
+ {t:"Olive oil is ___ than sunflower oil. (expensive)",a:[["more expensive"]]},
+ {t:"This is ___ cheese in the shop. (salty)",a:[["the saltiest"]]},
+ {t:"Apples are ___ than pears today. (cheap)",a:[["cheaper"]]},
+ {t:"Which flour is ___ ? (good)",a:[["the best"]]},
+ {t:"The brown bread is ___ of all. (big)",a:[["the biggest"]]},
+ {t:"This milk is ___ than that milk. (healthy)",a:[["healthier"]]},
+ {t:"It is ___ chicken I know. (tasty)",a:[["the tastiest"]]}
+]);
+renderMatch("hwMatch1",[["good","better – the best"],["bad","worse – the worst"],["big","bigger – the biggest"],["healthy","healthier – the healthiest"],["expensive","more expensive – the most expensive"],["cheap","cheaper – the cheapest"]]);
+renderFill("hwFill2",[
+ {t:"Milk A is €0.89. Milk B is €1.29. Milk C is €1.49. Milk A is ___ (cheap) than Milk B. Milk C is ___ (expensive) milk.",a:[["cheaper"],["the most expensive"]]},
+ {t:"Bread A is 600 g. Bread B is 800 g. Bread C is 1000 g. Bread C is ___ (big) than Bread B. Bread C is ___ (big) bread.",a:[["bigger"],["the biggest"]]},
+ {t:"Apples A: 3 stars. Apples B: 4 stars. Apples C: 5 stars. Apples B are ___ (good) than Apples A. Apples C are ___ (good) apples.",a:[["better"],["the best"]]},
+ {t:"Cheese A is ★★ healthy. Cheese B is ★★★ healthy. Cheese C is ★★★★ healthy. Cheese B is ___ (healthy) than Cheese A. Cheese C is ___ (healthy).",a:[["healthier"],["the healthiest"]]}
+]);
+
+/* ---------- homework part B: quantities ---------- */
+renderFill("hwQty",[
+ {t:"a ___ of milk",a:[["carton"]]},{t:"a ___ of olive oil",a:[["bottle"]]},{t:"a ___ of flour",a:[["packet","bag"]]},{t:"a ___ of apples",a:[["bag"]]},
+ {t:"a ___ of cottage cheese",a:[["tub"]]},{t:"a ___ of bread",a:[["loaf"]]},{t:"two ___ of oil",a:[["bottles"]]},{t:"three ___ of milk",a:[["cartons"]]}
+]);
+renderMatch("hwMatch2",[["milk","a carton of milk"],["olive oil","a bottle of olive oil"],["bread","a loaf of bread"],["apples","a bag of apples"],["cottage cheese","a tub of cottage cheese"],["flour","a packet of flour"]]);
+renderQuiz("hwQtyQuiz",[
+ {q:"Please buy ___ cottage cheese.", o:["a tub of","a loaf of","a bottle of"], a:0},
+ {q:"I need ___ bread for the week.", o:["a loaf of","a carton of","a bag of"], a:0},
+ {q:"We need two ___ of milk.", o:["cartons","carton","bottle"], a:0},
+ {q:"Can I have ___ flour, please?", o:["a packet of","a loaf of","a tub of"], a:0},
+ {q:"I'd like ___ olive oil, please.", o:["a bottle of","a bag of","a loaf of"], a:0},
+ {q:"She buys ___ apples every week.", o:["a bag of","a carton of","a tub of"], a:0}
+]);
+
+renderQuiz("fixQuiz",FIXQ); renderQuiz("qtyQuiz",QTYQ);
+
+/* ---------- RECORDER ---------- */
+(function(){
+  if(!$("recStart")) return;
+  var rec=null, chunks=[], stream=null;
+  function msg(t){ $("recMsg").textContent=t; }
+  $("recStart").onclick=function(){
+    if(!navigator.mediaDevices || !window.MediaRecorder){ msg("Recording does not work in this browser. Record a voice message on your phone."); return; }
+    navigator.mediaDevices.getUserMedia({audio:true}).then(function(s){
+      stream=s; chunks=[]; rec=new MediaRecorder(s);
+      rec.ondataavailable=function(e){ if(e.data&&e.data.size) chunks.push(e.data); };
+      rec.onstop=function(){
+        var blob=new Blob(chunks,{type:rec.mimeType||"audio/webm"}), url=URL.createObjectURL(blob);
+        var p=$("recPlay"); p.src=url; p.style.display="block";
+        var d=$("recDl"); d.href=url; d.style.display="inline-block";
+        stream.getTracks().forEach(function(t){t.stop()});
+        msg("Listen to yourself. Then send the recording to your teacher.");
+      };
+      rec.start(); $("recStart").disabled=true; $("recStop").disabled=false; msg("Recording… speak now.");
+    }).catch(function(){ msg("The microphone is not allowed. Record a voice message on your phone."); });
+  };
+  $("recStop").onclick=function(){ if(rec&&rec.state!=="inactive") rec.stop(); $("recStart").disabled=false; $("recStop").disabled=true; };
+})();
+
+/* ---------- PROGRESS NAV ---------- */
+(function(){
+  var steps=[].slice.call(document.querySelectorAll(".step"));
+  var stops=$("stops"), btns=[];
+  steps.forEach(function(s,i){
+    var b=el("button","stop",'<i>'+(i+1)+'</i><span>'+s.dataset.label+'</span>'); b.type="button";
+    b.onclick=function(){ s.scrollIntoView({behavior:"smooth"}); };
+    stops.appendChild(b); btns.push(b);
+  });
+  function update(){
+    var current=0, mid=window.innerHeight*0.35;
+    steps.forEach(function(s,i){ if(s.getBoundingClientRect().top<mid) current=i; });
+    btns.forEach(function(b,i){ b.classList.toggle("on",i===current); b.classList.toggle("done",i<current); });
+    var w=btns.length>1 ? (current/(btns.length-1))*(stops.scrollWidth-28) : 0;
+    $("fill").style.width=w+"px";
+  }
+  window.addEventListener("scroll",update,{passive:true}); window.addEventListener("resize",update); update();
+})();
+
+/* ---------- FINISH ---------- */
+$("finishBtn").onclick=function(){
+  $("stamp").classList.add("show");
+  var colors=["#2F5D9B","#FFB547","#E4572E","#16263F","#fff"];
+  for(var i=0;i<90;i++){
+    var c=document.createElement("div"); c.className="confetti";
+    c.style.left=Math.random()*100+"vw"; c.style.background=colors[i%colors.length];
+    c.style.animationDuration=(2+Math.random()*2.5)+"s"; c.style.animationDelay=(Math.random()*0.8)+"s";
+    c.style.borderRadius=(i%3===0?"50%":"2px");
+    document.body.appendChild(c);
+    (function(n){setTimeout(function(){n.remove()},6000)})(c);
+  }
+  this.textContent="Lesson complete";
+};
+window.addEventListener("beforeunload",function(){ if(window.speechSynthesis) speechSynthesis.cancel(); });
+</script>
+<script type="application/json" id="lesson-meta">{"title": "Shopping 2 · Part 1: Better, the Best & How Much", "topic": "Покупки: найвищий ступінь прикметників, кількість і ємності (a bottle of, a packet of), розмова на прилавку", "grammar": "порівняльний і найвищий ступінь: cheaper, the cheapest, more expensive, the most expensive", "tags": ["Лексика", "Граматика", "Розмова"], "words": [{"en": "a carton of", "uk": "пачка (молока, соку)", "ex": "I need a carton of milk."}, {"en": "a bottle of", "uk": "пляшка", "ex": "I'd like a bottle of olive oil, please."}, {"en": "a packet of", "uk": "пачка, пакетик (борошно)", "ex": "We need a packet of flour."}, {"en": "a bag of", "uk": "пакет, мішок", "ex": "I always buy a bag of apples."}, {"en": "a tub of", "uk": "стаканчик (сир, сметана)", "ex": "Can I have a tub of cottage cheese?"}, {"en": "a loaf of", "uk": "буханка", "ex": "A loaf of brown bread, please."}, {"en": "the cheapest", "uk": "найдешевший", "ex": "It is the cheapest oil in the shop."}, {"en": "the best", "uk": "найкращий", "ex": "It is the best bread in the shop."}]}</script>
+</body>
+</html>
