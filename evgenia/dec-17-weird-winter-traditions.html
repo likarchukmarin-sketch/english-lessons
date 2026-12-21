@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wait, they do WHAT? Weird Winter Traditions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;500;600;700;800&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: light;
+  --paper:#F6F2EA;
+  --card:#FFFDF9;
+  --card-2:#FBF7F0;
+  --ink:#1D2430;
+  --ink-2:#56606F;
+  --ink-3:#9098A4;
+  --line:#E4DDD0;
+  --berry:#B5253B;
+  --berry-soft:#F8E1E3;
+  --pine:#1E5A4A;
+  --pine-soft:#DDEDE6;
+  --gold:#D9A13B;
+  --gold-soft:#FBEFD5;
+  --ice:#DCEAF1;
+  --ice-2:#7FA8BD;
+  --display:"Gloock", Georgia, serif;
+  --sans:"Figtree", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --hand:"Caveat", "Comic Sans MS", cursive;
+  --wrap:980px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,h4{font-family:var(--display);font-weight:400;margin:0;line-height:1.1}
+p{margin:0 0 .8em}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--pine);outline-offset:2px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+
+/* snow */
+.snow{position:fixed;inset:-100px 0 0 0;pointer-events:none;z-index:0;opacity:.55;
+  background-image:radial-gradient(circle,#fff 0 2px,transparent 2.5px),radial-gradient(circle,#fff 0 1.5px,transparent 2px),radial-gradient(circle,#E6EEF3 0 2.5px,transparent 3px);
+  background-size:160px 160px,110px 110px,230px 230px;background-position:0 0,40px 60px,90px 20px;animation:snow 28s linear infinite}
+@keyframes snow{to{background-position:0 160px,40px 170px,90px 250px}}
+main,.lights,footer{position:relative;z-index:1}
+
+/* fairy lights progress */
+.lights{position:sticky;top:0;z-index:30;background:rgba(246,242,234,.9);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.lights .wrap{display:flex;align-items:center;gap:14px;padding-top:6px;padding-bottom:10px}
+.lt-title{font-family:var(--display);font-size:1.05rem;white-space:nowrap}
+.garland{position:relative;flex:1;height:46px}
+.garland svg.wire{position:absolute;left:0;top:0;width:100%;height:30px;overflow:visible}
+.garland svg.wire path{fill:none;stroke:#3C4250;stroke-width:1.6}
+.bulbs{position:absolute;inset:0;display:flex;justify-content:space-around}
+.bulb{position:relative;border:0;background:none;padding:0;width:34px;height:46px;display:flex;flex-direction:column;align-items:center}
+.bulb .cap{width:8px;height:7px;background:#3C4250;border-radius:2px 2px 1px 1px;margin-top:10px}
+.bulb .glass{width:15px;height:21px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;background:#D7D1C5;transition:background .3s,box-shadow .3s}
+.bulb:nth-child(4n+1) .glass{--c:var(--berry)}
+.bulb:nth-child(4n+2) .glass{--c:var(--gold)}
+.bulb:nth-child(4n+3) .glass{--c:var(--pine)}
+.bulb:nth-child(4n+4) .glass{--c:#3E8FB5}
+.bulb.on .glass{background:var(--c);box-shadow:0 0 10px 3px var(--c),0 0 22px 6px color-mix(in srgb,var(--c) 40%,transparent);animation:twinkle 2.6s ease-in-out infinite}
+.bulb.on:nth-child(even) .glass{animation-delay:1.1s}
+@keyframes twinkle{50%{filter:brightness(1.25)}}
+.bulb.current .glass{outline:2px dashed var(--ink-3);outline-offset:3px}
+.bulb .tip{position:absolute;top:46px;left:50%;transform:translateX(-50%);font-size:.72rem;font-weight:700;color:var(--ink-2);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s;background:var(--card);padding:2px 7px;border-radius:6px;border:1px solid var(--line)}
+.bulb:hover .tip,.bulb:focus-visible .tip{opacity:1}
+.lt-count{font-weight:800;font-size:.86rem;color:var(--ink-2);white-space:nowrap}
+@media (max-width:560px){.lt-title{display:none}.bulb{width:26px}}
+
+/* hero */
+.hero{padding:clamp(40px,7vw,80px) 0 30px}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center}
+@media (max-width:820px){.hero-grid{grid-template-columns:1fr}}
+.kicker{display:inline-block;font-weight:800;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--berry);margin-bottom:14px}
+.hero h1{font-size:clamp(2.6rem,7vw,4.6rem);line-height:.98;letter-spacing:-.01em}
+.hero h1 em{font-style:normal;color:var(--berry);position:relative;white-space:nowrap}
+.hero h1 em::after{content:"";position:absolute;left:-2%;right:-2%;bottom:.04em;height:.16em;background:var(--gold);opacity:.55;z-index:-1;border-radius:4px}
+.hero .sub{font-family:var(--hand);font-size:1.7rem;color:var(--pine);margin:14px 0 10px;line-height:1.1}
+.hero .lede{color:var(--ink-2);max-width:520px}
+.facts{list-style:none;padding:0;margin:18px 0 24px;display:flex;flex-wrap:wrap;gap:8px}
+.facts li{font-size:.82rem;font-weight:700;padding:5px 12px;border-radius:999px;background:var(--card);border:1.5px solid var(--line)}
+.btn{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--ink);background:var(--ink);color:#fff;font-weight:800;border-radius:999px;padding:11px 22px;text-decoration:none;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.small{padding:7px 16px;font-size:.9rem}
+
+.postcard{position:relative;background:var(--card);padding:26px 26px 24px;transform:rotate(-2.5deg);box-shadow:0 18px 40px -18px rgba(29,36,48,.35);
+  border:10px solid transparent;border-image:repeating-linear-gradient(-45deg,var(--berry) 0 14px,var(--card) 14px 22px,#2E6E9E 22px 36px,var(--card) 36px 44px) 10}
+.postcard .pc-grid{display:grid;grid-template-columns:1fr 1px .8fr;gap:16px;min-height:210px}
+.postcard .divider{background:var(--line)}
+.postcard .msg{font-family:var(--hand);font-size:1.35rem;line-height:1.25;color:#24406B}
+.postcard .addr{display:flex;flex-direction:column;justify-content:flex-end;gap:14px;padding-bottom:6px}
+.postcard .addr i{display:block;border-bottom:1.5px solid var(--line);height:20px}
+.stamp-big{position:absolute;top:18px;right:20px;width:76px;height:90px;background:var(--pine);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:.6rem;letter-spacing:.1em;border:5px dotted var(--card);background-clip:border-box}
+.stamp-big svg{width:38px;height:38px;margin-bottom:4px}
+.postmark{position:absolute;top:70px;right:70px;width:86px;height:86px;border:2px solid rgba(181,37,59,.55);border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;font-size:.6rem;font-weight:800;letter-spacing:.08em;color:rgba(181,37,59,.75);transform:rotate(-14deg)}
+.postmark::before{content:"";position:absolute;inset:6px;border:1px solid rgba(181,37,59,.45);border-radius:50%}
+
+/* stages */
+.stage{padding:26px 0}
+.panel{position:relative;background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:clamp(22px,4vw,42px);box-shadow:0 2px 0 var(--line)}
+.shead{display:flex;gap:18px;align-items:center;margin-bottom:16px}
+.snum{flex:none;width:58px;height:68px;background:var(--berry);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:1.9rem;border:4px dotted var(--card);transform:rotate(-3deg)}
+.stage:nth-of-type(even) .snum{background:var(--pine);transform:rotate(3deg)}
+.stage:nth-of-type(3n) .snum{background:#2E6E9E}
+.shead h2{font-size:clamp(1.7rem,4vw,2.5rem)}
+.smeta{margin:4px 0 0;font-size:.88rem;color:var(--ink-2);font-weight:600}
+.smeta b{color:var(--berry)}
+.intro{color:var(--ink-2);max-width:720px}
+.task{margin-top:26px;padding-top:22px;border-top:1.5px dashed var(--line)}
+.task h3{font-size:1.4rem;margin-bottom:6px}
+.instr{color:var(--ink-2);margin-bottom:14px;max-width:720px}
+.sfoot{display:flex;justify-content:flex-end;margin-top:26px}
+.done-btn{border:2px solid var(--ink);background:transparent;border-radius:999px;padding:9px 20px;font-weight:800;font-size:.92rem}
+.done-btn[aria-pressed="true"]{background:var(--pine);border-color:var(--pine);color:#fff}
+.done-btn[aria-pressed="true"]::before{content:"✓ "}
+.postmark-done{position:absolute;top:22px;right:24px;width:84px;height:84px;border:2.5px solid var(--berry);border-radius:50%;color:var(--berry);display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:.68rem;letter-spacing:.1em;line-height:1.2;opacity:0;transform:rotate(-16deg) scale(1.5);transition:opacity .25s,transform .35s cubic-bezier(.3,1.6,.6,1);pointer-events:none}
+.panel.stamped .postmark-done{opacity:.85;transform:rotate(-16deg) scale(1)}
+@media (max-width:700px){.postmark-done{top:-18px;right:10px;width:66px;height:66px;font-size:.58rem;background:var(--card)}}
+.hand{font-family:var(--hand);font-size:1.3rem;color:var(--pine);line-height:1.1}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.res{font-weight:800;color:var(--pine)}
+
+/* reveal questions */
+.qrow{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--card-2);margin-bottom:8px}
+.qrow .n{font-family:var(--display);font-size:1.3rem;color:var(--berry);width:1.2em;text-align:center}
+.qrow .reveal{border:1.5px dashed var(--ink-3);background:transparent;border-radius:10px;padding:8px 12px;text-align:left;width:100%;color:var(--ink-2);font-weight:600}
+.qrow .qt{margin:0;font-weight:600}
+.qrow .tick{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:5px 12px;font-size:.8rem;font-weight:700}
+.qrow.done{background:var(--pine-soft);border-color:#B8D8CA}
+.qrow.done .tick{background:var(--pine);color:#fff;border-color:var(--pine)}
+
+/* real or fake */
+.rf-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.rf{position:relative;background:var(--card-2);border:1.5px solid var(--line);border-radius:14px;padding:18px 18px 16px;display:flex;flex-direction:column}
+.rf .place{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.rf .mini-stamp{width:34px;height:40px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:.72rem;letter-spacing:.04em;border:3px dotted var(--card-2)}
+.rf .place b{font-weight:800;font-size:.86rem;letter-spacing:.08em;text-transform:uppercase}
+.rf .claim{font-weight:600;font-size:1.02rem;flex:1}
+.rf .rfb{display:flex;gap:8px;margin-top:10px}
+.rf .rfb button{flex:1;border:2px solid var(--ink);background:var(--card);border-radius:999px;padding:7px 10px;font-weight:800;font-size:.9rem}
+.rf .rfb button:hover{background:var(--gold-soft)}
+.rf .verdict{display:none;margin-top:12px;padding-top:12px;border-top:1.5px dashed var(--line);font-size:.93rem;color:var(--ink-2)}
+.rf .verdict .vt{display:inline-block;font-weight:800;font-size:.75rem;letter-spacing:.12em;padding:3px 9px;border:2px solid currentColor;border-radius:6px;transform:rotate(-4deg);margin:0 0 8px}
+.rf.answered .verdict{display:block;animation:fade .35s ease}
+.rf.answered .rfb{display:none}
+.rf.answered.got{border-color:#B8D8CA;background:var(--pine-soft)}
+.rf.answered.miss{border-color:#EBC0C6;background:var(--berry-soft)}
+.rf .yours{font-family:var(--hand);font-size:1.15rem;color:var(--ink);margin-bottom:2px}
+.vt.real{color:var(--pine)}.vt.fake{color:var(--berry)}
+.score{font-family:var(--hand);font-size:1.6rem;color:var(--berry);margin-top:14px;min-height:1.4em}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}}
+
+/* ornaments */
+.tree-zone{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+@media (max-width:760px){.tree-zone{grid-template-columns:1fr}}
+.orns{display:flex;flex-wrap:wrap;gap:16px 12px;justify-content:center;padding:18px 8px 8px;background:linear-gradient(var(--pine-soft),transparent);border-radius:18px;position:relative}
+.orn{position:relative;border:0;background:none;padding:14px 0 0;display:flex;flex-direction:column;align-items:center}
+.orn::before{content:"";position:absolute;top:0;left:50%;width:1.5px;height:14px;background:#7B7F87}
+.orn .cap{width:16px;height:8px;background:var(--gold);border-radius:3px 3px 0 0}
+.orn .ball{min-width:96px;padding:16px 12px;border-radius:999px;color:#fff;font-weight:800;font-size:.9rem;line-height:1.15;text-align:center;box-shadow:inset -6px -8px 0 rgba(0,0,0,.12),inset 5px 5px 0 rgba(255,255,255,.18);transition:transform .2s}
+.orn:nth-child(4n+1) .ball{background:var(--berry)}
+.orn:nth-child(4n+2) .ball{background:var(--pine)}
+.orn:nth-child(4n+3) .ball{background:#2E6E9E}
+.orn:nth-child(4n+4) .ball{background:#B07A1F}
+.orn.sel .ball{transform:scale(1.08) rotate(-4deg);outline:3px solid var(--ink);outline-offset:3px}
+.orn.hung{opacity:.35;pointer-events:none}
+.orn.shake .ball{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.tags{display:grid;gap:8px;align-content:start}
+.tag{text-align:left;border:1.5px solid var(--line);background:var(--card-2);border-radius:10px 22px 22px 10px;padding:10px 14px 10px 26px;font-size:.95rem;position:relative}
+.tag::before{content:"";position:absolute;left:9px;top:50%;width:8px;height:8px;border-radius:50%;border:2px solid var(--ink-3);transform:translateY(-50%)}
+.tag:hover{border-color:var(--ink-3)}
+.tag.matched{background:var(--pine-soft);border-color:#B8D8CA;cursor:default}
+.tag.matched b{color:var(--pine)}
+.tag .ex{display:block;font-size:.86rem;color:var(--ink-2);font-style:italic;margin-top:3px}
+.tag.shake{animation:shake .35s}
+.vhint{font-size:.88rem;color:var(--ink-2);margin:10px 0 0}
+
+/* reading */
+.blog{background:var(--card-2);border:1.5px solid var(--line);border-radius:18px;overflow:hidden;max-width:780px}
+.blog-head{background:var(--ice);padding:18px 24px;display:flex;align-items:center;gap:14px}
+.blog-head .av{width:48px;height:48px;border-radius:50%;background:var(--berry);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:1.4rem;flex:none}
+.blog-head b{display:block;font-size:1.05rem}
+.blog-head span{font-size:.84rem;color:var(--ink-2)}
+.blog-body{padding:22px 26px 10px}
+.blog-body h4{font-size:1.7rem;margin-bottom:12px}
+.blog-body p{font-size:1.04rem;line-height:1.75}
+.blog-body .city{font-weight:800;color:var(--berry);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;display:block;margin-bottom:2px}
+.blog-body mark{background:linear-gradient(transparent 58%,var(--gold-soft) 58%);color:inherit;font-weight:700;padding:0 1px}
+.ticklist{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:8px;margin-top:6px}
+.ticklist label{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);background:var(--card-2);border-radius:12px;padding:10px 12px;cursor:pointer}
+.ticklist input{width:20px;height:20px;accent-color:var(--pine);margin:2px 0 0;flex:none}
+.ticklist label.good{background:var(--pine-soft);border-color:#B8D8CA}
+.ticklist label.bad{background:var(--berry-soft);border-color:#EBC0C6}
+.ticklist .mk{margin-left:auto;font-weight:800;font-size:.8rem}
+
+/* grammar */
+.timeline{background:var(--card-2);border:1.5px solid var(--line);border-radius:18px;padding:18px 18px 8px;margin:6px 0 18px}
+.timeline svg{width:100%;height:auto;display:block}
+.tl-key{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+@media (max-width:620px){.tl-key{grid-template-columns:1fr}}
+.tl-key div{border-radius:12px;padding:10px 14px;font-size:.92rem}
+.tl-key .k-cloud{background:var(--ice)}
+.tl-key .k-pin{background:var(--berry-soft)}
+.tl-key b{display:block;font-size:1rem}
+.sort{display:grid;gap:8px}
+.srow{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;border:1.5px solid var(--line);border-radius:12px;background:var(--card-2);padding:10px 14px}
+.srow p{margin:0;font-weight:600}
+.srow .sb{display:flex;gap:6px}
+.srow .sb button{border:2px solid var(--ink);background:var(--card);border-radius:999px;padding:5px 12px;font-weight:800;font-size:.84rem;white-space:nowrap}
+.srow .sb button.wrong{opacity:.4;text-decoration:line-through}
+.srow.ok-cloud{background:var(--ice);border-color:#B9D3E0}
+.srow.ok-pin{background:var(--berry-soft);border-color:#EBC0C6}
+.srow .why{grid-column:1/-1;font-size:.86rem;color:var(--ink-2);margin:0;display:none}
+.srow.ok-cloud .why,.srow.ok-pin .why{display:block}
+@media (max-width:620px){.srow{grid-template-columns:1fr}}
+.rulebox{display:none;margin-top:14px;border-left:5px solid var(--gold);background:var(--gold-soft);border-radius:0 12px 12px 0;padding:14px 18px}
+.rulebox.on{display:block;animation:fade .4s ease}
+.rulebox p:last-child{margin:0}
+.dialog{display:grid;gap:6px;max-width:560px;margin:12px 0 0}
+.dialog p{margin:0;padding:8px 14px;border-radius:16px;background:var(--card-2);border:1.5px solid var(--line);width:fit-content;max-width:100%}
+.dialog p.b{justify-self:end;background:var(--ice);border-color:#B9D3E0}
+.dialog .t{font-size:.72rem;font-weight:800;letter-spacing:.08em;color:var(--ink-3);display:block}
+
+.todo{background:#FFFBEA;border:1.5px solid #EFE2B0;border-radius:6px 18px 18px 6px;padding:18px 20px 14px 46px;max-width:620px;position:relative;
+  background-image:repeating-linear-gradient(transparent 0 37px,#EFE2B0 37px 38px);background-position:0 54px}
+.todo::before{content:"";position:absolute;left:28px;top:0;bottom:0;width:1.5px;background:#E6B1B7}
+.todo h4{font-family:var(--hand);font-size:1.7rem;margin:0 0 6px;color:var(--berry);line-height:1.2}
+.todo ul{list-style:none;padding:0;margin:0}
+.todo li{min-height:38px;display:flex;align-items:center;gap:10px}
+.todo li button{border:0;background:none;padding:0;text-align:left;font-family:var(--hand);font-size:1.4rem;display:flex;align-items:center;gap:10px;line-height:1.1}
+.todo .bx{width:20px;height:20px;border:2px solid var(--ink);border-radius:4px;flex:none;display:flex;align-items:center;justify-content:center;font-family:var(--sans);font-size:.8rem;font-weight:800;background:#fff}
+.todo .bx.y{background:var(--pine);border-color:var(--pine);color:#fff}
+.todo .out{display:none;font-family:var(--sans);font-size:.92rem;font-weight:700;color:var(--pine);margin-left:6px}
+.todo li.shown .out{display:inline}
+.todo li.no .out{color:var(--berry)}
+.todo li button .txt{text-decoration:none}
+
+.mcq{border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--card-2);margin-bottom:10px}
+.mcq .q{font-weight:700;margin:0 0 10px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{display:flex;gap:8px;align-items:center;border:2px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;font-weight:600}
+.opt b{font-size:.75rem;color:var(--ink-3)}
+.opt:hover:not(:disabled){border-color:var(--ink-3)}
+.opt.right{background:var(--pine);border-color:var(--pine);color:#fff}
+.opt.right b{color:#CDE5DA}
+.opt.wrong{opacity:.45;text-decoration:line-through}
+.opt:disabled{cursor:default}
+.fb{margin:8px 0 0;font-size:.9rem;min-height:0}
+.fb.ok{color:var(--pine)}.fb.no{color:var(--berry)}
+
+/* speaking deck */
+.deck-wrap{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:22px;align-items:start}
+@media (max-width:780px){.deck-wrap{grid-template-columns:1fr}}
+.deck{position:relative;min-height:290px}
+.deck::before,.deck::after{content:"";position:absolute;inset:0;border-radius:20px;background:var(--card-2);border:1.5px solid var(--line)}
+.deck::before{transform:rotate(3deg) translate(6px,6px)}
+.deck::after{transform:rotate(-2deg) translate(-4px,4px)}
+.dcard{position:relative;z-index:2;border-radius:20px;background:var(--pine);color:#fff;padding:26px 26px 22px;min-height:290px;display:flex;flex-direction:column;
+  background-image:radial-gradient(circle at 90% 10%,rgba(255,255,255,.12) 0 60px,transparent 61px),radial-gradient(circle,rgba(255,255,255,.18) 0 1.5px,transparent 2px);background-size:auto,26px 26px}
+.dcard .lead{font-family:var(--hand);font-size:1.5rem;color:var(--gold)}
+.dcard .q{font-family:var(--display);font-size:clamp(1.6rem,3.6vw,2.2rem);line-height:1.12;margin:4px 0 14px}
+.dcard .gl{font-size:.86rem;opacity:.8;margin:-6px 0 12px}
+.dcard .yn{display:flex;gap:8px;margin-top:auto;flex-wrap:wrap}
+.dcard .yn button{border:2px solid rgba(255,255,255,.75);background:transparent;color:#fff;border-radius:999px;padding:8px 16px;font-weight:800}
+.dcard .yn button:hover{background:rgba(255,255,255,.12)}
+.dcard .follow{display:none;background:rgba(255,255,255,.12);border-radius:12px;padding:12px 14px;margin-top:4px;font-size:.98rem}
+.dcard .follow b{color:var(--gold)}
+.dcard.open .follow{display:block;animation:fade .3s ease}
+.dcard.open .yn{display:none}
+.deck-nav{display:flex;align-items:center;gap:10px;margin-top:16px}
+.deck-nav .cnt{font-weight:800;color:var(--ink-2);font-size:.9rem;margin-right:auto}
+.helper{border:1.5px solid var(--line);border-radius:16px;background:var(--card-2);padding:16px}
+.helper h4{font-family:var(--sans);font-weight:800;font-size:.95rem;margin-bottom:8px}
+.helper ol{margin:0;padding-left:1.2em;font-size:.92rem}
+.helper li{margin-bottom:6px}
+.helper li span{display:block;color:var(--ink-2);font-size:.84rem}
+
+.countdown{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:700px){.countdown{grid-template-columns:1fr}}
+.col{border-radius:16px;padding:14px 16px}
+.col.done{background:var(--pine-soft)}
+.col.notyet{background:var(--berry-soft)}
+.col h4{font-family:var(--sans);font-weight:800;font-size:1rem;margin-bottom:8px}
+.col .row{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-weight:700;font-size:.94rem}
+.col .row input{flex:1;min-width:0;font:inherit;font-weight:500;border:1.5px solid rgba(0,0,0,.12);background:#fff;border-radius:10px;padding:8px 10px}
+.col .row .pre{white-space:nowrap}
+
+/* homework */
+.hw{background:var(--card);border:2px solid var(--ink);border-radius:20px;padding:clamp(22px,4vw,40px);position:relative;overflow:hidden}
+.hw::after{content:"";position:absolute;top:0;left:0;right:0;height:10px;background:repeating-linear-gradient(-45deg,var(--berry) 0 14px,var(--card) 14px 22px,#2E6E9E 22px 36px,var(--card) 36px 44px)}
+.hw h3{font-size:clamp(1.6rem,3.6vw,2.2rem);margin:6px 0 10px}
+.hw h4{font-family:var(--sans);font-weight:800;font-size:1.02rem;margin:20px 0 8px}
+.hw ol,.hw ul{margin:0;padding-left:1.3em}
+.hw li{margin-bottom:5px}
+.either{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;max-width:600px;margin-top:8px}
+.either div{border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--card-2)}
+.either strong{display:block;font-size:1.08rem}
+.either .or{border:0;background:none;display:flex;align-items:center;color:var(--ink-2);padding:0}
+@media (max-width:520px){.either{grid-template-columns:1fr}.either .or{justify-content:center}}
+.selfcheck{list-style:none;padding:0!important}
+.selfcheck label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.selfcheck input{width:20px;height:20px;accent-color:var(--pine);margin:2px 0 0;flex:none}
+.hwtools{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+
+footer{padding:20px 0 60px;font-size:.84rem;color:var(--ink-3)}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);opacity:0;z-index:50;pointer-events:none;transition:opacity .4s,transform .4s;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:14px 22px;text-align:center;box-shadow:0 12px 30px -10px rgba(0,0,0,.3)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast b{display:block;font-family:var(--display);font-weight:400;font-size:1.6rem;color:var(--berry)}
+.toast span{font-size:.9rem}
+
+@media print{
+  body{background:#fff;font-size:11pt}
+  .snow,.lights,.sfoot,.hwtools,.toast,.btn,.tools,.deck-nav{display:none!important}
+  .panel{border:1px solid #bbb;box-shadow:none}
+  .rf .verdict{display:block}
+  body.print-hw .hero,body.print-hw .stage:not(#s7){display:none!important}
+}
+</style>
+</head>
+<body>
+<div class="snow" aria-hidden="true"></div>
+
+<div class="lights" role="navigation" aria-label="Lesson progress">
+  <div class="wrap">
+    <span class="lt-title">Winter lights</span>
+    <div class="garland">
+      <svg class="wire" viewBox="0 0 700 30" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8 Q 50 26 100 10 T 200 10 T 300 10 T 400 10 T 500 10 T 600 10 T 700 8"/></svg>
+      <div class="bulbs" id="bulbs"></div>
+    </div>
+    <span class="lt-count" id="count" aria-live="polite">0 / 7 lit</span>
+  </div>
+</div>
+
+<main>
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="kicker">Winter lesson · A2+ to B1</span>
+      <h1>Wait, they do <em>WHAT?</em></h1>
+      <p class="sub">Weird winter traditions from around the world</p>
+      <p class="lede">Fried chicken for Christmas, a cat that eats people, plates smashed on doors… Today you’ll guess which traditions are real, read postcards from a traveller, and finally sort out when we say <b>I’ve done it</b> and when we say <b>I did it</b>.</p>
+      <ul class="facts"><li>50 minutes</li><li>Speaking</li><li>Present Perfect: ever, never, already, yet</li></ul>
+      <a class="btn" href="#s1">Start the lesson</a>
+    </div>
+    <div class="postcard" aria-label="A postcard">
+      <div class="stamp-big" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M20 4v32M6 12l28 16M34 12L6 28"/><path d="M16 6l4 4 4-4M16 34l4-4 4 4"/></svg>WINTER<br>2026</div>
+      <div class="postmark" aria-hidden="true">GREETINGS<br>FROM<br>EVERYWHERE</div>
+      <div class="pc-grid">
+        <div class="msg">Dear you,<br>Have you ever eaten fried chicken for Christmas? I have! Japan was so much fun.<br>More stories soon,<br>Emma x</div>
+        <div class="divider"></div>
+        <div class="addr" aria-hidden="true"><i></i><i></i><i></i></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- 1 WARM-UP -->
+<section class="stage" id="s1" data-stage="1" aria-labelledby="t1">
+  <div class="wrap"><div class="panel">
+    <span class="postmark-done" aria-hidden="true">DONE<br>✓</span>
+    <div class="shead"><span class="snum">1</span><div><h2 id="t1">Winter and you</h2><p class="smeta">Warm-up · <b>4 min</b></p></div></div>
+    <p class="intro">Let’s warm up. Tap a question to open it. Short answers are fine: one or two sentences.</p>
+    <div id="warmQs"></div>
+    <div class="sfoot"><button type="button" class="done-btn" data-done="1" aria-pressed="false">Mark complete</button></div>
+  </div></div>
+</section>
+
+<!-- 2 REAL OR FAKE -->
+<section class="stage" id="s2" data-stage="2" aria-labelledby="t2">
+  <div class="wrap"><div class="panel">
+    <span class="postmark-done" aria-hidden="true">DONE<br>✓</span>
+    <div class="shead"><span class="snum">2</span><div><h2 id="t2">Real or fake?</h2><p class="smeta">Game · <b>8 min</b></p></div></div>
+    <p class="intro">Ten postcards, ten winter traditions. Eight are real. Two are invented. Read each one aloud, say what you think and why (“I think it’s fake because…”), then choose.</p>
+    <div class="rf-grid" id="rf"></div>
+    <p class="score" id="rfScore" aria-live="polite"></p>
+    <div class="sfoot"><button type="button" class="done-btn" data-done="2" aria-pressed="false">Mark complete</button></div>
+  </div></div>
+</section>
+
+<!-- 3 VOCAB -->
+<section class="stage" id="s3" data-stage="3" aria-labelledby="t3">
+  <div class="wrap"><div class="panel">
+    <span class="postmark-done" aria-hidden="true">DONE<br>✓</span>
+    <div class="shead"><span class="snum">3</span><div><h2 id="t3">Decorate the tree</h2><p class="smeta">Vocabulary · <b>6 min</b></p></div></div>
+    <p class="intro">Eight festive expressions from the postcards. Tap an ornament, then tap its meaning. When it matches, you’ll see an example.</p>
+    <div class="tree-zone">
+      <div><div class="orns" id="orns"></div><p class="vhint" id="vcount" aria-live="polite">0 of 8 hung on the tree</p></div>
+      <div class="tags" id="tags"></div>
+    </div>
+    <div class="task">
+      <h3>Use them</h3>
+      <div id="vocabQs"></div>
+    </div>
+    <div class="sfoot"><button type="button" class="done-btn" data-done="3" aria-pressed="false">Mark complete</button></div>
+  </div></div>
+</section>
+
+<!-- 4 READING -->
+<section class="stage" id="s4" data-stage="4" aria-labelledby="t4">
+  <div class="wrap"><div class="panel">
+    <span class="postmark-done" aria-hidden="true">DONE<br>✓</span>
+    <div class="shead"><span class="snum">4</span><div><h2 id="t4">Postcards from Emma</h2><p class="smeta">Reading · <b>7 min</b></p></div></div>
+    <p class="intro">Emma spends every December in a different country. Read her blog post, then tick the things she has done.</p>
+    <article class="blog" lang="en">
+      <div class="blog-head"><span class="av" aria-hidden="true">E</span><div><b>Emma’s Winter Postcards</b><span>travel blog · 5 winters, 5 countries</span></div></div>
+      <div class="blog-body">
+        <h4>My strangest (and best) winters</h4>
+        <p>Hi, I’m Emma, and I love winter, especially other people’s winters! For the last five years, I’ve spent every December in a different country.</p>
+        <p><span class="city">Tokyo</span>I’ve eaten KFC on Christmas Eve. My Japanese friends ordered it three weeks before, so we didn’t have to wait in the queue. Then we <mark>exchanged gifts</mark>. It was the strangest Christmas <mark>feast</mark> of my life, and one of the best!</p>
+        <p><span class="city">Barcelona</span>I’ve also been to Barcelona for Christmas. My friend’s children hit a wooden log with sticks, and it “pooped” sweets. I laughed so much!</p>
+        <p><span class="city">Copenhagen</span>Last year I was in Copenhagen. On New Year’s morning, we found a pile of broken plates outside my friend’s door. She was so happy: lots of friends, lots of <mark>good luck</mark>!</p>
+        <p><span class="city">Salzburg?</span>I’ve never seen Krampus, the scary goat-man of Austria, but my sister has. She went to a Krampus parade in 2022 and didn’t sleep that night! Some people believe the noise of the bells <mark>scares away</mark> bad spirits. Maybe one day…</p>
+        <p><span class="city">Kyiv</span>And this year? I’m in Kyiv! The city looks so <mark>festive</mark>. I’ve already <mark>decorated</mark> my little tree, with a spider web, of course (it’s an old <mark>superstition</mark>: it brings good luck). I’ve already tried kutia, and I’ve learned two Ukrainian carols. But I haven’t bought any presents yet. Next week my host family will <mark>get together</mark> for a feast of twelve dishes. I can’t wait!</p>
+      </div>
+    </article>
+    <div class="task">
+      <h3>What has Emma done?</h3>
+      <p class="instr">Tick the things Emma has done. Leave the others empty. Then check.</p>
+      <div class="ticklist" id="emma"></div>
+      <div class="tools"><button type="button" class="btn small" id="emmaCheck">Check</button><span class="res" id="emmaRes" aria-live="polite"></span></div>
+    </div>
+    <div class="sfoot"><button type="button" class="done-btn" data-done="4" aria-pressed="false">Mark complete</button></div>
+  </div></div>
+</section>
+
+<!-- 5 GRAMMAR -->
+<section class="stage" id="s5" data-stage="5" aria-labelledby="t5">
+  <div class="wrap"><div class="panel">
+    <span class="postmark-done" aria-hidden="true">DONE<br>✓</span>
+    <div class="shead"><span class="snum">5</span><div><h2 id="t5">Cloud or pin?</h2><p class="smeta">Grammar · <b>10 min</b></p></div></div>
+    <p class="intro">Here is your life as a line. Some things float above it like clouds: you did them, but <b>when</b> is not important. Other things are pinned to an exact moment.</p>
+    <div class="timeline">
+      <svg viewBox="0 0 760 200" role="img" aria-label="A timeline: clouds above the line for Present Perfect, pins with dates for Past Simple">
+        <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1D2430"/></marker></defs>
+        <line x1="30" y1="130" x2="720" y2="130" stroke="#1D2430" stroke-width="3" marker-end="url(#ar)"/>
+        <text x="30" y="160" font-family="Figtree" font-size="14" font-weight="700" fill="#56606F">born</text>
+        <rect x="660" y="108" width="62" height="44" rx="8" fill="#D9A13B"/><text x="691" y="136" text-anchor="middle" font-family="Figtree" font-size="15" font-weight="800" fill="#1D2430">NOW</text>
+        <g fill="#DCEAF1" stroke="#7FA8BD" stroke-width="2">
+          <path d="M120 70 a18 18 0 0 1 30 -18 a24 24 0 0 1 44 6 a16 16 0 0 1 4 30 h-74 a16 16 0 0 1 -4 -18z"/>
+          <path d="M340 54 a18 18 0 0 1 30 -18 a24 24 0 0 1 44 6 a16 16 0 0 1 4 30 h-74 a16 16 0 0 1 -4 -18z"/>
+        </g>
+        <text x="160" y="80" text-anchor="middle" font-family="Figtree" font-size="13" font-weight="700" fill="#24406B">eaten KFC</text>
+        <text x="380" y="64" text-anchor="middle" font-family="Figtree" font-size="13" font-weight="700" fill="#24406B">never seen Krampus</text>
+        <line x1="378" y1="92" x2="660" y2="120" stroke="#7FA8BD" stroke-width="1.5" stroke-dasharray="4 4"/>
+        <g>
+          <line x1="250" y1="130" x2="250" y2="98" stroke="#B5253B" stroke-width="3"/><circle cx="250" cy="94" r="9" fill="#B5253B"/>
+          <text x="250" y="160" text-anchor="middle" font-family="Figtree" font-size="13" font-weight="800" fill="#B5253B">2022</text>
+          <text x="250" y="180" text-anchor="middle" font-family="Figtree" font-size="12" fill="#56606F">went to a parade</text>
+          <line x1="540" y1="130" x2="540" y2="98" stroke="#B5253B" stroke-width="3"/><circle cx="540" cy="94" r="9" fill="#B5253B"/>
+          <text x="540" y="160" text-anchor="middle" font-family="Figtree" font-size="13" font-weight="800" fill="#B5253B">last year</text>
+          <text x="540" y="180" text-anchor="middle" font-family="Figtree" font-size="12" fill="#56606F">was in Copenhagen</text>
+        </g>
+      </svg>
+      <div class="tl-key">
+        <div class="k-cloud"><b>☁ Cloud: no time</b>I’ve eaten KFC. I’ve never seen Krampus.</div>
+        <div class="k-pin"><b>📍 Pin: we say when</b>She went to a parade in 2022. Last year I was in Copenhagen.</div>
+      </div>
+    </div>
+
+    <div class="task" style="margin-top:6px">
+      <h3>Step 1: Cloud or pin?</h3>
+      <p class="instr">These sentences are from Emma’s blog. Is it a cloud (no time) or a pin (we know when)?</p>
+      <div class="sort" id="sort"></div>
+      <div class="rulebox" id="rule1">
+        <p class="hand">So the rule is…</p>
+        <p><b>☁ Cloud → Present Perfect</b> (have/has + 3rd form): life experience, we don’t say when. <i>I’ve been to Barcelona.</i></p>
+        <p><b>📍 Pin → Past Simple</b>: we say or know when (in 2022, last year, on New Year’s morning). <i>I went there in 2023.</i></p>
+        <p>Watch out: a conversation often <b>starts</b> with a cloud and <b>moves</b> to a pin:</p>
+        <div class="dialog">
+          <p><span class="t">YOU</span>Have you ever been to a Christmas market abroad?</p>
+          <p class="b"><span class="t">FRIEND</span>Yes, I have! ☁</p>
+          <p><span class="t">YOU</span>Oh, when did you go?</p>
+          <p class="b"><span class="t">FRIEND</span>I went to Vienna two years ago. It was magical. 📍</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="task">
+      <h3>Step 2: Emma’s list: already or yet?</h3>
+      <p class="instr">It’s mid-December. Here is Emma’s to-do list. Tap each line and say a sentence about it before you see the answer.</p>
+      <div class="todo">
+        <h4>Before Christmas in Kyiv</h4>
+        <ul id="todo"></ul>
+      </div>
+      <div class="tools"><span class="res" id="todoRes" aria-live="polite"></span></div>
+      <div class="rulebox" id="rule2">
+        <p class="hand">Notice!</p>
+        <p><b>already</b> = it’s done, maybe sooner than expected. It goes in the <b>middle</b>: <i>She has <u>already</u> decorated the tree.</i></p>
+        <p><b>yet</b> = not done, but we expect it. It goes at the <b>end</b> of negatives and questions: <i>She hasn’t bought presents <u>yet</u>. Have you bought presents <u>yet</u>?</i></p>
+        <p>Both are about a period that isn’t finished (this December), so we use the Present Perfect.</p>
+      </div>
+    </div>
+
+    <div class="task">
+      <h3>Step 3: Choose the correct option</h3>
+      <div id="ex1"></div>
+    </div>
+    <div class="sfoot"><button type="button" class="done-btn" data-done="5" aria-pressed="false">Mark complete</button></div>
+  </div></div>
+</section>
+
+<!-- 6 SPEAKING -->
+<section class="stage" id="s6" data-stage="6" aria-labelledby="t6">
+  <div class="wrap"><div class="panel">
+    <span class="postmark-done" aria-hidden="true">DONE<br>✓</span>
+    <div class="shead"><span class="snum">6</span><div><h2 id="t6">Your winter stories</h2><p class="smeta">Main speaking task · <b>12 min</b></p></div></div>
+    <p class="intro">Three parts: the winter deck, your holiday countdown, and your own tradition. Start with a cloud, then add a pin!</p>
+
+    <div class="task" style="margin-top:8px;padding-top:0;border-top:0">
+      <h3>A. The winter deck</h3>
+      <p class="instr">Read the card, answer, then open the follow-up questions. Then ask your teacher the same question!</p>
+      <div class="deck-wrap">
+        <div>
+          <div class="deck"><div class="dcard" id="dcard"></div></div>
+          <div class="deck-nav"><span class="cnt" id="dcnt">Card 1 of 8</span><button type="button" class="btn ghost small" id="dprev">← Back</button><button type="button" class="btn small" id="dnext">Next card →</button></div>
+        </div>
+        <aside class="helper" aria-label="How to answer">
+          <h4>A great answer</h4>
+          <ol>
+            <li>☁ Cloud<span>Yes, I have. / No, I’ve never…</span></li>
+            <li>📍 Pin<span>It was in… / I went… last winter.</span></li>
+            <li>How it felt<span>It was amazing / a bit scary…</span></li>
+            <li>Now<span>I’d love to do it again! / Once was enough!</span></li>
+          </ol>
+        </aside>
+      </div>
+    </div>
+
+    <div class="task">
+      <h3>B. Your holiday countdown</h3>
+      <p class="instr">How ready are you for the holidays? Write three things you’ve already done and three you haven’t done yet. Then tell your teacher.</p>
+      <div class="countdown">
+        <div class="col done"><h4>✓ Done</h4>
+          <div class="row"><span class="pre">I’ve already</span><input type="text" aria-label="Already done 1" placeholder="decorated the flat"></div>
+          <div class="row"><span class="pre">I’ve already</span><input type="text" aria-label="Already done 2" placeholder="…"></div>
+          <div class="row"><span class="pre">I’ve already</span><input type="text" aria-label="Already done 3" placeholder="…"></div>
+        </div>
+        <div class="col notyet"><h4>⏳ Not yet</h4>
+          <div class="row"><span class="pre">I haven’t</span><input type="text" aria-label="Not done yet 1" placeholder="bought presents"><span class="pre">yet</span></div>
+          <div class="row"><span class="pre">I haven’t</span><input type="text" aria-label="Not done yet 2" placeholder="…"><span class="pre">yet</span></div>
+          <div class="row"><span class="pre">I haven’t</span><input type="text" aria-label="Not done yet 3" placeholder="…"><span class="pre">yet</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="task">
+      <h3>C. Tell Emma about your tradition</h3>
+      <p class="instr">Emma wants to write about a Ukrainian family tradition, and she’s asking you. Answer her questions like a real conversation.</p>
+      <div id="tradQs"></div>
+    </div>
+    <div class="sfoot"><button type="button" class="done-btn" data-done="6" aria-pressed="false">Mark complete</button></div>
+  </div></div>
+</section>
+
+<!-- 7 HOMEWORK -->
+<section class="stage" id="s7" data-stage="7" aria-labelledby="t7">
+  <div class="wrap"><div class="panel" style="padding:0;border:0;background:none;box-shadow:none">
+    <div class="shead" style="padding:0 4px"><span class="snum">7</span><div><h2 id="t7">Homework</h2><p class="smeta">Explanation · <b>3 min</b></p></div></div>
+    <div class="hw">
+      <h3>A postcard to Emma</h3>
+      <p>Emma has written to you. Write back and tell her about your winter.</p>
+      <div class="either">
+        <div><strong>A written postcard</strong>80–100 words</div>
+        <div class="or">or</div>
+        <div><strong>A voice message</strong>1–1.5 minutes</div>
+      </div>
+      <h4>Include</h4>
+      <ol>
+        <li>One winter tradition in your family or in Ukraine: what you do, when, and why.</li>
+        <li>Two of your winter experiences: start with a cloud (I’ve… / I’ve never…), then add a pin (It was in… / Last year I…).</li>
+        <li>What you have already done for the holidays this year, and what you haven’t done yet.</li>
+        <li>One question for Emma: “Have you ever…?”</li>
+      </ol>
+      <h4>Before you send it, check</h4>
+      <ul class="selfcheck">
+        <li><label><input type="checkbox"><span>I used the Present Perfect for experience, without a time.</span></label></li>
+        <li><label><input type="checkbox"><span>When I said when (in 2022, last year…), I used the Past Simple.</span></label></li>
+        <li><label><input type="checkbox"><span>I used already and yet in the right place.</span></label></li>
+        <li><label><input type="checkbox"><span>I used at least three expressions from today (festive, a feast, get together, bring good luck…).</span></label></li>
+      </ul>
+      <div class="hwtools">
+        <button type="button" class="btn ghost small" id="printHw">Print the homework</button>
+        <button type="button" class="btn ghost small" id="copyHw">Copy the homework text</button>
+      </div>
+    </div>
+    <div class="sfoot"><button type="button" class="done-btn" data-done="7" aria-pressed="false">Mark complete</button></div>
+  </div></div>
+</section>
+
+
+</main>
+
+<div class="wrap"><footer>Wait, they do WHAT? Weird Winter Traditions · A2+ to B1 speaking lesson</footer></div>
+<div class="toast" id="toast" role="status" aria-live="polite"><b>All lights on!</b><span>Lesson complete. Happy holidays!</span></div>
+
+<script>
+(function(){
+"use strict";
+/* No saving anywhere: every page load starts as a clean sheet. */
+function $(s,r){return (r||document).querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+
+/* fairy-light progress */
+var stageNames=["Winter and you","Real or fake?","Vocabulary","Reading","Grammar","Speaking","Homework"],N=stageNames.length,done={},celebrated=false;
+stageNames.forEach(function(n,i){
+  var b=document.createElement("button");b.type="button";b.className="bulb";b.setAttribute("aria-label","Stage "+(i+1)+": "+n);
+  b.innerHTML='<span class="cap"></span><span class="glass"></span><span class="tip">'+esc(n)+'</span>';
+  b.addEventListener("click",function(){document.getElementById("s"+(i+1)).scrollIntoView();});
+  $("#bulbs").appendChild(b);
+});
+var bulbs=$$(".bulb");
+function paint(){
+  var n=0;
+  for(var i=1;i<=N;i++){var on=!!done[i];if(on)n++;bulbs[i-1].classList.toggle("on",on);var p=document.querySelector("#s"+i+" .panel");if(p)p.classList.toggle("stamped",on);var b=$('[data-done="'+i+'"]');b.setAttribute("aria-pressed",on?"true":"false");b.textContent=on?"Done":"Mark complete";}
+  $("#count").textContent=n+" / "+N+" lit";return n;
+}
+$$("[data-done]").forEach(function(b){b.addEventListener("click",function(){done[b.dataset.done]=!done[b.dataset.done];if(paint()===N&&!celebrated){celebrated=true;var t=$("#toast");t.classList.add("on");setTimeout(function(){t.classList.remove("on");},5000);}});});
+paint();
+if("IntersectionObserver" in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var i=+e.target.dataset.stage;bulbs.forEach(function(g,k){g.classList.toggle("current",k===i-1);});}});},{rootMargin:"-40% 0px -55% 0px"});
+  $$(".stage").forEach(function(s){io.observe(s);});
+}
+
+function qList(host,qs){
+  qs.forEach(function(q,i){
+    var d=document.createElement("div");d.className="qrow";
+    d.innerHTML='<span class="n">'+(i+1)+'</span><div><button type="button" class="reveal" aria-expanded="false">Tap to open question '+(i+1)+'</button><p class="qt" hidden>'+esc(q)+'</p></div><button type="button" class="tick" aria-pressed="false" hidden>Discussed</button>';
+    var rv=$(".reveal",d),qt=$(".qt",d),tk=$(".tick",d);
+    rv.addEventListener("click",function(){rv.hidden=true;rv.setAttribute("aria-expanded","true");qt.hidden=false;tk.hidden=false;});
+    tk.addEventListener("click",function(){var v=!d.classList.contains("done");d.classList.toggle("done",v);tk.setAttribute("aria-pressed",v?"true":"false");});
+    host.appendChild(d);
+  });
+}
+
+/* 1 warm-up */
+qList($("#warmQs"),[
+ "What’s the best thing about winter for you? And the worst?",
+ "Which do you like more, Christmas or New Year? Why?",
+ "What do you usually eat on New Year’s Eve?",
+ "Have you ever spent New Year somewhere unusual? Where?"
+]);
+
+/* 2 real or fake */
+var RF=[
+ ["JP","Japan","#B5253B","Many families eat KFC fried chicken for Christmas. Some order it weeks before.",1,"It started with an advert in 1974: “Kentucky for Christmas!”. Now it’s a real festive tradition, and the queues are huge."],
+ ["IS","Iceland","#2E6E9E","A giant Christmas cat eats people who don’t get new clothes before Christmas.",1,"It’s an old folk story: the Yule Cat. That’s why families give each other new clothes, so nobody gets eaten!"],
+ ["NO","Norway","#1E5A4A","On Christmas Eve, people hide all the brooms in the house.",1,"It’s an old superstition: witches come out on Christmas Eve and look for brooms to fly on."],
+ ["CA","Canada","#B07A1F","People build a snowman next to the front door. If it’s still standing on 7 January, the family will be lucky all year.",0,"Fake! We invented this one. Nice snowman, though."],
+ ["VE","Venezuela","#B5253B","In Caracas, people go to early morning church services on roller skates, and some streets are closed to cars.",1,"Real! From 16 to 24 December, people skate to early morning Masses. It’s so popular that some roads close to traffic."],
+ ["DK","Denmark","#2E6E9E","On New Year’s Eve, people throw old plates at their friends’ doors.",1,"Real! A big pile of broken plates means you have lots of friends, and it’s supposed to bring good luck."],
+ ["ES","Spain","#1E5A4A","At midnight on 31 December, people eat 12 grapes, one with each chime of the clock.",1,"Real! The 12 grapes bring good luck for the 12 months of the new year. Eating them fast is not easy!"],
+ ["GR","Greece","#B07A1F","Children write their wishes on ice cubes and keep them in the freezer until spring.",0,"Fake! We invented this one too."],
+ ["CAT","Catalonia","#B5253B","Children hit a wooden log with sticks until it “poops” sweets and presents.",1,"Real! It’s called Caga Tió. Children “feed” the log for weeks, cover it with a blanket, then hit it and sing."],
+ ["UA","Ukraine","#2E6E9E","Some families decorate the Christmas tree with spider webs.",1,"Real! It comes from the legend of the Christmas spider. Spider-web decorations are said to bring good luck."]
+];
+var rfAns=0,rfRight=0;
+RF.forEach(function(c){
+  var d=document.createElement("article");d.className="rf";
+  d.innerHTML='<div class="place"><span class="mini-stamp" style="background:'+c[2]+'">'+c[0]+'</span><b>'+esc(c[1])+'</b></div><p class="claim">'+esc(c[3])+'</p><div class="rfb" role="group" aria-label="Real or fake"><button type="button" data-v="1">Real</button><button type="button" data-v="0">Fake</button></div><div class="verdict" aria-live="polite"><p class="yours"></p><span class="vt '+(c[4]?"real":"fake")+'">'+(c[4]?"REAL":"FAKE")+'</span><p style="margin:0">'+esc(c[5])+'</p></div>';
+  $$(".rfb button",d).forEach(function(b){b.addEventListener("click",function(){
+    var ok=(+b.dataset.v)===c[4];d.classList.add("answered",ok?"got":"miss");$(".yours",d).textContent=ok?"You got it!":"Not this time…";rfAns++;if(ok)rfRight++;
+    if(rfAns===RF.length)$("#rfScore").textContent="You got "+rfRight+" of 10! "+(rfRight>=8?"Tradition expert!":"The world is a strange place!");
+  });});
+  $("#rf").appendChild(d);
+});
+
+/* 3 vocab: ornaments */
+var V=[
+ ["decorate","make something look pretty for a special day","I’ve already decorated my little tree."],
+ ["exchange gifts","give presents to each other","After dinner, we exchanged gifts."],
+ ["a feast","a big special meal with lots of food","a feast of twelve dishes"],
+ ["festive","happy and typical of the holidays","The city looks so festive in December!"],
+ ["get together","meet as a group (family or friends)","My host family will get together next week."],
+ ["bring good luck","make good things happen (people believe)","12 grapes at midnight bring good luck."],
+ ["a superstition","a belief about luck that is not based on science","Hiding brooms is an old superstition."],
+ ["scare away","make something go away because it is afraid","The noise scares away bad spirits."]
+];
+var order=[3,6,0,5,2,7,1,4],sel=null,hung=0;
+V.forEach(function(v,i){
+  var o=document.createElement("button");o.type="button";o.className="orn";o.dataset.i=i;o.setAttribute("aria-pressed","false");
+  o.innerHTML='<span class="cap"></span><span class="ball">'+esc(v[0])+'</span>';
+  o.addEventListener("click",function(){$$(".orn").forEach(function(x){x.classList.remove("sel");x.setAttribute("aria-pressed","false");});sel=o;o.classList.add("sel");o.setAttribute("aria-pressed","true");});
+  $("#orns").appendChild(o);
+});
+order.forEach(function(i){
+  var t=document.createElement("button");t.type="button";t.className="tag";t.dataset.i=i;
+  t.innerHTML='<span class="m">'+esc(V[i][1])+'</span>';
+  t.addEventListener("click",function(){
+    if(t.classList.contains("matched"))return;
+    if(!sel){t.classList.add("shake");setTimeout(function(){t.classList.remove("shake");},400);return;}
+    if(sel.dataset.i===t.dataset.i){
+      t.classList.add("matched");t.innerHTML='<b>'+esc(V[i][0])+'</b>: '+esc(V[i][1])+'<span class="ex">'+esc(V[i][2])+'</span>';t.disabled=true;
+      sel.classList.remove("sel");sel.classList.add("hung");sel.disabled=true;sel=null;hung++;
+      $("#vcount").textContent=hung+" of 8 hung on the tree"+(hung===8?". Beautiful!":"");
+    }else{var s=sel;s.classList.add("shake");t.classList.add("shake");setTimeout(function(){s.classList.remove("shake");t.classList.remove("shake");},400);}
+  });
+  $("#tags").appendChild(t);
+});
+qList($("#vocabQs"),[
+ "When does your family get together in winter? Who comes?",
+ "Do you know any superstitions about New Year or Christmas? Do you follow them?",
+ "Who decorates the tree in your home? When do you do it?"
+]);
+
+/* 4 reading check */
+[["eaten KFC on Christmas Eve",1],["seen Krampus",0],["been to Barcelona for Christmas",1],["found broken plates outside a friend’s door",1],["decorated a tree with a spider web",1],["bought presents this year",0],["learned two Ukrainian carols",1],["had a twelve-dish feast in Ukraine",0]].forEach(function(e){
+  var l=document.createElement("label");l.dataset.a=e[1];
+  l.innerHTML='<input type="checkbox"><span>She has '+esc(e[0])+'.</span><span class="mk"></span>';
+  $("#emma").appendChild(l);
+});
+$("#emmaCheck").addEventListener("click",function(){
+  var r=0,all=$$("#emma label");
+  all.forEach(function(l){var c=$("input",l).checked,a=l.dataset.a==="1",ok=c===a;if(ok)r++;l.classList.toggle("good",ok);l.classList.toggle("bad",!ok);$(".mk",l).textContent=ok?"✓":(a?"She has!":"Not yet");});
+  $("#emmaRes").textContent=r+" of "+all.length+" correct."+(r===all.length?" Great reading!":"");
+});
+
+/* 5 grammar: cloud or pin */
+var S=[
+ ["I’ve eaten KFC on Christmas Eve.","c","No time, just an experience in Emma’s life."],
+ ["My sister went to a Krampus parade in 2022.","p","“in 2022” is a pin."],
+ ["I’ve never seen Krampus.","c","never = at no time in my life. No pin."],
+ ["Last year I was in Copenhagen.","p","“last year” is a pin."],
+ ["I’ve also been to Barcelona for Christmas.","c","We don’t know which year."],
+ ["On New Year’s morning, we found a pile of broken plates.","p","“on New Year’s morning” (in Copenhagen, last year) is a pin."]
+];
+var sDone=0;
+S.forEach(function(s){
+  var r=document.createElement("div");r.className="srow";
+  r.innerHTML='<p>'+esc(s[0])+'</p><div class="sb" role="group" aria-label="Cloud or pin"><button type="button" data-v="c">☁ Cloud</button><button type="button" data-v="p">📍 Pin</button></div><p class="why">'+esc(s[2])+'</p>';
+  $$(".sb button",r).forEach(function(b){b.addEventListener("click",function(){
+    if(b.dataset.v===s[1]){$$(".sb button",r).forEach(function(x){x.disabled=true;});r.classList.add(s[1]==="c"?"ok-cloud":"ok-pin");sDone++;if(sDone===S.length)$("#rule1").classList.add("on");}
+    else{b.classList.add("wrong");b.disabled=true;}
+  });});
+  $("#sort").appendChild(r);
+});
+var TD=[
+ ["decorate the tree",1,"She has already decorated the tree."],
+ ["buy presents",0,"She hasn’t bought presents yet."],
+ ["try kutia",1,"She has already tried kutia."],
+ ["send postcards home",0,"She hasn’t sent postcards home yet."],
+ ["learn two carols",1,"She has already learned two carols."],
+ ["find a gift for the host family",0,"She hasn’t found a gift for her host family yet."]
+];
+var tShown=0;
+TD.forEach(function(t){
+  var li=document.createElement("li");if(!t[1])li.className="no";
+  li.innerHTML='<button type="button" aria-expanded="false"><span class="bx'+(t[1]?" y":"")+'">'+(t[1]?"✓":"")+'</span><span class="txt">'+esc(t[0])+'</span></button><span class="out" aria-live="polite">→ '+esc(t[2])+'</span>';
+  var b=$("button",li);
+  b.addEventListener("click",function(){if(!li.classList.contains("shown")){li.classList.add("shown");b.setAttribute("aria-expanded","true");tShown++;if(tShown===TD.length){$("#rule2").classList.add("on");$("#todoRes").textContent="";}}});
+  $("#todo").appendChild(li);
+});
+$("#todoRes").textContent="Tap all six lines to see the rule.";
+var L="ABCD";
+function buildMcq(m,host){
+  var w=document.createElement("div");w.className="mcq";w.setAttribute("role","group");w.setAttribute("aria-label",m.q);
+  var h='<p class="q">'+esc(m.q)+'</p><div class="opts">';
+  m.opts.forEach(function(o,k){h+='<button type="button" class="opt" data-k="'+k+'"><b>'+L[k]+'</b><span>'+esc(o)+'</span></button>';});
+  w.innerHTML=h+'</div><p class="fb" aria-live="polite"></p>';
+  var fb=$(".fb",w);
+  $$(".opt",w).forEach(function(b){b.addEventListener("click",function(){
+    if(+b.dataset.k===m.correct){$$(".opt",w).forEach(function(x){x.disabled=true;if(+x.dataset.k===m.correct)x.classList.add("right");});fb.className="fb ok";fb.innerHTML="<strong>Correct.</strong> "+esc(m.ok||"");}
+    else{b.classList.add("wrong");b.disabled=true;fb.className="fb no";fb.innerHTML="<strong>Not quite.</strong> "+esc(m.no||"Try again.");}
+  });});
+  host.appendChild(w);
+}
+[
+ {q:"1. ___ mulled wine?",opts:["Did you ever try","Have you ever tried"],correct:1,ok:"A cloud: experience in your life, no time.",no:"Is there a time? No: it’s a cloud."},
+ {q:"2. I ___ to a Christmas market in Vienna two years ago.",opts:["have been","went"],correct:1,ok:"“two years ago” is a pin.",no:"Look for the pin: “two years ago”."},
+ {q:"3. Hurry up! The guests are here and I ___ the table yet.",opts:["haven’t set","didn’t set"],correct:0,ok:"yet + an unfinished period: Present Perfect.",no:"yet usually goes with the Present Perfect."},
+ {q:"4. I’ve bought the presents, but I haven’t wrapped them ___.",opts:["already","yet"],correct:1,ok:"Negative sentence: yet, at the end.",no:"Negatives and questions: yet, at the end."},
+ {q:"5. My parents ___ married on 31 December 1999.",opts:["got","have got"],correct:0,ok:"An exact date is a pin.",no:"“on 31 December 1999” is a pin."},
+ {q:"6. I ___ a real Krampus. Maybe one day!",opts:["have never seen","never saw"],correct:0,ok:"never in my life (until now): a cloud.",no:"“Maybe one day” means my life isn’t finished: a cloud."}
+].forEach(function(m){buildMcq(m,$("#ex1"));});
+
+/* 6 speaking deck */
+var D=[
+ ["tried mulled wine (or another hot winter drink)?","","Where did you try it? Did you like it? Would you make it at home?"],
+ ["gone ice skating outdoors?","","Where was it? Did you fall? How did it feel?"],
+ ["made gingerbread or decorated Christmas cookies?","gingerbread = імбирне печиво","Who did you make them with? Did they look good?"],
+ ["been to a Christmas market in another country?","","Which one? What did you buy or eat there?"],
+ ["got a present you really didn’t like?","","What was it? What did you say? What did you do with it?"],
+ ["celebrated New Year away from home?","","Where were you? Who were you with? Was it better or worse than at home?"],
+ ["followed a New Year superstition?","","What did you do? Did it bring good luck?"],
+ ["pulled an all-nighter on New Year’s Eve?","pull an all-nighter = не спати всю ніч","What time did you go to bed? How did you feel on 1 January?"]
+];
+var di=0;
+function showCard(){
+  var c=D[di],el=$("#dcard");el.classList.remove("open");
+  el.innerHTML='<span class="lead">Have you ever…</span><p class="q">'+esc(c[0])+'</p>'+(c[1]?'<p class="gl" lang="uk">'+esc(c[1])+'</p>':'')+'<div class="yn"><button type="button" data-y="1">Yes, I have!</button><button type="button" data-y="0">No, never.</button></div><div class="follow" aria-live="polite"></div>';
+  $$(".yn button",el).forEach(function(b){b.addEventListener("click",function(){
+    $(".follow",el).innerHTML=b.dataset.y==="1"?'<b>Now add a pin 📍</b><br>'+esc(c[2]):'<b>Would you like to?</b><br>Why or why not? “I’ve never…, but I’d love to.” / “…and I have no desire to!”';
+    el.classList.add("open");
+  });});
+  $("#dcnt").textContent="Card "+(di+1)+" of "+D.length;
+  $("#dprev").disabled=di===0;
+}
+$("#dnext").addEventListener("click",function(){di=(di+1)%D.length;showCard();});
+$("#dprev").addEventListener("click",function(){if(di>0){di--;showCard();}});
+showCard();
+qList($("#tradQs"),[
+ "What’s your favourite winter tradition in your family? What do you do?",
+ "When does it happen? Who gets together?",
+ "What do you eat? Is there a special dish?",
+ "Is there a superstition connected with it?",
+ "Have you ever missed it, or celebrated in a different way? What happened?"
+]);
+
+/* 7 homework */
+$("#printHw").addEventListener("click",function(){document.body.classList.add("print-hw");window.print();setTimeout(function(){document.body.classList.remove("print-hw");},500);});
+$("#copyHw").addEventListener("click",function(){
+  var b=this,t="Homework: A postcard to Emma\n\nWrite a postcard (80–100 words) OR record a voice message (1–1.5 minutes).\n\nInclude:\n1. One winter tradition in your family or in Ukraine: what you do, when, and why.\n2. Two of your winter experiences: start with a cloud (I’ve… / I’ve never…), then add a pin (It was in… / Last year I…).\n3. What you have already done for the holidays this year, and what you haven’t done yet.\n4. One question for Emma: “Have you ever…?”\n\nBefore you send it, check:\n- I used the Present Perfect for experience, without a time.\n- When I said when (in 2022, last year…), I used the Past Simple.\n- I used already and yet in the right place.\n- I used at least three expressions from today (festive, a feast, get together, bring good luck…).";
+  function ok(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy the homework text";},1800);}
+  function fb(){var ta=document.createElement("textarea");ta.value=t;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");ok();}catch(e){b.textContent="Copy failed";}document.body.removeChild(ta);}
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb);}else{fb();}
+});
+
+/* clean start */
+$$("input,textarea").forEach(function(f){f.setAttribute("autocomplete","off");if(f.type==="checkbox")f.checked=false;else f.value="";});
+window.addEventListener("pageshow",function(e){if(e.persisted)location.reload();});
+})();
+</script>
+<script type="application/json" id="lesson-meta">{"title": "Wait, they do WHAT? Weird Winter Traditions", "topic": "Дивні зимові традиції: розповідь про свій досвід і про традиції, Present Perfect (ever, never, already, yet) і Past Simple", "grammar": "Present Perfect для досвіду та already/yet; Past Simple, коли відомо, коли це було", "tags": ["Розмова", "Лексика", "Граматика", "Читання"], "homework": "Розділ 7, Homework (A postcard to Emma). Обов'язково: листівка для Emma (80–100 слів) або голосове на 1–1,5 хв: одна зимова традиція, два зимові досвіди (спочатку досвід без часу, потім деталі в Past Simple), що вже зроблено до свят і що ще ні, питання для Emma «Have you ever…?». Є чек-лист самоперевірки, можна роздрукувати або скопіювати текст завдання.", "words": [{"en": "decorate", "uk": "прикрашати", "ex": "I’ve already decorated my little tree."}, {"en": "exchange gifts", "uk": "обмінюватися подарунками", "ex": "After dinner, we exchanged gifts."}, {"en": "a feast", "uk": "святкова трапеза, бенкет", "ex": "a feast of twelve dishes"}, {"en": "festive", "uk": "святковий", "ex": "The city looks so festive in December!"}, {"en": "get together", "uk": "збиратися разом", "ex": "My host family will get together next week."}, {"en": "bring good luck", "uk": "приносити удачу", "ex": "12 grapes at midnight bring good luck."}, {"en": "a superstition", "uk": "забобон, прикмета", "ex": "Hiding brooms is an old superstition."}, {"en": "scare away", "uk": "відлякувати", "ex": "The noise scares away bad spirits."}]}</script>
+</body>
+</html>
